@@ -1,0 +1,48 @@
+{
+  "skills": [
+    "architecture-from-idea",
+    "agent-constraint-docs",
+    "vibe-coding-loop",
+    "architecture-guardrails",
+    "debug-with-logs",
+    "project-essentials",
+    "always-on-agents"
+  ],
+  "cases": [
+    {
+      "sentence": "我还没定架构，不知道怎么分层。",
+      "anchor": "还没定架构",
+      "skill": "architecture-from-idea"
+    },
+    {
+      "sentence": "架构已经定了，下一步写文档。",
+      "anchor": "下一步写文档",
+      "skill": "agent-constraint-docs"
+    },
+    {
+      "sentence": "文档已经有了，可以合入了吗？",
+      "anchor": "可以合入了吗",
+      "skill": "vibe-coding-loop"
+    },
+    {
+      "sentence": "下一步做门禁，把规则变成 CI。",
+      "anchor": "下一步做门禁",
+      "skill": "architecture-guardrails"
+    },
+    {
+      "sentence": "昨天还好好的，今天白屏了。",
+      "anchor": "昨天还好好的",
+      "skill": "debug-with-logs"
+    },
+    {
+      "sentence": "这是新项目，上线前检查一下哪些是强制的。",
+      "anchor": "上线前检查",
+      "skill": "project-essentials"
+    },
+    {
+      "sentence": "请做一个常驻 agent，每天早上发我。",
+      "anchor": "每天早上发我",
+      "skill": "always-on-agents"
+    }
+  ]
+}

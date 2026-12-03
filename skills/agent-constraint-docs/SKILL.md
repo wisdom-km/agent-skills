@@ -19,9 +19,33 @@ description: >-
 > 3. 任一 MUST 是 FAIL 就停下，报告「未满足：M-xx」和补法，不说「完成」。豁免只认用户原话，记进 `docs/WAIVERS.md`；红线 R-1 到 R-3 不可豁免。
 > 4. 没装 `project-essentials` 时，按项目 `AGENTS.md` 的「强制项」执行；两者都没有，先建立 MUST 清单再继续。
 
+## 门口
+
+步骤和交卷证据留在本文件。怎么用这五条，见 [`docs/five-checks.md`](../../docs/five-checks.md)。右列是要做的事。空白稿在 [templates/](templates/)，用到再打开。
+
+### 借口本
+
+| 机器人爱说 | 必须这样回 |
+| --- | --- |
+| 文档以后再补，先让它跑起来 | 架构已经定时，先写出 agent 要读的文档，再编码。 |
+| 把整份 skill 贴进项目 | 项目里只放生成出来的 AGENTS、PRD、ARCHITECTURE、RULES。 |
+| 旧文档大概还对 | 过期或互相矛盾就改文档，或标明冲突。不靠记忆。 |
+
+### 警报清单
+
+看见就停，并做右边的事。前三条是红线，全文在 MANDATORY.md。
+
+| 看见 | 停，然后 |
+| --- | --- |
+| 密钥在仓库或日志里 | 先移出，按泄露处理。这是红线 R-1。 |
+| 没有备份，却要对真实用户数据删除、覆盖或改结构 | 只做可逆的部分。这是红线 R-2。 |
+| 没有真实命令输出，却要写 PASS 或「做完了」 | 没有证据就写 FAIL。这是红线 R-3。 |
+| 把本技能库的 AGENTS.md 或 approvals 抄进使用方项目 | 只用模板生成该项目自己的文档。 |
+| 文档和代码矛盾，还继续编码 | 先改文档，或把冲突写明。 |
+
 在架构已经（或正在）定下来、需要生成或更新 coding agent 会遵循的文档时使用：`AGENTS.md` / `CLAUDE.md`、PRD、ARCHITECTURE、RULES 或标准文档、执行计划、ADR、验收记录、PR 与任务模板。也用于现有 agent 文档太长、过期或互相矛盾时。
 
-**使用地图。** 开工时用平时读文件的方式看技能库 `skills/` 里每个 `SKILL.md` 的名字，对照本项目根目录的 `SKILL_MAP.md`。空白模板是 [templates/SKILL_MAP.md](templates/SKILL_MAP.md) 和 [templates/SKILL_MAP.html](templates/SKILL_MAP.html)。新名字标成未核实，不要编造关系和用过的记录。没有脚本，装上或打开网页也不会自动更新。一段工作结束时按 [`NAVIGATION.md`](../../NAVIGATION.md) 先改 `SKILL_MAP.md`，再改旁边的 `SKILL_MAP.html`；网页没写成就留着旧页并说明它过期。然后告诉用户：用过、正在用、下一步、卡住。项目根不清楚就不要写。
+**使用地图。** 维护步骤只在 [`NAVIGATION.md`](../../NAVIGATION.md)，这里不重复。空白模板是 [templates/SKILL_MAP.md](templates/SKILL_MAP.md) 和 [templates/SKILL_MAP.html](templates/SKILL_MAP.html)。
 
 还没有分流（原型 / 曳光弹 / 长期）时，先用 `architecture-from-idea`。把「不能有例外」的规则变成 lint / CI / hook 时，再用 `architecture-guardrails`。每个编码任务的执行用 `vibe-coding-loop`。
 
@@ -109,19 +133,7 @@ description: >-
 10. 端口与引擎抽象、插件或注册表
 11. 数据模型与存储、配置与密钥隔离、版本与迁移
 12. 协议与版本协商（如有）
-13. 运行日志与可观测性。目的：测试或线上出问题时，拿一个请求 ID 就能定位到哪一层、什么原因。要写：
-    - 谁读日志、在哪读、看日志的命令（同步到 `AGENTS.md` 命令表）
-    - core 怎么拿到 logger（端口或注入；core 不 import 具体日志库）
-    - 格式（JSON 或 key=value）和每条必带的字段：时间、级别、事件名、请求 ID、模块、结果或错误、耗时
-    - 级别含义：ERROR / WARN / INFO / DEBUG 各在什么时候用
-    - 请求 ID 在哪生成、怎么跨 seam、端口和进程传递
-    - 要记的事件表：事件 | 级别 | 字段 | 哪一层记 | 负责切片。至少覆盖请求进出、外部调用、错误、关键用户操作、启动停止
-    - 绝不记什么：密码、token、session 值、连接串、密钥、个人敏感数据、整段请求体（[OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)「Data to exclude」）
-    - 日志去哪、留多久、谁能看
-    - 排查时怎么读日志：先按请求 ID 过滤，再看第一条 ERROR 和它前面的外部调用
-    - 规模变大后再加指标和链路追踪，写明「未落地」还是「已落地」
-
-    按项目类型取舍：原型只在 `AGENTS.md` 写一行日志在哪；曳光弹写字段和请求 ID 怎么传；长期写全节。
+13. 运行日志与可观测性。目的：测试或线上出问题时，拿一个请求 ID 就能定位到哪一层、什么原因。字段、级别、绝不记什么，按 [`LOGGING.md`](../architecture-from-idea/LOGGING.md) 逐项写进项目的 ARCH，不要在这里重抄一遍。空白节在 [templates/ARCHITECTURE.md](templates/ARCHITECTURE.md)。按项目类型取舍：原型只在 `AGENTS.md` 写一行日志在哪；曳光弹写字段和请求 ID 怎么传；长期写全节，并写明指标和链路是「未落地」还是「已落地」。
 14. 测试策略（core / 适配器契约 / 协议 / ui / e2e / 基准）
 15. CI 门禁表（编号 | 工具 | 内容）。未落地的门禁要写明，避免「CI 全绿」被理解成全部已强制
 16. 教训章（如果有旧系统）
@@ -185,4 +197,5 @@ ADR 五节（Michael Nygard 2011）：背景 / 选项 / 决定 / 后果 / 状态
 - [ ] ARCH 有日志节（原型至少在 `AGENTS.md` 有一行日志在哪），命令表里有看日志的命令
 - [ ] `AGENTS.md` 有「强制项」一节，列出本档 MUST；`CLAUDE.md` 有 `@AGENTS.md`；用 Cursor 时有 Always Apply 规则指向它
 - [ ] 输出了 G0 门禁表
+- [ ] 门口五行警报没有被踩；红线没有写成豁免
 - [ ] 若这一步实际用了本 skill：本项目 `SKILL_MAP.md` 有状态、证据和下一步理由。只打开文件不算用过

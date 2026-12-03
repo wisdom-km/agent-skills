@@ -20,9 +20,33 @@ description: >-
 > 3. 任一 MUST 是 FAIL 就停下，报告「未满足：M-xx」和补法，不说「完成」。豁免只认用户原话，记进 `docs/WAIVERS.md`；红线 R-1 到 R-3 不可豁免。
 > 4. 没装 `project-essentials` 时，按项目 `AGENTS.md` 的「强制项」执行；两者都没有，先建立 MUST 清单再继续。
 
+## 门口
+
+步骤和交卷证据留在本文件。怎么用这五条，见 [`docs/five-checks.md`](../../docs/five-checks.md)。右列是要做的事。
+
+### 借口本
+
+| 机器人爱说 | 必须这样回 |
+| --- | --- |
+| 先写一点代码，架构以后再补 | 先选档，把架构写进文件，再写功能代码。 |
+| 纸模型也要上全套长期文档 | 按刚选的档交卷。原型不交长期项。 |
+| 我心里已经有架构了 | 写进决定记录才算定了。聊天里说过不算。 |
+
+### 警报清单
+
+看见就停，并做右边的事。前三条是红线，全文在 MANDATORY.md。
+
+| 看见 | 停，然后 |
+| --- | --- |
+| 密钥在仓库或日志里 | 先移出，按泄露处理。这是红线 R-1。 |
+| 没有备份，却要对真实用户数据删除、覆盖或改结构 | 只做可逆的部分。这是红线 R-2。 |
+| 没有真实命令输出，却要写 PASS 或「做完了」 | 没有证据就写 FAIL。这是红线 R-3。 |
+| 还没选档就写功能代码 | 先选原型、曳光弹或长期。问不了就写明按曳光弹。 |
+| 架构只停在聊天里 | 写进决定记录，再进入下一步。 |
+
 用户有软件想法或新项目、要决定怎么分层/模块化、或问「先做 demo 还是长期项目」时使用本 skill。先分流，再定架构，再写约束文档。未确认路径前不要写业务代码。
 
-**使用地图。** 开工时用平时读文件的方式看技能库 `skills/` 里每个 `SKILL.md` 的名字，对照本项目根目录的 `SKILL_MAP.md`。新名字标成未核实，不要编造关系和用过的记录。没有脚本，装上或打开旁边的网页也不会自动更新。一段工作结束时按 [`NAVIGATION.md`](../../NAVIGATION.md) 先改 `SKILL_MAP.md`，再改旁边的 `SKILL_MAP.html`；网页没写成就留着旧页并说明它过期。然后告诉用户：用过、正在用、下一步、卡住。项目根不清楚就不要写。
+**使用地图。** 维护步骤只在 [`NAVIGATION.md`](../../NAVIGATION.md)，这里不重复。
 
 配套 skill（本步做完再打开，不要一上来全读）：
 - 架构定稿后写给 AI 的文档：`agent-constraint-docs`
@@ -30,7 +54,7 @@ description: >-
 - 把「不能有例外」的规则变成机器检查：`architecture-guardrails`
 - 要做被事件或定时器叫醒、用户不在时也干活的 agent：`always-on-agents`
 
-需要向人解释术语时，再读同目录 [PRINCIPLES.md](PRINCIPLES.md)。demo 细则见 [DEMO.md](DEMO.md)，长期细则见 [LONG.md](LONG.md)。
+需要向人解释术语或出处时，再读同目录 [PRINCIPLES.md](PRINCIPLES.md)。定日志字段时读 [LOGGING.md](LOGGING.md)。demo 细则见 [DEMO.md](DEMO.md)，长期细则见 [LONG.md](LONG.md)。
 
 编码实现、仓库改动交给 `code-changes`。中文表达用 `plain-chinese`。不要在本 skill 里写死模型名或推理档位。
 
@@ -99,18 +123,7 @@ description: >-
 5. **按功能切片**：每片内部模板固定（domain / application(ports, use-cases) / adapters / ui / testing），对外只有一个入口。
 6. **跨边界只传普通数据**：不传实体对象，不传数据库行；错误是数据（例如 Result）；一个用户操作一次调用。Uncle Bob：「simple data structures cross the boundaries」。
 7. **唯一装配根**：只有一个地方 new 具体实现并注入；入口文件只装配，不写业务分支。
-8. **运行日志与可观测性**：现在就定，不要等出了事再补。目标是：拿着一个请求 ID，就能找到出错的那一层和原因。逐项定下：
-   - **日志也在端口后面**：core 只依赖一个很薄的 logger 接口，由装配根注入。core 不 import 具体日志库，也不用裸 `print` / `console.log`。具体日志库只在适配器和装配根里配置。
-   - **结构化**：一条日志是一个事件。用 JSON 或 key=value，字段名全项目统一。至少有：时间、级别、事件名、请求 ID、模块、结果或错误、耗时。只是 JSON 还不算结构化，字段名和类型要固定（[OpenTelemetry Logs](https://opentelemetry.io/docs/concepts/signals/logs/)）。
-   - **级别有定义**：ERROR 是操作失败；WARN 是没失败但不正常（重试、降级）；INFO 是发生了一件该记的事；DEBUG 是诊断细节，默认关（[OpenTelemetry Logs Data Model](https://opentelemetry.io/docs/specs/otel/logs/data-model/) 的 SeverityNumber 表）。
-   - **关联 ID**：入口生成请求 ID（或接收上游传来的 trace ID）。它跨 seam、端口、进程一路传下去，每条日志都带上（[OpenTelemetry Context propagation](https://opentelemetry.io/docs/concepts/context-propagation/)；OWASP 称为 interaction identifier）。
-   - **在边界记**：请求进入和返回；每次适配器调用外部（数据库、网络、模型服务、文件）的结果和耗时；每个错误带上下文（哪个操作、相关 ID、原因）；启动、停止、配置变化。错误不吞掉。
-   - **绝不记**：密码、token、API key、session 值、连接串、加密密钥、银行卡、个人敏感数据、整段请求体。这条和「密钥不进仓库、不进日志」是同一条规则（RULES N-01）。外部输入写进日志前去掉换行符，防日志注入（OWASP）。
-   - **去哪、留多久**：进程把日志写到 stdout，由运行环境收集和存放；本地开发直接在终端看（[The Twelve-Factor App XI. Logs](https://12factor.net/logs)）。写下保留多久、谁能看。
-   - 规模大了再加指标（metrics）和链路追踪（traces）。先用日志加请求 ID 打底。
-   - 一条好日志长什么样、最少带哪些字段、各平台日志在哪看：见 `debug-with-logs` 的 LOGS.md。
-
-   这条决定写一条 ADR。
+8. **运行日志与可观测性**：现在就定，不要等出了事再补。目标是：拿着一个请求 ID，就能找到出错的那一层和原因。逐项清单在 [LOGGING.md](LOGGING.md)。原型的底线仍以 [DEMO.md](DEMO.md) 为准。这条决定写一条 ADR。
 9. **可插拔点**：预计会换的东西（服务商、引擎、存储、UI）在那里放端口或插件注册表。SAP §8.2 延迟绑定、§8.4 插件模式。
 10. 用 ADD 迭代：每轮选一组驱动因素 → 选设计概念 → 实例化元素、分配职责、定接口 → 画草图并记决定 → 分析（最好找别人审）→ 风险驱动是否继续。SAP §20.2。
 11. **Design it twice**：关键接口至少想两个方案再选。《APOSD》第 11 章。
@@ -144,11 +157,7 @@ Clean Architecture 的五个独立性（Uncle Bob）：独立于框架、可测�
 
 长期项目必须有：[LONG.md](LONG.md) 里的「绝不能省」清单（依赖方向由机器检查、core 测试不依赖 UI、入口只装配、不建 utils 垃圾桶、契约先行、门禁失败带改法、豁免要用户明说并记录、文档与代码同 PR、结构化日志加请求 ID 贯穿各层）。
 
-## 来源与限度
-
-原则来自 Uncle Bob 2012 博文，Ousterhout、Bass et al.、Thomas & Hunt 的书，以及上面列出的 OpenAI / Anthropic 页面。日志部分来自 Twelve-Factor、OWASP Logging Cheat Sheet、OpenTelemetry 文档和 Google SRE Book。[Harness Engineering](https://openai.com/index/harness-engineering/) 写明：他们让 agent 能直接查询日志、指标和链路，并用自定义 lint 静态强制结构化日志。文档骨架借鉴了按 Harness 思路管理的长期项目，以及 mattpocock/skills、obra/superpowers、github/spec-kit、addyosmani/agent-skills 的公开做法（均 MIT，只借思路）。
-
-「严格按 OpenAI 标准」没有一份官方规范文件，还没核实这种说法。OpenAI 自己说明：端到端自治高度依赖那个仓库的结构和工具，不要假设能直接推广。合入策略不要照搬「门禁最少、agent 自己合入」——原文写明只适合极高吞吐，低吞吐环境里会不负责任。
+来源和限度写在 [PRINCIPLES.md](PRINCIPLES.md) 末尾。引用时打开它，不在这里复述。
 
 ## 交付前自检
 
@@ -157,5 +166,6 @@ Clean Architecture 的五个独立性（Uncle Bob）：独立于框架、可测�
 - [ ] 原型的 README 第一行写了「会扔掉」
 - [ ] 有依赖允许表和禁止清单，长期项目的硬规则已标机器检查或 review
 - [ ] 没有编造未测量的性能数字
-- [ ] 写下了出问题怎么定位：日志决定有 ADR（原型至少满足 DEMO.md 的日志底线）
+- [ ] 写下了出问题怎么定位：日志决定有 ADR（原型至少满足 DEMO.md 的日志底线；清单在 LOGGING.md）
+- [ ] 门口五行警报没有被踩；红线没有写成豁免
 - [ ] 若这一步实际用了本 skill：本项目 `SKILL_MAP.md` 有状态、证据和下一步理由。只打开文件不算用过

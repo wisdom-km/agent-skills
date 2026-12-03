@@ -21,9 +21,33 @@ description: >-
 > 3. 任一 MUST 是 FAIL 就停下，报告「未满足：M-xx」和补法，不说「完成」。豁免只认用户原话，记进 `docs/WAIVERS.md`；红线 R-1 到 R-3 不可豁免。
 > 4. 没装 `project-essentials` 时，按项目 `AGENTS.md` 的「强制项」执行；两者都没有，先建立 MUST 清单再继续。
 
+## 门口
+
+步骤和交卷证据留在本文件。比方和出处在 [PRINCIPLES.md](PRINCIPLES.md)，五项检查在 [CHECKLIST.md](CHECKLIST.md)，用到再打开。怎么用这五条，见 [`docs/five-checks.md`](../../docs/five-checks.md)。右列是要做的事。
+
+### 借口本
+
+| 机器人爱说 | 必须这样回 |
+| --- | --- |
+| 先做个定时脚本，设计以后再说 | 先回答要不要常驻。要，再设计五件套。这一步不写功能代码。 |
+| 收件箱以后再加 | 五件套没写完，不说设计完成。 |
+| 它自己会记得 | 记忆、权限、发件箱写进模板。不靠这一次聊天。 |
+
+### 警报清单
+
+看见就停，并做右边的事。前三条是红线，全文在 MANDATORY.md。
+
+| 看见 | 停，然后 |
+| --- | --- |
+| 密钥在仓库或日志里 | 先移出，按泄露处理。这是红线 R-1。密钥只留在凭据代理那一侧。 |
+| 没有备份，却要对真实用户数据删除、覆盖或改结构 | 只做可逆的部分。这是红线 R-2。 |
+| 没有真实命令输出，却要写 PASS 或「做完了」 | 没有证据就写 FAIL。这是红线 R-3。 |
+| 还没回答「是不是真的要常驻」，就开始写功能 | 先做第 0 步。 |
+| 会在用户没要求时发消息，又没有发送策略 | 先写 [SEND_POLICY.md](templates/SEND_POLICY.md)。 |
+
 要做一个「会自己醒来干活」的 agent 时使用本 skill：它被事件或定时器叫醒，在用户不在场时做事，再把结果告诉用户。本 skill 只管**架构设计**。不写业务代码。
 
-**使用地图。** 开工时用平时读文件的方式看技能库 `skills/` 里每个 `SKILL.md` 的名字，对照本项目根目录的 `SKILL_MAP.md`。新名字标成未核实，不要编造关系和用过的记录。没有脚本，装上或打开旁边的网页也不会自动更新。一段工作结束时按 [`NAVIGATION.md`](../../NAVIGATION.md) 先改 `SKILL_MAP.md`，再改旁边的 `SKILL_MAP.html`；网页没写成就留着旧页并说明它过期。然后告诉用户：用过、正在用、下一步、卡住。项目根不清楚就不要写。
+**使用地图。** 维护步骤只在 [`NAVIGATION.md`](../../NAVIGATION.md)，这里不重复。
 
 常驻 agent 其实不是一直开着。它大部分时间在睡觉。每次被叫醒做一段活，叫一次 **run**；做完把要记的事写下来，再睡。五个部件决定三件事：什么时候醒、醒来记得什么、结果怎么送到用户手里（[Anthropic: Building always-on agents](https://claude.com/resources/articles/building-always-on-agents)）。
 
@@ -145,14 +169,7 @@ description: >-
 3. 「同一事件只跑一次」「同一收件箱只有一个 worker」「密钥不进 agent 环境」能写成测试或 CI 检查的，交给 `architecture-guardrails`。
 4. 第一次给别人用之前（G3），按 [CHECKLIST.md](CHECKLIST.md) 全部过一遍，每项附证据。
 
-## 来源与限度
-
-- 五个部件、三种 run 结局、「先少说话」都来自 [Anthropic: Building always-on agents](https://claude.com/resources/articles/building-always-on-agents)（2026）。原文没有给 schema，本 skill 的表结构和检查项是我们自己写的，还没核实在大规模下的表现。
-- 借鉴的公开做法（只借思路，没有复制代码或原文）：
-  - [ax-llm/ax `ax-event-runtime`](https://github.com/ax-llm/ax/blob/main/src/ax/skills/ax-event-runtime.md)（Apache-2.0）：事件来源不直接调用程序；身份来自已认证的入口，不来自事件内容；先存结果再投递。
-  - [hookdeck/webhook-skills `webhook-handler-patterns`](https://github.com/hookdeck/webhook-skills/tree/main/skills/webhook-handler-patterns)（MIT）：先验签，再解析，再幂等处理。
-  - [vanja.io: Always-On AI Agents](https://vanja.io/always-on-agents/)（博客，未标许可证，只借思路）：定时器生成的事件用「定时器 ID + 到期时间」做去重 ID；worker 启动时把卡在 running 的事件放回 pending 并计数。
-- 本 skill 只管设计。具体用哪家模型、哪家队列、哪个托管平台，由项目自己定，写进 ADR。
+出处和限度在 [PRINCIPLES.md](PRINCIPLES.md) 末尾。引用时打开它。本 skill 只管设计。
 
 ## 交付前自检
 
@@ -163,4 +180,5 @@ description: >-
 - [ ] 密钥只在凭据代理一侧（M-03）
 - [ ] 写明了 run 可以什么都不发，并有一组发送 eval 样例
 - [ ] 输出了 G0 门禁表；有 MUST 是 FAIL 时没有开始写业务代码
+- [ ] 门口五行警报没有被踩；红线没有写成豁免
 - [ ] 若这一步实际用了本 skill：本项目 `SKILL_MAP.md` 有状态、证据和下一步理由。只打开文件不算用过

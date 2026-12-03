@@ -63,3 +63,14 @@
 - 正式：lease。worker 拿到某个收件箱的租约才能处理它，并定期续租；worker 崩溃后租约过期，别的 worker 才能接手。这样同一收件箱同时只有一个活着的 worker。
 
 出处：[Anthropic: Building always-on agents](https://claude.com/resources/articles/building-always-on-agents)。类比是我们自己写的。
+
+## 来源与限度
+
+交代出处时读这一节。它不代替第 0 步到第 4 步。
+
+- 五个部件、三种 run 结局、「先少说话」都来自 [Anthropic: Building always-on agents](https://claude.com/resources/articles/building-always-on-agents)（2026）。原文没有给 schema，本 skill 的表结构和检查项是我们自己写的，还没核实在大规模下的表现。
+- 借鉴的公开做法（只借思路，没有复制代码或原文）：
+  - [ax-llm/ax `ax-event-runtime`](https://github.com/ax-llm/ax/blob/main/src/ax/skills/ax-event-runtime.md)（Apache-2.0）：事件来源不直接调用程序；身份来自已认证的入口，不来自事件内容；先存结果再投递。
+  - [hookdeck/webhook-skills `webhook-handler-patterns`](https://github.com/hookdeck/webhook-skills/tree/main/skills/webhook-handler-patterns)（MIT）：先验签，再解析，再幂等处理。
+  - [vanja.io: Always-On AI Agents](https://vanja.io/always-on-agents/)（博客，未标许可证，只借思路）：定时器生成的事件用「定时器 ID + 到期时间」做去重 ID；worker 启动时把卡在 running 的事件放回 pending 并计数。
+- 具体用哪家模型、哪家队列、哪个托管平台，由项目自己定，写进 ADR。

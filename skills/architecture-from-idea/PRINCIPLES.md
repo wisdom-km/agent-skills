@@ -78,3 +78,11 @@
 ## 红旗速查（《APOSD》）
 
 改动放大；认知负担；未知的未知；浅模块；时间分解；信息泄漏；透传方法和透传参数；把复杂度推给调用者；模块级全局状态；`utils` / `helpers` 垃圾桶；入口文件又装配又写业务。
+
+## 来源与限度
+
+向人交代出处时读这一节。它不代替第 1 到第 6 步。
+
+原则来自 Uncle Bob 2012 博文，Ousterhout、Bass et al.、Thomas & Hunt 的书，以及 SKILL.md 里列出的 OpenAI / Anthropic 页面。日志部分来自 Twelve-Factor、OWASP Logging Cheat Sheet、OpenTelemetry 文档和 Google SRE Book。[Harness Engineering](https://openai.com/index/harness-engineering/) 写明：他们让 agent 能直接查询日志、指标和链路，并用自定义 lint 静态强制结构化日志。文档骨架借鉴了按 Harness 思路管理的长期项目，以及 mattpocock/skills、obra/superpowers、github/spec-kit、addyosmani/agent-skills 的公开做法（均 MIT，只借思路）。
+
+「严格按 OpenAI 标准」没有一份官方规范文件，还没核实这种说法。OpenAI 自己说明：端到端自治高度依赖那个仓库的结构和工具，不要假设能直接推广。合入策略不要照搬「门禁最少、agent 自己合入」。原文写明只适合极高吞吐，低吞吐环境里会不负责任。
