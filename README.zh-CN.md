@@ -130,6 +130,7 @@ agent 扫描的是名为 `skills` 的目录。`NAVIGATION.md` 放在这个目录
 ```text
 <parent>/
   NAVIGATION.md
+  docs/five-checks.md
   skills/<skill-name>/SKILL.md
 ```
 
@@ -148,18 +149,25 @@ if [ -e "$PARENT/skills" ] && [ ! -d "$PARENT/skills" ]; then
   printf '%s\n' "STOP: $PARENT/skills exists and is not a directory. Not merging."
   exit 1
 fi
+if [ -e "$PARENT/docs/five-checks.md" ]; then
+  printf '%s\n' "STOP: $PARENT/docs/five-checks.md already exists. Not overwriting."
+  exit 1
+fi
 for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents; do
   if [ -e "$PARENT/skills/$name" ]; then
     printf '%s\n' "STOP: $PARENT/skills/$name already exists. Not merging."
     exit 1
   fi
 done
-mkdir -p "$PARENT/skills"
+mkdir -p "$PARENT/skills" "$PARENT/docs"
 cp -R skills/. "$PARENT/skills/"
 cp NAVIGATION.md "$PARENT/NAVIGATION.md"
+cp docs/five-checks.md "$PARENT/docs/five-checks.md"
+cp scripts/check-routing.ps1 "$PARENT/docs/check-routing.ps1"
+cp evals/routing.json "$PARENT/docs/routing.json"
 ```
 
-`cp -R skills/.` 会连同 Skill 文件夹里的点文件一起拷。只拷一个 Skill 时，同一个上一级仍然要有 `NAVIGATION.md`，`../../NAVIGATION.md` 才找得到；`NAVIGATION.md` 里指向没拷贝的 Skill 的链接对不上。上面这一段是七个一起拷的完整步骤。
+`cp -R skills/.` 会连同 Skill 文件夹里的点文件一起拷。只拷一个 Skill 时，同一个上一级仍然要有 `NAVIGATION.md`，`../../NAVIGATION.md` 才找得到；`NAVIGATION.md` 里指向没拷贝的 Skill 的链接对不上。`docs/five-checks.md` 让 `../../docs/five-checks.md` 找得到。上面这一段是七个一起拷的完整步骤。已经装过、要换成带门口的这一版时，不要用这段会停下来的脚本，按 [docs/five-checks.md](docs/five-checks.md) 的「装到 agent 能读到的地方」替换这七个文件夹。
 
 ### Cursor
 
@@ -219,6 +227,10 @@ Claude 会按 `description` 自动选用，也可以直接输入 `/architecture-
 > 我想做一个 agent，每天早上检查我的项目，有变化才通知我。请按 always-on-agents：先问清楚是不是真的需要常驻，再设计收件箱、定时器、记忆、权限和发件箱，先不要写业务代码。
 
 也可以不提英文名，直接说「还没定架构」「下一步写文档」「开始编码」「出错了」「上线前检查」「常驻 agent」「每天早上发我」，这些短语已经写在触发说明里。
+
+## 五条借用
+
+借口本、警报清单、轻口袋、抢答测验、三个检查员。用法和更新步骤在 [docs/five-checks.md](docs/five-checks.md)。红线全文仍只在 `MANDATORY.md`。抢答脚本只核对这七本的触发词，不代表真实会话里 agent 一定会选对。
 
 ## 使用须知
 

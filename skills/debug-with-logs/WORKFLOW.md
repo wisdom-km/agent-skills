@@ -4,6 +4,8 @@
 
 类比：看病。先描述症状、量体温、拍片，确诊后才开药。一进门就开药，可能治错病，还会掩盖真正的病。
 
+vibe coding 这个词的原帖里，作者描述的做法是「报错直接粘进去」「修不好就随便改到它消失」，并说这适合一次性的周末项目（[Karpathy, 2025](https://x.com/karpathy/status/1886192184808149383)）。要留下来、给别人用的软件，按下面 12 步做。
+
 步骤顺序综合自 obra/superpowers `systematic-debugging`（先查根因，再修）和 addyosmani/agent-skills `debugging-and-error-recovery`（Reproduce → Localize → Reduce → Fix → Guard → Verify），均为 MIT，只借思路。
 
 ## 1. 先停下，记下现象

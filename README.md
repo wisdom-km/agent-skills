@@ -130,6 +130,7 @@ Agents scan a directory named `skills`. `NAVIGATION.md` stays in the parent of t
 ```text
 <parent>/
   NAVIGATION.md
+  docs/five-checks.md
   skills/<skill-name>/SKILL.md
 ```
 
@@ -148,18 +149,25 @@ if [ -e "$PARENT/skills" ] && [ ! -d "$PARENT/skills" ]; then
   printf '%s\n' "STOP: $PARENT/skills exists and is not a directory. Not merging."
   exit 1
 fi
+if [ -e "$PARENT/docs/five-checks.md" ]; then
+  printf '%s\n' "STOP: $PARENT/docs/five-checks.md already exists. Not overwriting."
+  exit 1
+fi
 for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents; do
   if [ -e "$PARENT/skills/$name" ]; then
     printf '%s\n' "STOP: $PARENT/skills/$name already exists. Not merging."
     exit 1
   fi
 done
-mkdir -p "$PARENT/skills"
+mkdir -p "$PARENT/skills" "$PARENT/docs"
 cp -R skills/. "$PARENT/skills/"
 cp NAVIGATION.md "$PARENT/NAVIGATION.md"
+cp docs/five-checks.md "$PARENT/docs/five-checks.md"
+cp scripts/check-routing.ps1 "$PARENT/docs/check-routing.ps1"
+cp evals/routing.json "$PARENT/docs/routing.json"
 ```
 
-`cp -R skills/.` copies the skill folders, including dotfiles inside them. Copying a single skill still needs `NAVIGATION.md` in that same parent for `../../NAVIGATION.md`. Links in `NAVIGATION.md` to skills you did not copy will not resolve. The block above is the full copy of all seven.
+`cp -R skills/.` copies the skill folders, including dotfiles inside them. Copying a single skill still needs `NAVIGATION.md` in that same parent for `../../NAVIGATION.md`. Links in `NAVIGATION.md` to skills you did not copy will not resolve. `docs/five-checks.md` is what `../../docs/five-checks.md` resolves to. The block above is the full copy of all seven. If these seven skills are already installed, do not use this script: it stops instead of overwriting. Replace those seven folders using [docs/five-checks.md](docs/five-checks.md).
 
 ### Cursor
 
@@ -219,6 +227,10 @@ Phrase your request close to a skill's description, or name the skill. Agents pi
 > I want an agent that checks my project every morning and pings me only when something changed. Follow always-on-agents: first ask whether it really needs to be always-on, then design the inbox, timers, memory, permissions, and outbox. No feature code yet.
 
 Chinese trigger phrases in the descriptions also work, for example「还没定架构」「下一步写文档」「开始编码」「出错了」「上线前检查」「常驻 agent」「每天早上发我」.
+
+## Five borrowed checks
+
+Excuse tables, five stop lines, lighter skill files, a seven-sentence routing check, and three review questions before merge. How to use and update them: [docs/five-checks.md](docs/five-checks.md). Red-line wording still lives only in `MANDATORY.md`. The routing script checks these seven descriptions. It does not prove a live agent will pick the right skill.
 
 ## Good to know
 
