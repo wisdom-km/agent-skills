@@ -1,5 +1,5 @@
-# 抢答小测验：七句人话，每句只能有一个 Skill 站起来。
-# 只核对这七本 SKILL.md 的 description。不启动 agent，也不证明真实会话会选对。
+# 抢答小测验：每句人话只能有一个 Skill 站起来。
+# 只核对 routing.json 里列出的 SKILL.md 的 description。不启动 agent，也不证明真实会话会选对。
 param(
   [string]$SkillsRoot = "",
   [string]$CasesPath = ""

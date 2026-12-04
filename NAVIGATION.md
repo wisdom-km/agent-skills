@@ -24,7 +24,7 @@
 
 ## 下一段工作开始时
 
-地图建好之后，每段工作开始前做一次。不是每条消息都做，也不要把七个 Skill 走一遍。
+地图建好之后，每段工作开始前做一次。不是每条消息都做，也不要把目录里每个 Skill 都走一遍。
 
 1. 先看用户这一段要做什么，再读下面「每个 Skill」表的「什么时候用」。对得上的，打开那个 `SKILL.md` 并按它做。对不上就直接做。
 2. 程序一跑就失败、报错、白屏或结果不对，而且原因还不知道：任何阶段都先打开 `debug-with-logs`。关系表里它写在 `vibe-coding-loop` 旁边，只说明修好之后回到编码循环，不是说别的阶段不能用。依据是这个 Skill 自己的正文：出了问题、原因还不知道时就用。
@@ -42,7 +42,7 @@
 关系不清楚，或者你只是读过文件，都标成未核实，不要编造我已经用过什么。
 两份文件写上同一个记录标记。网页写失败就留着旧页，并告诉我它过期。没有新信息不要反复再试，也不要把被拒绝的写入说成已经写好。
 写完用几句话告诉我：用过、正在用、下一步、有没有卡住。
-以后每段工作开始前，先读 NAVIGATION.md 里「每个 Skill」的「什么时候用」。对得上的就打开那个 SKILL.md 并按它做；对不上就直接做，不要把七个都走一遍。程序一跑就失败、原因还不知道，任何阶段都先打开 debug-with-logs。只看懂报错不算用过它。
+以后每段工作开始前，先读 NAVIGATION.md 里「每个 Skill」的「什么时候用」。对得上的就打开那个 SKILL.md 并按它做；对不上就直接做，不要把目录里每个 Skill 都走一遍。程序一跑就失败、原因还不知道，任何阶段都先打开 debug-with-logs。只看懂报错不算用过它。
 一段结束时更新这两份文件，并说完：用过、正在用、下一步、卡住。没打开的 Skill 不要写成用过。不用每条消息都改。
 改 HTML 时只写文件，不要为了核对地图去开浏览器。打开网页不会自己更新。
 ```
@@ -62,7 +62,7 @@
 
 ## 地图
 
-实线是常见顺序，不是七个都要走。虚线是有条件才用，而且可以再用。
+实线是常见顺序，不是目录里每个都要走。虚线是有条件才用，而且可以再用。
 
 ```mermaid
 flowchart LR
@@ -75,6 +75,7 @@ flowchart LR
   C -.-> E["debug-with-logs"]
   E -.-> C
   G -.-> B
+  C -.-> H["stitch-ui"]
 ```
 
 看不清图时读这几句：
@@ -84,6 +85,7 @@ flowchart LR
 - 有不能例外的规则，才用 `architecture-guardrails`，而且可以再用。
 - 任何阶段出了 bug，用 `debug-with-logs` 先定位，修好再回到 `vibe-coding-loop`。
 - 只有要做被事件或定时器叫醒的 agent，才用 `always-on-agents`。
+- 只有画面稿是 Google Stitch 的 `code.html`，才用 `stitch-ui`。没有稿就不用。
 
 ## 每个 Skill
 
@@ -96,6 +98,7 @@ flowchart LR
 | `architecture-guardrails` | 有条件，可再用 | 硬规则要变成 lint、CI 或 hook。 | [SKILL.md](skills/architecture-guardrails/SKILL.md) |
 | `debug-with-logs` | 有条件，可再用 | 出了 bug，先按日志定位。 | [SKILL.md](skills/debug-with-logs/SKILL.md) |
 | `always-on-agents` | 只有这类工作才用 | 收件箱、定时器、记忆、权限、发件箱。 | [SKILL.md](skills/always-on-agents/SKILL.md) |
+| `stitch-ui` | 有条件，可再用 | 画面稿是 Google Stitch 的 `code.html`，要原样搬进界面。 | [SKILL.md](skills/stitch-ui/SKILL.md) |
 
 ## 关系
 
@@ -110,6 +113,8 @@ flowchart LR
 | `debug-with-logs` | `vibe-coding-loop` | 常见下一步 | 修好之后的提交和审查回到编码循环 | [debug-with-logs](skills/debug-with-logs/SKILL.md) |
 | `architecture-from-idea` | `always-on-agents` | 只有这类工作 | 要做用户不在时也会被叫醒的 agent | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
 | `always-on-agents` | `agent-constraint-docs` | 常见下一步 | 五个部件定了，写成给 AI 的文档 | [always-on-agents](skills/always-on-agents/SKILL.md) |
+| `architecture-from-idea` | `stitch-ui` | 有条件 | 产品有界面，视觉合同是 Stitch 的 `code.html`。架构步只记来源 | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
+| `vibe-coding-loop` | `stitch-ui` | 有条件 | 这一轮要把 Stitch 稿搬进界面 | [vibe-coding-loop](skills/vibe-coding-loop/SKILL.md) |
 
 `debug-with-logs` 什么时候用，以它自己的正文为准：出了问题、原因还不知道就用，不要求先走到 `vibe-coding-loop`。见 [debug-with-logs](skills/debug-with-logs/SKILL.md)。
 

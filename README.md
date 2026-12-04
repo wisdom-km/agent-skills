@@ -25,6 +25,7 @@ Think of it as a co-pilot's checklist: the agent still flies the plane, but at f
 | [`debug-with-logs`](skills/debug-with-logs/) | Something is broken and you don't know why yet | Repro steps, a root cause read from the logs by `request_id`, a minimal fix with a regression test, and a bug report you can hand to the AI |
 | [`project-essentials`](skills/project-essentials/) | You start, take over, share, or release a project | The mandatory checklist shared by all skills ([`MANDATORY.md`](skills/project-essentials/MANDATORY.md)) and the software basics by tier |
 | [`always-on-agents`](skills/always-on-agents/) | You are building an agent that wakes on events or timers and works while the user is away | A "do you really need it" check, then a design for five parts (event inbox, timers, memory, permissions, outbox) with SQL and Markdown templates and a verifiable checklist |
+| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch and you have its exported `code.html` | The HTML structure and Tailwind classes copied as-is, Tailwind compiled at build time, and browser screenshots checked against the export |
 
 Helper files travel with each skill, so install the **whole folder**, not just `SKILL.md`:
 
@@ -35,6 +36,7 @@ Helper files travel with each skill, so install the **whole folder**, not just `
 - `debug-with-logs`: `WORKFLOW.md` (12-step flow), `LOGS.md` (good vs bad logs, minimum fields, where logs live on each platform), `BUG_REPORT.md` (bug report template)
 - `project-essentials`: `MANDATORY.md`; one short file per essential in `essentials/`; `.env.example`, `CHANGELOG.md`, `GATE_REPORT.md` (gate table), and `WAIVERS.md` (waiver log) in `templates/`
 - `always-on-agents`: `PRINCIPLES.md` (analogy first, then formal definition), `CHECKLIST.md` (verifiable checks per part); `inbox.sql`, `timers.sql`, `outbox.sql`, `MEMORY.md`, `PERMISSIONS.md`, `SEND_POLICY.md` in `templates/`
+- `stitch-ui`: the steps are in `SKILL.md`; `README.md` is the short note for people
 
 ### How they fit together
 
@@ -49,9 +51,10 @@ flowchart LR
   A -. after choosing a tier .-> F["project-essentials<br/>mandatory items by tier"]
   A -. agent that wakes itself .-> G["always-on-agents<br/>inbox, timers, memory,<br/>permissions, outbox"]
   G -.-> B
+  C -. Stitch export .-> H["stitch-ui<br/>port code.html as-is"]
 ```
 
-You don't need all of them. Start wherever you are: no architecture yet → `architecture-from-idea`; architecture agreed → `agent-constraint-docs`; docs in place → `vibe-coding-loop` (once per task, not one chat for a whole app); a no-exceptions rule → `architecture-guardrails`; a bug at any stage → `debug-with-logs`; starting or releasing → `project-essentials`; building an agent that wakes on events or timers → `always-on-agents`.
+You don't need all of them. Start wherever you are: no architecture yet → `architecture-from-idea`; architecture agreed → `agent-constraint-docs`; docs in place → `vibe-coding-loop` (once per task, not one chat for a whole app); a no-exceptions rule → `architecture-guardrails`; a bug at any stage → `debug-with-logs`; starting or releasing → `project-essentials`; building an agent that wakes on events or timers → `always-on-agents`; a Google Stitch `code.html` to implement → `stitch-ui`.
 
 ### Skills usage map
 
@@ -136,7 +139,7 @@ Agents scan a directory named `skills`. `NAVIGATION.md` stays in the parent of t
 
 `<parent>` is one of the paths listed in the tables below: a project directory `.agents`, `.cursor`, `.claude`, or `.codex`, or the home directory `~/.agents`, `~/.cursor`, `~/.claude`, or `~/.codex`. The same relative placement covers those eight. It does not cover a scan directory with another name or another depth. Copying these files was checked as a file layout on Linux. It was not checked on Windows, inside a running agent, via `$skill-installer`, or as Cloud Agent sync of `~/.cursor/skills/`.
 
-Run this from the catalog root. Set `PARENT` to the parent directory, not to the `skills` directory itself. If `NAVIGATION.md` is already there, or any of these seven skill folders is already there, or `skills` exists and is not a directory, the copy stops. It does not overwrite those files and it does not merge into them. Other skill folders already in that `skills` directory are left as they are.
+Run this from the catalog root. Set `PARENT` to the parent directory, not to the `skills` directory itself. If `NAVIGATION.md` is already there, or any skill folder named in the list below is already there, or `skills` exists and is not a directory, the copy stops. It does not overwrite those files and it does not merge into them. Other skill folders already in that `skills` directory are left as they are.
 
 ```bash
 PARENT=/absolute/path/to/project/.agents
@@ -153,7 +156,7 @@ if [ -e "$PARENT/docs/five-checks.md" ]; then
   printf '%s\n' "STOP: $PARENT/docs/five-checks.md already exists. Not overwriting."
   exit 1
 fi
-for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents; do
+for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui; do
   if [ -e "$PARENT/skills/$name" ]; then
     printf '%s\n' "STOP: $PARENT/skills/$name already exists. Not merging."
     exit 1
@@ -167,7 +170,7 @@ cp scripts/check-routing.ps1 "$PARENT/docs/check-routing.ps1"
 cp evals/routing.json "$PARENT/docs/routing.json"
 ```
 
-`cp -R skills/.` copies the skill folders, including dotfiles inside them. Copying a single skill still needs `NAVIGATION.md` in that same parent for `../../NAVIGATION.md`. Links in `NAVIGATION.md` to skills you did not copy will not resolve. `docs/five-checks.md` is what `../../docs/five-checks.md` resolves to. The block above is the full copy of all seven. If these seven skills are already installed, do not use this script: it stops instead of overwriting. Replace those seven folders using [docs/five-checks.md](docs/five-checks.md).
+`cp -R skills/.` copies the skill folders, including dotfiles inside them. Copying a single skill still needs `NAVIGATION.md` in that same parent for `../../NAVIGATION.md`. Links in `NAVIGATION.md` to skills you did not copy will not resolve. `docs/five-checks.md` is what `../../docs/five-checks.md` resolves to. The block above is the full copy of the skills named in that list. If they are already installed, do not use this script: it stops instead of overwriting. Replace those folders using [docs/five-checks.md](docs/five-checks.md).
 
 ### Cursor
 
@@ -226,11 +229,13 @@ Phrase your request close to a skill's description, or name the skill. Agents pi
 
 > I want an agent that checks my project every morning and pings me only when something changed. Follow always-on-agents: first ask whether it really needs to be always-on, then design the inbox, timers, memory, permissions, and outbox. No feature code yet.
 
-Chinese trigger phrases in the descriptions also work, for example「还没定架构」「下一步写文档」「开始编码」「出错了」「上线前检查」「常驻 agent」「每天早上发我」.
+> Stitch exported code.html. Follow stitch-ui: copy the structure and class names as-is, compile Tailwind locally at build time, and save screenshots at 1440×900 and 390×844.
+
+Chinese trigger phrases in the descriptions also work, for example「还没定架构」「下一步写文档」「开始编码」「出错了」「上线前检查」「常驻 agent」「每天早上发我」「code.html」「谷歌 Stitch」「画面走样」.
 
 ## Five borrowed checks
 
-Excuse tables, five stop lines, lighter skill files, a seven-sentence routing check, and three review questions before merge. How to use and update them: [docs/five-checks.md](docs/five-checks.md). Red-line wording still lives only in `MANDATORY.md`. The routing script checks these seven descriptions. It does not prove a live agent will pick the right skill.
+Excuse tables, five stop lines, lighter skill files, a routing check with one sentence per skill, and three review questions before merge. How to use and update them: [docs/five-checks.md](docs/five-checks.md). Red-line wording still lives only in `MANDATORY.md`. The routing script checks the descriptions listed in `evals/routing.json`. It does not prove a live agent will pick the right skill.
 
 ## Good to know
 

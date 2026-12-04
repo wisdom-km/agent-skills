@@ -25,6 +25,7 @@
 | [`debug-with-logs`](skills/debug-with-logs/) | 出了问题，还不知道原因 | 复现步骤、按 `request_id` 读日志得出的根因、最小修复和回归测试，以及一份可以直接交给 AI 的 bug 报告 |
 | [`project-essentials`](skills/project-essentials/) | 开新项目、接手项目、给别人用或发布 | 所有 Skill 共用的强制项清单（[`MANDATORY.md`](skills/project-essentials/MANDATORY.md)），以及按档位列出的软件必备件 |
 | [`always-on-agents`](skills/always-on-agents/) | 要做一个被事件或定时器叫醒、用户不在时也干活的 agent | 先判断是否真的需要常驻，再设计五个部件（事件收件箱、定时器、记忆、权限、发件箱），附 SQL 和 Markdown 模板及可验证的检查清单 |
+| [`stitch-ui`](skills/stitch-ui/) | 画面稿是 Google Stitch 导出的 `code.html`，要做进项目或相对稿走样了 | 类名和层级原样搬进界面，构建期编译 Tailwind，并用浏览器在两档视口对照稿 |
 
 每个 Skill 都有配套文件，所以要安装**整个文件夹**，不要只拷 `SKILL.md`：
 
@@ -35,6 +36,7 @@
 - `debug-with-logs`：`WORKFLOW.md`（12 步定位流程）、`LOGS.md`（好坏日志对比、最少字段、各平台日志在哪看）、`BUG_REPORT.md`（bug 报告模板）
 - `project-essentials`：`MANDATORY.md`；`essentials/` 下每个必备件一个短文件；`templates/` 下有 `.env.example`、`CHANGELOG.md`、`GATE_REPORT.md`（门禁表）、`WAIVERS.md`（豁免记录）
 - `always-on-agents`：`PRINCIPLES.md`（先类比、再定义）、`CHECKLIST.md`（每个部件的可验证检查项）；`templates/` 下有 `inbox.sql`、`timers.sql`、`outbox.sql`、`MEMORY.md`、`PERMISSIONS.md`、`SEND_POLICY.md`
+- `stitch-ui`：`SKILL.md` 是步骤；`README.md` 是给人看的短说明
 
 ### 它们怎么配合
 
@@ -49,9 +51,10 @@ flowchart LR
   A -. 选完档位 .-> F["project-essentials<br/>按档位勾选强制项"]
   A -. 会自己醒来的 agent .-> G["always-on-agents<br/>收件箱、定时器、记忆、<br/>权限、发件箱"]
   G -.-> B
+  C -. Stitch 稿 .-> H["stitch-ui<br/>原样搬 code.html"]
 ```
 
-不必全用，从你现在所处的那一步开始：还没定架构，用 `architecture-from-idea`；架构定了，用 `agent-constraint-docs`；文档有了，用 `vibe-coding-loop`（每个任务用一次，不要一个对话做完整个应用）；有不能例外的规则，用 `architecture-guardrails`；任何阶段出了 bug，用 `debug-with-logs`；开工或发布，用 `project-essentials`；要做被事件或定时器叫醒的 agent，用 `always-on-agents`。
+不必全用，从你现在所处的那一步开始：还没定架构，用 `architecture-from-idea`；架构定了，用 `agent-constraint-docs`；文档有了，用 `vibe-coding-loop`（每个任务用一次，不要一个对话做完整个应用）；有不能例外的规则，用 `architecture-guardrails`；任何阶段出了 bug，用 `debug-with-logs`；开工或发布，用 `project-essentials`；要做被事件或定时器叫醒的 agent，用 `always-on-agents`；画面稿是 Stitch 的 `code.html`，用 `stitch-ui`。
 
 ### Skills 使用地图
 
@@ -136,7 +139,7 @@ agent 扫描的是名为 `skills` 的目录。`NAVIGATION.md` 放在这个目录
 
 `<parent>` 用下面表格里的路径：项目里的 `.agents`、`.cursor`、`.claude`、`.codex`，或用户目录里的 `~/.agents`、`~/.cursor`、`~/.claude`、`~/.codex`。这八个位置的相对关系相同。扫描目录不叫 `skills`，或还隔着别的层级时，不在这八个之内。这些文件的拷贝只在 Linux 上按文件布局核对过。没有在 Windows 上核对，没有在正在运行的 agent 里核对，没有用 `$skill-installer` 核对，也没有核对 Cloud Agent 对 `~/.cursor/skills/` 的同步。
 
-在目录根执行下面的命令。`PARENT` 指向上一级，不要指到 `skills` 本身。如果那里已经有 `NAVIGATION.md`，或者这七个 Skill 文件夹里已经有同名的一个，或者 `skills` 存在但不是目录，拷贝会停。不停下来覆盖，也不把目录合并进去。该 `skills` 目录里其他名字的 Skill 文件夹保持不动。
+在目录根执行下面的命令。`PARENT` 指向上一级，不要指到 `skills` 本身。如果那里已经有 `NAVIGATION.md`，或者下面名单里的 Skill 文件夹已经有同名的一个，或者 `skills` 存在但不是目录，拷贝会停。不停下来覆盖，也不把目录合并进去。该 `skills` 目录里其他名字的 Skill 文件夹保持不动。
 
 ```bash
 PARENT=/absolute/path/to/project/.agents
@@ -153,7 +156,7 @@ if [ -e "$PARENT/docs/five-checks.md" ]; then
   printf '%s\n' "STOP: $PARENT/docs/five-checks.md already exists. Not overwriting."
   exit 1
 fi
-for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents; do
+for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui; do
   if [ -e "$PARENT/skills/$name" ]; then
     printf '%s\n' "STOP: $PARENT/skills/$name already exists. Not merging."
     exit 1
@@ -167,7 +170,7 @@ cp scripts/check-routing.ps1 "$PARENT/docs/check-routing.ps1"
 cp evals/routing.json "$PARENT/docs/routing.json"
 ```
 
-`cp -R skills/.` 会连同 Skill 文件夹里的点文件一起拷。只拷一个 Skill 时，同一个上一级仍然要有 `NAVIGATION.md`，`../../NAVIGATION.md` 才找得到；`NAVIGATION.md` 里指向没拷贝的 Skill 的链接对不上。`docs/five-checks.md` 让 `../../docs/five-checks.md` 找得到。上面这一段是七个一起拷的完整步骤。已经装过、要换成带门口的这一版时，不要用这段会停下来的脚本，按 [docs/five-checks.md](docs/five-checks.md) 的「装到 agent 能读到的地方」替换这七个文件夹。
+`cp -R skills/.` 会连同 Skill 文件夹里的点文件一起拷。只拷一个 Skill 时，同一个上一级仍然要有 `NAVIGATION.md`，`../../NAVIGATION.md` 才找得到；`NAVIGATION.md` 里指向没拷贝的 Skill 的链接对不上。`docs/five-checks.md` 让 `../../docs/five-checks.md` 找得到。上面这一段是名单里这些 Skill 一起拷的完整步骤。已经装过时，不要用这段会停下来的脚本，按 [docs/five-checks.md](docs/five-checks.md) 的「装到 agent 能读到的地方」替换名单里的文件夹。
 
 ### Cursor
 
@@ -226,11 +229,13 @@ Claude 会按 `description` 自动选用，也可以直接输入 `/architecture-
 
 > 我想做一个 agent，每天早上检查我的项目，有变化才通知我。请按 always-on-agents：先问清楚是不是真的需要常驻，再设计收件箱、定时器、记忆、权限和发件箱，先不要写业务代码。
 
-也可以不提英文名，直接说「还没定架构」「下一步写文档」「开始编码」「出错了」「上线前检查」「常驻 agent」「每天早上发我」，这些短语已经写在触发说明里。
+> Stitch 导出了 code.html，按它做界面。请按 stitch-ui：类名和层级原样搬，用本地构建期 Tailwind，不要手写成 CSS。做完在 1440×900 和 390×844 留截图。
+
+也可以不提英文名，直接说「还没定架构」「下一步写文档」「开始编码」「出错了」「上线前检查」「常驻 agent」「每天早上发我」「code.html」「谷歌 Stitch」「画面走样」，这些短语已经写在触发说明里。
 
 ## 五条借用
 
-借口本、警报清单、轻口袋、抢答测验、三个检查员。用法和更新步骤在 [docs/five-checks.md](docs/five-checks.md)。红线全文仍只在 `MANDATORY.md`。抢答脚本只核对这七本的触发词，不代表真实会话里 agent 一定会选对。
+借口本、警报清单、轻口袋、抢答测验、三个检查员。用法和更新步骤在 [docs/five-checks.md](docs/five-checks.md)。红线全文仍只在 `MANDATORY.md`。抢答脚本只核对 routing.json 里这些 Skill 的触发词，不代表真实会话里 agent 一定会选对。
 
 ## 使用须知
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skills 使用地图</title>
 <!--
-空白模板。七个路线上的名字都是未核实，没有编造使用记录。
+空白模板。路线上七个名字都是未核实。stitch-ui 在路线以外，关系写在 NAVIGATION.md。没有编造使用记录。
 维护步骤只写在技能库 NAVIGATION.md。本文件不连外部字体、脚本、图片或网络。
 改状态时，路线节点和「站点说明」里的状态词要写成一样，并和 SKILL_MAP.md 的记录标记相同。
 本页生成时间不能拿来充当源更新时间。路线以外的名字不要加连线。
@@ -238,7 +238,7 @@ footer { margin-top: 1rem; color: var(--muted); font-size: 0.78rem; }
     <header>
       <p class="kicker">静态快照 · 双击本文件用浏览器打开 · 不会自己更新</p>
       <h1>Skills 路线</h1>
-      <p class="banner" id="banner">空白模板。下面七个名字都还是未核实，不是某个项目的真实记录。</p>
+      <p class="banner" id="banner">空白模板。路线上七个名字都还是未核实。stitch-ui 在路线以外，不是某个项目的真实记录。</p>
       <p class="status-line" id="status-line">正在用：没有。这一段没有标成正在用的 Skill。用过、下一步、卡住都还没有。</p>
       <dl class="meta">
         <dt>项目</dt>
@@ -369,12 +369,19 @@ footer { margin-top: 1rem; color: var(--muted); font-size: 0.78rem; }
       </section>
       <section class="extras" aria-label="路线以外的名字">
         <h2>路线以外</h2>
-        <p class="note" id="extra-count">共 0 个。不在已知路线上，这里不画线。</p>
+        <p class="note" id="extra-count">共 1 个。不画进主路线。关系以技能库 NAVIGATION.md 的文字为准。</p>
         <label class="filter">按英文名筛选
           <input id="extra-filter" type="search" placeholder="例如 skill 名" autocomplete="off">
         </label>
         <p class="note" id="extra-empty" hidden>没有符合的名字。</p>
-        <ul id="extras"></ul>
+        <ul id="extras">
+          <li data-name="stitch-ui"><a href="#fact-stitch-ui">stitch-ui</a> · 有条件才用 · 未核实。有 Google Stitch 的 code.html 时，从 vibe-coding-loop 打开。</li>
+        </ul>
+        <details class="fact" id="fact-stitch-ui" data-state="unverified">
+          <summary><span class="sid">stitch-ui</span> <span class="state">未核实</span></summary>
+          <p class="reason"><span class="k">理由</span>还没有理由。</p>
+          <p class="evidence"><span class="k">证据</span>还没有证据。</p>
+        </details>
       </section>
     </aside>
 
