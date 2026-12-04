@@ -70,7 +70,7 @@ description: >-
 - **Constraints**：不要做什么、不要扩大范围、架构禁令。任务碰到新边界（入口、适配器、外部调用）时，写明要加哪些日志（按 ARCH 日志节）
 - **Done when**：可观察的验收，以及要跑的命令和预期退出码；加上「G1 门禁表里本档 MUST 全部是 PASS 或 WAIVED」
 
-有 UI 或交互时，说明「修好长什么样」。两种合理方案都说得通时，先由人选定。出处：[How OpenAI uses Codex](https://openai.com/business/guides-and-resources/how-openai-uses-codex/)；[Claude Code 最佳实践](https://code.claude.com/docs/en/best-practices)。
+有 UI 或交互时，说明「修好长什么样」。两种合理方案都说得通时，先由人选定。画面稿是 Stitch 的 `code.html` 时，Done when 还包括 `stitch-ui` 要求的两档截图路径。没有截图就写未核实，不写还原完成。出处：[How OpenAI uses Codex](https://openai.com/business/guides-and-resources/how-openai-uses-codex/)；[Claude Code 最佳实践](https://code.claude.com/docs/en/best-practices)。
 
 做完判据：任务单可以交给一个没读过聊天记录的人（或新会话）接着做。
 
@@ -95,6 +95,7 @@ description: >-
 ## 4. 在架构里实现
 
 - 新代码模仿已有的代表性功能，而不是另起一套分层。
+- 这一轮是把 Stitch 稿搬进界面：先打开 `stitch-ui`，再写视图。类名和层级按那本技能原样搬。
 - 业务规则放 core；UI 只经 seam 调用；新依赖边必须落在允许矩阵里。
 - 强制不变量，不微管实现（harness）：在边界校验数据形状，但不为了风格琐事加规则。
 - 人已经打好地基时，不要让 agent 在 UI 层塞进本该属于 core 的逻辑（Sora 文：模型缺深层架构判断时会这样做）。
@@ -120,7 +121,7 @@ description: >-
 
 **修 bug 时先读日志，再读代码。** 原因还不清楚时，先按 `debug-with-logs` 定位（复现 → 按请求 ID 读日志 → 根因假设 → 最小修复 → 回归测试），再回到这里提交和审查。日志定位不到问题时，先补上缺的那条日志，再修 bug。补的日志是修复的一部分，同一个 PR 提交，并写回 ARCH 事件表。OpenAI 的团队让 agent 直接查询日志、指标和链路，才能自己验证「启动在 800ms 内完成」这类要求（[Harness Engineering](https://openai.com/index/harness-engineering/)）。
 
-做完判据：PR 或 `docs/evidence/` 里有命令、退出码、精确提交号、环境和证据位置，必要时有去掉授权头的日志。文字说「点过了」或产物文件在，不算真人操作，也不算视觉合格。有界面时核对渲染出来的结果，改完再核对一次。这不表示审美已经合格。本 skill 不规定界面方案。
+做完判据：PR 或 `docs/evidence/` 里有命令、退出码、精确提交号、环境和证据位置，必要时有去掉授权头的日志。文字说「点过了」或产物文件在，不算真人操作，也不算视觉合格。有界面时核对渲染出来的结果，改完再核对一次。稿来自 Stitch 时，核对清单在 `stitch-ui`，jsdom 单测不算那张清单。这不表示审美已经合格。本 skill 不规定界面方案。
 
 ## 6. 独立审查
 
@@ -181,6 +182,7 @@ OpenAI 建议用审查工作流，并且可以在离代码近的 `AGENTS.md` 里
 - [ ] 任务有 Goal / Context / Constraints / Done when
 - [ ] 非小任务有自包含计划
 - [ ] 有命令与退出码，没有口头「全过」；验法在该项目已有命令表（或表里链接的短说明）里
+- [ ] 这一轮搬了 Stitch 稿时，证据里有 1440×900 和 390×844 的截图路径，或写明未核实
 - [ ] 每个 PASS 能对上当前精确提交；被阻断和未核实没有写成通过或豁免
 - [ ] 审查结论写了精确提交；没有靠放宽这次的检查来通过
 - [ ] 没有一次做多个切片

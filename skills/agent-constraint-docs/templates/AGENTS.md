@@ -37,6 +37,7 @@
 | 任务类型 | 先读 |
 | --- | --- |
 | 改 UI，不改规则 | ARCH 分层与 seam；RULES 中 UI–core 交接 |
+| 按 Stitch 的 code.html 改画面 | 打开技能库的 `stitch-ui`。单测绿不算画面核对 |
 | 改业务规则 | PRD 对应 US/AC；ARCH 领域与测试策略 |
 | 加适配器 / 换服务商 | ARCH 端口与依赖矩阵 |
 | 改门禁或仓库工具 | 停下问人；读 ARCH 门禁表 |

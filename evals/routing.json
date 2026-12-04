@@ -6,7 +6,8 @@
     "architecture-guardrails",
     "debug-with-logs",
     "project-essentials",
-    "always-on-agents"
+    "always-on-agents",
+    "stitch-ui"
   ],
   "cases": [
     {
@@ -43,6 +44,11 @@
       "sentence": "请做一个常驻 agent，每天早上发我。",
       "anchor": "每天早上发我",
       "skill": "always-on-agents"
+    },
+    {
+      "sentence": "Stitch 导出了 code.html，按它做界面。",
+      "anchor": "code.html",
+      "skill": "stitch-ui"
     }
   ]
 }
