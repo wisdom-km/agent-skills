@@ -5,8 +5,10 @@ description: >-
   implement or update it from the exported code.html: copy the HTML structure
   and Tailwind class names as-is, compile Tailwind at build time as a local
   devDependency, and check the rendered page in a browser against the export.
-  Also when the user says Stitch, code.html, 谷歌 Stitch, 按 Stitch 稿做界面,
-  画面走样, 像素还原, 不要把 Tailwind 手写成 CSS.
+  Also when the agent should pull the screen through Stitch MCP and save
+  code.html locally, or the user says Stitch, code.html, Google Stitch,
+  谷歌 Stitch, 按 Stitch 稿做界面, 画面走样, 像素还原, 不要把 Tailwind 手写成 CSS,
+  自动导出, 自动下载, DESIGN_V2, download_file.
 ---
 # 把 Stitch 稿原样搬进界面
 
@@ -39,13 +41,14 @@ description: >-
 | 没有备份，却要对真实用户数据删除、覆盖或改结构 | 只做可逆的部分。这是红线 R-2。 |
 | 没有真实命令输出，却要写 PASS 或「做完了」 | 没有证据就写 FAIL。这是红线 R-3。 |
 | 页面要加载 `cdn.tailwindcss.com` 或字体 CDN | 改成本地构建期编译和本地字体或系统字体。运行时零外网。 |
-| 还没读过这份 `code.html` 就开始写样式 | 先读稿。没有导出目录就问路径。 |
+| 还没读过这份 `code.html` 就开始写样式 | 先读稿。没有本地文件就问路径，或按第 0 步用 Stitch MCP 拉。 |
+| 把 `generate_screen_from_text` 返回的 UUID 当成已经在画布上 | 先确认画布节点。对不上就按第 0 步换路径，不编一份 HTML。 |
 
-有 Google Stitch 导出的 `code.html`，要把画面做进项目，或已做的画面相对稿走样时，使用本 skill。产品有界面、架构还在定的时候，来源决定写在 `architecture-from-idea`；本 skill 从已导出的稿开始搬。
+有 Google Stitch 的 `code.html`，要把画面做进项目，或已做的画面相对稿走样时，使用本 skill。稿可以是网页导出的，也可以是 Stitch MCP 拉到本机的。产品有界面、架构还在定的时候，来源决定写在 `architecture-from-idea`；本 skill 从本地那份 `code.html` 开始搬。
 
 **使用地图。** 维护步骤只在 [`NAVIGATION.md`](../../NAVIGATION.md)，这里不重复。
 
-没有 `code.html` 就不用这本。用户明确说这屏不用 Stitch 时，按他的原话做，不把本技能的步骤套上去。视觉方向、排版原则、原生 App 规范各自有别的技能；那些是出稿之前的事。
+本地没有 `code.html`、Stitch MCP 也拉不到时，停下问，不凭记忆仿。用户明确说这屏不用 Stitch 时，按他的原话做，不把本技能的步骤套上去。视觉方向、排版原则、原生 App 规范各自有别的技能；那些是出稿之前的事。
 
 配套 skill：
 - 还没选档、还没定 UI 与 core 分开：先用 `architecture-from-idea`。本步不装依赖、不改页面。
@@ -54,11 +57,36 @@ description: >-
 
 不要在本 skill 里写死 Tailwind 的版本号、某条图标库的 API，或某个项目的导出目录。
 
-## 第 0 步：确认稿在哪
+## 第 0 步：拿到本地 code.html
 
-向用户要导出目录。每个画面一份 `code.html`。读完要搬的那几份再写代码。目录没给就停下问，不凭记忆仿，也不到别的盘上猜。
+两条路拿到的是同一份原始 HTML。读完再写代码。目录没给、又拉不下来，就停下问。不凭记忆仿，也不到别的盘上猜。密钥只留在本机 MCP 配置里，不写进仓库、日志或提示词。
 
-做完判据：要搬的每个画面都有一份读过的 `code.html` 路径。
+### 方案一：网页导出
+
+在 [Google Stitch](https://stitch.google.com/) 里新建项目、做出画面，由人把每个画面导出到本机文件夹。助手只读人给出的路径。每个画面一份 `code.html`。
+
+### 方案二：Stitch MCP 拉到本机
+
+Antigravity 以及其他已经接上 Stitch MCP 的助手可以在对话里设计，并把原始 HTML 和预览图写到本机，不必再手工导出、也不必来回拷贝。接法以官方说明为准：[Stitch via MCP](https://stitch.withgoogle.com/docs/mcp/setup/)。远端地址是 `https://stitch.googleapis.com/mcp`。Antigravity 在 Agent 面板打开 MCP Servers，把密钥放进本机配置。
+
+先看当前会话里实际有哪些工具，再选下面一条。官方把两套接口分开写在 [generate-design](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/generate-design/SKILL.md)：
+
+- **MCP v2**（有 `canvas_list`、`file_get`、`conversation_send_message`）：用 `conversation_send_message` 生成或修改。然后 `canvas_list` 找出画布上的 SCREEN 节点和 `sourceUri`，用 `file_get` 取出 HTML，写成 `code.html`。超时不要重试同一次生成；改查 `conversation_list` 或再列一次画布。
+- **MCP v1**（有 `download_file`、`generate_screen_from_text`、`edit_screens`）：`download_file` 的 `name` 用画面的 `htmlCode.name`，形如 `projects/{projectId}/files/{fileId}`。返回里的 `html` 是原文。有 `screenshot.name` 时再拉预览图，字段是 base64 的 `image`。
+
+不要用 curl 或网页抓取去下 `downloadUrl`。那条地址要凭证，拿回来的是包一层的 JSON，不是原始 HTML。
+
+2026-12-06 在 Antigravity 上对一个 `DESIGN_V2` 画布项目的实测：
+
+- 已经挂在画布上、编号以 `node_` 开头的稿，`download_file` 能拉回完整原始 HTML。
+- 同一个 `DESIGN_V2` 项目里，`generate_screen_from_text` 返回的是普通 UUID 句柄。服务端没有把它挂成画布节点，`download_file` 找不到这些新句柄。
+- 想免手动导出：新建一个标准项目再生成，或对已有的 `node_` 节点用 `edit_screens` 改，完成后再 `download_file`。走官方 v2 时，生成后先用 `canvas_list` 确认节点在画布上，再 `file_get`。
+
+旧的 v1 项目在 `/mcp/v2` 上被 `canvas_*` 或 `file_*` 拒绝时，按官方说明打开 `https://stitch.withgoogle.com/projects/<projectId>` 升级成画布项目，或另建一个画布项目。这次升级步骤没有在本库里再测一遍。
+
+落盘目录由这一轮约定，不写死某个盘符。每个画面一个目录，里面是 `code.html`，有预览图就放在旁边。把精确路径交给接下来写界面的助手。
+
+做完判据：要搬的每个画面都有一份读过的本地 `code.html` 路径。网页导出的和 MCP 拉下来的，从第 1 步起相同。
 
 ## 第 1 步：记下这份稿的三样合同
 

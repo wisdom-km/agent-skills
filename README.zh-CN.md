@@ -36,7 +36,7 @@
 | 出错了，还不知道为什么 | [`debug-with-logs`](skills/debug-with-logs/) | 昨天还好好的，今天白屏了。先别改代码。按日志告诉我断在哪一层。 |
 | 新项目、接手，或准备给别人用 | [`project-essentials`](skills/project-essentials/) | 这是新项目，上线前检查一下哪些是强制的。每项先做最低版。 |
 | 用户不在时也要做事的助手 | [`always-on-agents`](skills/always-on-agents/) | 请做一个常驻 agent，每天早上发我。先问是不是真的需要，再设计五个部件。先别写功能代码。 |
-| 画面稿是 Google Stitch 导出的 `code.html` | [`stitch-ui`](skills/stitch-ui/) | Stitch 导出了 code.html，按它做界面。类名和层级原样搬，并在 1440×900 和 390×844 留截图。 |
+| 画面稿来自 Google Stitch | [`stitch-ui`](skills/stitch-ui/) | 网页导出，或用 Stitch MCP 把 `code.html` 拉到本机。类名和层级原样搬，并在 1440×900 和 390×844 留截图。 |
 
 不说英文名也可以。这些词已经写在触发说明里：「还没定架构」「下一步写文档」「可以合入了吗」「下一步做门禁」「昨天还好好的」「上线前检查」「每天早上发我」「code.html」、Google Stitch、「画面走样」。
 
@@ -64,7 +64,7 @@ flowchart LR
 2. 文档有了，每个编码任务用一次 `vibe-coding-loop`。一个对话做完整个应用会留下半成品。
 3. `project-essentials` 贯穿全程，不是顺序里的一站。开工和发布时按档位核对。
 4. 有不能例外的规则，才用 `architecture-guardrails`。任何阶段出了问题、原因还不知道，都先用 `debug-with-logs`，修好再回到编码循环。
-5. 只有要做被事件或定时器叫醒的助手，才用 `always-on-agents`。只有画面稿是 Stitch 的 `code.html`，才用 `stitch-ui`。
+5. 只有要做被事件或定时器叫醒的助手，才用 `always-on-agents`。只有画面稿是 Google Stitch 的 `code.html`（网页导出，或 Stitch MCP 拉到本机），才用 `stitch-ui`。
 
 图和每条关系的出处在 [`NAVIGATION.md`](NAVIGATION.md)。本仓库只保存这张总图。某个项目用过哪些技能，记在那个项目自己根目录的 `SKILL_MAP.md` 和 `SKILL_MAP.html`。空白稿在 [`SKILL_MAP.md`](skills/agent-constraint-docs/templates/SKILL_MAP.md) 和 [`SKILL_MAP.html`](skills/agent-constraint-docs/templates/SKILL_MAP.html)。两个项目可以共用这一份技能目录，使用记录仍然分开。
 
@@ -81,7 +81,7 @@ flowchart LR
 | [`debug-with-logs`](skills/debug-with-logs/) | 报错、崩溃、白屏、测试失败，或「昨天还好好的」，原因还不知道 | 复现步骤、按 `request_id` 读出的根因、最小修复、一条回归测试、一份可以直接交给助手的 bug 报告 |
 | [`project-essentials`](skills/project-essentials/) | 开新项目、接手、准备给别人用或发布 | 全体技能共用的强制清单 [`MANDATORY.md`](skills/project-essentials/MANDATORY.md)，以及按档位列出的软件必备件 |
 | [`always-on-agents`](skills/always-on-agents/) | 要做一个被事件或定时器叫醒、用户不在时也干活的助手 | 先判断是不是真的需要。需要的话，设计五个部件：收件箱、定时器、记忆、权限、发件箱。这一步不写功能代码。它大部分时间在睡觉，被叫醒才做一段。表结构是本库自己的，还没有做过大规模验证 |
-| [`stitch-ui`](skills/stitch-ui/) | 画面稿是 Google Stitch 导出的 `code.html`，要做进项目，或已经做的画面相对稿走样了 | 层级和 Tailwind 类名原样搬进界面，构建期在本地编译 Tailwind，两档视口的截图对照稿。没有 `code.html` 就不用这本 |
+| [`stitch-ui`](skills/stitch-ui/) | 画面稿是 Google Stitch 的 `code.html`，要做进项目，或已经做的画面相对稿走样了 | 层级和 Tailwind 类名原样搬进界面，构建期在本地编译 Tailwind，两档视口的截图对照稿。稿可以网页导出，也可以由 Stitch MCP 拉到本机。怎么拉、`DESIGN_V2` 上哪些句柄拉得到，写在这个技能的第 0 步 |
 
 装的时候拷**整个文件夹**。旁边的文件是步骤用到才打开的，只拷 `SKILL.md` 会缺模板。
 

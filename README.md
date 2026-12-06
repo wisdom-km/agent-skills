@@ -36,7 +36,7 @@ You do not need all eight. Say which situation you are in. Finishing one step do
 | Something is broken and you do not know why | [`debug-with-logs`](skills/debug-with-logs/) | It worked yesterday and the screen is blank today. Do not change code yet. Use the logs and tell me which layer broke. |
 | A new project, a takeover, or a release | [`project-essentials`](skills/project-essentials/) | This is a new project. Before release, check which items are mandatory. Do the smallest version of each. |
 | An assistant that should work while you are away | [`always-on-agents`](skills/always-on-agents/) | Build an always-on agent that messages me every morning. First ask whether it really needs to be always-on, then design the five parts. No feature code yet. |
-| A screen designed in Google Stitch, exported as `code.html` | [`stitch-ui`](skills/stitch-ui/) | Stitch exported code.html. Build the screen from it. Copy the structure and class names as-is, and save screenshots at 1440×900 and 390×844. |
+| A screen designed in Google Stitch | [`stitch-ui`](skills/stitch-ui/) | Export from the web, or pull `code.html` with Stitch MCP. Copy the structure and class names as-is, and save screenshots at 1440×900 and 390×844. |
 
 ## How they fit together
 
@@ -62,7 +62,7 @@ If the picture is hard to read:
 2. After the docs exist, use `vibe-coding-loop` once per coding task. One chat for a whole app leaves half-finished work.
 3. `project-essentials` runs alongside the path. It is the checklist at the start and at release.
 4. Use `architecture-guardrails` when a rule cannot have exceptions. At any stage, if something is broken and the cause is unknown, use `debug-with-logs` first, then come back to the coding loop.
-5. Use `always-on-agents` only for an assistant that wakes on events or timers. Use `stitch-ui` only when the screen source is a Stitch `code.html`.
+5. Use `always-on-agents` only for an assistant that wakes on events or timers. Use `stitch-ui` only when the screen source is a Google Stitch `code.html`, from a web export or a Stitch MCP download.
 
 The picture and the source of each arrow are in [`NAVIGATION.md`](NAVIGATION.md). This repository stores that catalog only. A project's own history lives in `SKILL_MAP.md` and `SKILL_MAP.html` at that project's root. Blank copies are [`SKILL_MAP.md`](skills/agent-constraint-docs/templates/SKILL_MAP.md) and [`SKILL_MAP.html`](skills/agent-constraint-docs/templates/SKILL_MAP.html). Two projects can share one skills directory and still keep separate histories.
 
@@ -79,7 +79,7 @@ Reading a skill, or installing it, is not the same as having used it. Opening th
 | [`debug-with-logs`](skills/debug-with-logs/) | An error, a crash, a blank screen, a failing test, or "it worked yesterday", and the cause is still unknown | Repro steps, a root cause read from the logs by `request_id`, a minimal fix, one regression test, and a bug report you can hand to the assistant |
 | [`project-essentials`](skills/project-essentials/) | You start a project, pick one up, or prepare to share or release it | [`MANDATORY.md`](skills/project-essentials/MANDATORY.md), the checklist shared by every skill, and the software basics for the chosen tier |
 | [`always-on-agents`](skills/always-on-agents/) | You want an assistant that wakes on events or timers and works while you are away | A check of whether you really need that, then a design for five parts: inbox, timers, memory, permissions, and outbox. This step writes no feature code. The assistant sleeps most of the time and wakes for one run. The SQL and the checks are this repo's own, and have not been validated at scale |
-| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch and exported as `code.html`, or the built screen has drifted from that export | HTML structure and Tailwind class names copied as-is, Tailwind compiled locally at build time, and screenshots at two viewports checked against the export. With no `code.html`, leave this skill closed |
+| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch as `code.html`, or the built screen has drifted from that file | HTML structure and Tailwind class names copied as-is, Tailwind compiled locally at build time, and screenshots at two viewports checked against the file. The file can be a web export or a Stitch MCP download. Step 0 of the skill says which handles `download_file` can see on a `DESIGN_V2` project |
 
 Install the **whole folder**. The files beside `SKILL.md` are opened only when a step needs them. Copying `SKILL.md` alone drops the templates.
 
