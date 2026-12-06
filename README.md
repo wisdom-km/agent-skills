@@ -2,144 +2,206 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Agent Skills for building software with AI coding agents — from "I only have an idea" to "the agent codes under written rules, and checks block what must not slip through".
+Agent skills for building software with an AI coding assistant. You bring an idea. The assistant picks how strict the project should be, writes the architecture down, then changes code under those rules. If a required item fails, it may not say "done".
 
-Each skill is a folder with a `SKILL.md` file in the [Agent Skills](https://agentskills.io) format, so it works with agents that read that format, such as [Cursor](https://cursor.com/docs/skills), [Claude Code](https://code.claude.com/docs/en/skills), and [Codex](https://learn.chatgpt.com/docs/build-skills).
+Each skill is a folder with a `SKILL.md` file in the [Agent Skills](https://agentskills.io) format. It works with assistants that read that format, including [Cursor](https://cursor.com/docs/skills), [Claude Code](https://code.claude.com/docs/en/skills), and [Codex](https://learn.chatgpt.com/docs/build-skills).
 
-> **Language note:** each skill's `description` (the part agents use to pick a skill) is in English. The skill bodies, helper files, and templates are currently written in Simplified Chinese.
+The assistant chooses a skill from its `description`. That field is in English and includes Chinese trigger phrases. The steps, templates, and helper files are in Simplified Chinese.
 
-## Who this is for
+Think of it as the co-pilot's checklist. The assistant still flies the plane. At fixed moments it ticks every item.
 
-Beginners and "vibe coders" who build with an AI agent but have not yet built up software-engineering habits: designing an architecture before coding, keeping logs that can locate a bug, keeping secrets out of the repo, testing, and being able to roll back.
+## Contents
 
-Think of it as a co-pilot's checklist: the agent still flies the plane, but at fixed moments it must tick every item, and if a required item fails it may not say "done".
+- [Start where you are](#start-where-you-are)
+- [How they fit together](#how-they-fit-together)
+- [The eight skills](#the-eight-skills)
+- [Tiers, gates, and red lines](#tiers-gates-and-red-lines)
+- [Five habits at the door](#five-habits-at-the-door)
+- [Install](#install)
+- [Logs and machine checks](#logs-and-machine-checks)
+- [Repository layout](#repository-layout)
+- [Contributing](#contributing)
 
-## Skills
+## Start where you are
 
-| Skill | Use it when | What you get |
+You do not need all eight. Say which situation you are in. Finishing one step does not open the next, so say what the next step is.
+
+| You are here | Open | You can say |
 | --- | --- | --- |
-| [`architecture-from-idea`](skills/architecture-from-idea/) | You have an idea or a new project and no architecture yet | A path choice (prototype / tracer bullet / long-lived), architecture decisions, and ADRs — before any feature code |
-| [`agent-constraint-docs`](skills/agent-constraint-docs/) | Architecture is agreed; next you write the docs the agent will follow | `AGENTS.md` / `CLAUDE.md`, PRD, ARCHITECTURE, RULES, plus plan, ADR, PR, and task templates |
-| [`vibe-coding-loop`](skills/vibe-coding-loop/) | Docs exist; you are implementing one coding task | A scoped task brief, a plan when needed, the change, real command evidence, a review, and a gate table |
-| [`architecture-guardrails`](skills/architecture-guardrails/) | A rule must hold with no exceptions | A linter, structural test, CI gate, or agent hook with fix-it messages; copy-in gate templates for your project |
-| [`debug-with-logs`](skills/debug-with-logs/) | Something is broken and you don't know why yet | Repro steps, a root cause read from the logs by `request_id`, a minimal fix with a regression test, and a bug report you can hand to the AI |
-| [`project-essentials`](skills/project-essentials/) | You start, take over, share, or release a project | The mandatory checklist shared by all skills ([`MANDATORY.md`](skills/project-essentials/MANDATORY.md)) and the software basics by tier |
-| [`always-on-agents`](skills/always-on-agents/) | You are building an agent that wakes on events or timers and works while the user is away | A "do you really need it" check, then a design for five parts (event inbox, timers, memory, permissions, outbox) with SQL and Markdown templates and a verifiable checklist |
-| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch and you have its exported `code.html` | The HTML structure and Tailwind classes copied as-is, Tailwind compiled at build time, and browser screenshots checked against the export |
+| You have an idea and no architecture yet | [`architecture-from-idea`](skills/architecture-from-idea/) | I have not chosen an architecture, and I do not know how to split the layers. Choose prototype, tracer bullet, or long-lived, and write the decisions down. Do not write feature code yet. |
+| Architecture is agreed and not written down yet | [`agent-constraint-docs`](skills/agent-constraint-docs/) | Architecture is agreed. The next step is the docs. Generate the documents the assistant will follow. |
+| Docs exist and you have one coding task | [`vibe-coding-loop`](skills/vibe-coding-loop/) | The docs are in place. This round does only this: … (describe the feature). When you finish, give me the G1 gate table. |
+| You are about to merge | [`vibe-coding-loop`](skills/vibe-coding-loop/) | Ready to merge? Three reviewers, one sentence each, with evidence. If any sentence is missing, do not say it can merge. |
+| A rule must hold with no exceptions | [`architecture-guardrails`](skills/architecture-guardrails/) | The next step is a gate. Turn this rule into CI. Do not leave it as prose. |
+| Something is broken and you do not know why | [`debug-with-logs`](skills/debug-with-logs/) | It worked yesterday and the screen is blank today. Do not change code yet. Use the logs and tell me which layer broke. |
+| A new project, a takeover, or a release | [`project-essentials`](skills/project-essentials/) | This is a new project. Before release, check which items are mandatory. Do the smallest version of each. |
+| An assistant that should work while you are away | [`always-on-agents`](skills/always-on-agents/) | Build an always-on agent that messages me every morning. First ask whether it really needs to be always-on, then design the five parts. No feature code yet. |
+| A screen designed in Google Stitch, exported as `code.html` | [`stitch-ui`](skills/stitch-ui/) | Stitch exported code.html. Build the screen from it. Copy the structure and class names as-is, and save screenshots at 1440×900 and 390×844. |
 
-Helper files travel with each skill, so install the **whole folder**, not just `SKILL.md`:
+You can also use the Chinese triggers that already live in the descriptions: 「还没定架构」「下一步写文档」「可以合入了吗」「下一步做门禁」「昨天还好好的」「上线前检查」「每天早上发我」「code.html」「谷歌 Stitch」「画面走样」.
 
-- `architecture-from-idea`: `DEMO.md` (prototype path), `LONG.md` (long-lived path), `PRINCIPLES.md` (plain-language explanations of terms)
-- `agent-constraint-docs`: blank templates in `templates/`
-- `vibe-coding-loop`: `SKILL.md` only
-- `architecture-guardrails`: check recipes in `recipes/` (including [`logging.md`](skills/architecture-guardrails/recipes/logging.md) and [`mandatory-gates.md`](skills/architecture-guardrails/recipes/mandatory-gates.md)); copy-in gate files in [`templates/project/`](skills/architecture-guardrails/templates/project/)
-- `debug-with-logs`: `WORKFLOW.md` (12-step flow), `LOGS.md` (good vs bad logs, minimum fields, where logs live on each platform), `BUG_REPORT.md` (bug report template)
-- `project-essentials`: `MANDATORY.md`; one short file per essential in `essentials/`; `.env.example`, `CHANGELOG.md`, `GATE_REPORT.md` (gate table), and `WAIVERS.md` (waiver log) in `templates/`
-- `always-on-agents`: `PRINCIPLES.md` (analogy first, then formal definition), `CHECKLIST.md` (verifiable checks per part); `inbox.sql`, `timers.sql`, `outbox.sql`, `MEMORY.md`, `PERMISSIONS.md`, `SEND_POLICY.md` in `templates/`
-- `stitch-ui`: the steps are in `SKILL.md`; `README.md` is the short note for people
+## How they fit together
 
-### How they fit together
+A solid arrow is the usual next step. A dashed arrow is conditional, and you can take it again later.
 
 ```mermaid
 flowchart LR
-  A["1. architecture-from-idea<br/>pick a tier, decide architecture"] --> B["2. agent-constraint-docs<br/>write docs for the agent"]
-  B --> C["3. vibe-coding-loop<br/>one loop per coding task"]
-  B --> D["4. architecture-guardrails<br/>hard rules become checks"]
+  A["architecture-from-idea"] --> B["agent-constraint-docs"]
+  B --> C["vibe-coding-loop"]
+  A -.-> F["project-essentials"]
+  A -.-> G["always-on-agents"]
+  B -.-> D["architecture-guardrails"]
   C -.-> D
-  C -. bug .-> E["debug-with-logs<br/>locate it with logs"]
-  E -. commit the fix .-> C
-  A -. after choosing a tier .-> F["project-essentials<br/>mandatory items by tier"]
-  A -. agent that wakes itself .-> G["always-on-agents<br/>inbox, timers, memory,<br/>permissions, outbox"]
+  C -.-> E["debug-with-logs"]
+  E -.-> C
   G -.-> B
-  C -. Stitch export .-> H["stitch-ui<br/>port code.html as-is"]
+  C -.-> H["stitch-ui"]
 ```
 
-You don't need all of them. Start wherever you are: no architecture yet → `architecture-from-idea`; architecture agreed → `agent-constraint-docs`; docs in place → `vibe-coding-loop` (once per task, not one chat for a whole app); a no-exceptions rule → `architecture-guardrails`; a bug at any stage → `debug-with-logs`; starting or releasing → `project-essentials`; building an agent that wakes on events or timers → `always-on-agents`; a Google Stitch `code.html` to implement → `stitch-ui`.
+If the picture is hard to read:
 
-### Skills usage map
+1. No architecture yet: `architecture-from-idea` chooses the tier. Once it is agreed, `agent-constraint-docs` writes the documents the assistant will follow.
+2. After the docs exist, use `vibe-coding-loop` once per coding task. One chat for a whole app leaves half-finished work.
+3. `project-essentials` runs alongside the path. It is the checklist at the start and at release.
+4. Use `architecture-guardrails` when a rule cannot have exceptions. At any stage, if something is broken and the cause is unknown, use `debug-with-logs` first, then come back to the coding loop.
+5. Use `always-on-agents` only for an assistant that wakes on events or timers. Use `stitch-ui` only when the screen source is a Stitch `code.html`.
 
-The diagram above says how the skills relate. It is not a project's progress, and it is not a system architecture. You do not need Python, Node, or any other runtime to use it, and nothing runs in the background. Reading or installing a skill does not execute it.
+The picture and the source of each arrow are in [`NAVIGATION.md`](NAVIGATION.md). This repository stores that catalog only. A project's own history lives in `SKILL_MAP.md` and `SKILL_MAP.html` at that project's root. Blank copies are [`SKILL_MAP.md`](skills/agent-constraint-docs/templates/SKILL_MAP.md) and [`SKILL_MAP.html`](skills/agent-constraint-docs/templates/SKILL_MAP.html). Two projects can share one skills directory and still keep separate histories.
 
-The picture and a text fallback are in [`NAVIGATION.md`](NAVIGATION.md). This repository stores that catalog only. Each project keeps two files in its own root: `SKILL_MAP.md` (the record) and `SKILL_MAP.html` (a static route map you open by double-click). Copy them from [`SKILL_MAP.md`](skills/agent-constraint-docs/templates/SKILL_MAP.md) and [`SKILL_MAP.html`](skills/agent-constraint-docs/templates/SKILL_MAP.html). Two projects can share one skills directory and still have different histories. A skill the agent has not judged yet stays unverified. Reading a skill is not use, and use is not finished work.
+Reading a skill, or installing it, is not the same as having used it. Opening the HTML page does not update those two files. The paragraph to paste for a brand-new project is under "新项目第一次" in [`NAVIGATION.md`](NAVIGATION.md).
 
-At the start of work the agent reads the `skills/` folders with its ordinary file tools. If the project root is unclear, it does not write. At the end of a work segment it updates the Markdown, then the HTML beside it, and tells you what it used, what it is using now, what is next, and what is blocked. Opening the HTML does not watch the folder. If the HTML cannot be written, the old page stays and the agent says it is stale. Without new information it does not retry that write, and a refused write is not a successful update.
+## The eight skills
 
-## Tiers and mandatory gates
-
-Everyday version: a pre-flight checklist. Not "I think it's all fine", but a fixed list ticked at fixed moments; one required item fails, the plane does not take off.
-
-Formal version: [`MANDATORY.md`](skills/project-essentials/MANDATORY.md) is the single source of mandatory items M-01 to M-15. Each item is **MUST** (stop if not met), **SHOULD** (report, but continue), or **—** (not applicable), depending on the project tier.
-
-**Three tiers**, chosen in `architecture-from-idea`:
-
-| Tier | What it is | MUST items |
+| Skill | What it does | What you get |
 | --- | --- | --- |
-| Prototype (demo) | Answers one question, then is thrown away | 7: version control (M-01), one command to run + README (M-02), no secrets in the repo (M-03), minimal logging (M-04), no swallowed errors (M-05), the AI explains each change in plain words before commit (M-07), committed lockfile (M-09) |
-| Tracer bullet | The thinnest real end-to-end path, kept as the skeleton | 10: M-01 to M-09 in stronger form (structured logs with `request_id`, smoke + regression tests, independent AI review, CI) plus M-12 decisions and architecture notes |
-| Long-lived | Will evolve, ship, and be changed by several people or agents | 11: everything in tracer bullet (stronger again) plus M-13 version number, CHANGELOG, and rollback steps |
+| [`architecture-from-idea`](skills/architecture-from-idea/) | You have an idea or a new project. Choose a path before any feature code | A tier, layers and a dependency rule, and one ADR per key decision. If the product has a screen, the ADR records where the visual source lives |
+| [`agent-constraint-docs`](skills/agent-constraint-docs/) | Architecture is agreed, or being agreed, and the next step is the docs the assistant will follow | `AGENTS.md`, PRD, ARCHITECTURE, RULES, plus plan, ADR, PR, and task templates. `AGENTS.md` stays a short index, about 100 lines |
+| [`vibe-coding-loop`](skills/vibe-coding-loop/) | Docs exist. One round per coding task | A scoped task, a plan when the task is not small, the change, real command evidence, a review, and a gate table |
+| [`architecture-guardrails`](skills/architecture-guardrails/) | A rule must hold with no exceptions, as a linter, structural test, CI check, or hook | A check whose failure message says how to fix it, plus gate files you can copy into the project |
+| [`debug-with-logs`](skills/debug-with-logs/) | An error, a crash, a blank screen, a failing test, or "it worked yesterday", and the cause is still unknown | Repro steps, a root cause read from the logs by `request_id`, a minimal fix, one regression test, and a bug report you can hand to the assistant |
+| [`project-essentials`](skills/project-essentials/) | You start a project, pick one up, or prepare to share or release it | [`MANDATORY.md`](skills/project-essentials/MANDATORY.md), the checklist shared by every skill, and the software basics for the chosen tier |
+| [`always-on-agents`](skills/always-on-agents/) | You want an assistant that wakes on events or timers and works while you are away | A check of whether you really need that, then a design for five parts: inbox, timers, memory, permissions, and outbox. This step writes no feature code. The assistant sleeps most of the time and wakes for one run. The SQL and the checks are this repo's own, and have not been validated at scale |
+| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch and exported as `code.html`, or the built screen has drifted from that export | HTML structure and Tailwind class names copied as-is, Tailwind compiled locally at build time, and screenshots at two viewports checked against the export. With no `code.html`, leave this skill closed |
 
-- **Conditional items:** if the project stores real user data, M-11 data safety applies to every tier; if other people can reach it, M-10 (8 beginner security basics) applies to every tier, and long-lived projects add M-14 health checks and error reporting (OWASP ASVS L1 self-check recommended).
-- **Prototype tests:** a smoke test is recommended, not required; but if tests exist and fail, the prototype is blocked too.
-- **Unknown tier:** ask first; if nobody can answer, run as tracer bullet and say so in the gate table.
-- **Four gates:** G0 before starting, G1 before calling a task done, G2 before merge, G3 before release. Every row in the gate table is PASS (with evidence: command and exit code, commit, file path, or log line), FAIL, WAIVED, or N/A. Any MUST that is FAIL means "not met" — no "done", no merge, no release.
-- **Waivers:** only the user's own words count; they are recorded in the project's `docs/WAIVERS.md` (long-lived projects also write an ADR). The agent cannot waive anything itself.
-- **Three red lines, never waivable:** no secrets in the repo; no irreversible operation on real user data without a backup; no invented test or check results.
+Install the **whole folder**. The files beside `SKILL.md` are opened only when a step needs them. Copying `SKILL.md` alone drops the templates.
 
-Every skill starts with the same short gate block, and the `AGENTS.md` template carries a "mandatory items" section so any agent reads it each session.
-
-### Logging from day one
-
-Without logs, a bug found in testing leaves you guessing. So logging is designed in at the architecture step (structured logs, levels, one `request_id` across all layers, never log secrets or personal data), written into the ARCHITECTURE and RULES templates, added by `vibe-coding-loop` when code crosses a boundary, and used by `debug-with-logs` to locate bugs. [`LOGS.md`](skills/debug-with-logs/LOGS.md) lists the minimum fields and where logs live on web, server, browser extension, desktop, CLI, iOS, Android, React Native, and Flutter.
-
-## Machine-layer gates and their limits
-
-Written rules only ask the agent to stop and report; an AI can still ignore them. What actually blocks is a required CI check, a hook, or branch protection. [`architecture-guardrails/templates/project/`](skills/architecture-guardrails/templates/project/) holds files you copy into your own project:
-
-| File | What it does |
+| Skill | Copy these too |
 | --- | --- |
-| `scripts/check` (+ `scripts/check.ps1` for PowerShell) | One command that runs every machine-checkable MUST for your tier and exits non-zero on failure: secrets (including git history, via gitleaks), env files tracked, missing lockfiles, empty `catch` / `except: pass`, README run command, failing tests, missing CI |
-| `scripts/check.conf` | Your tier, whether you store real data / are public, and your run / test / install commands |
-| `.pre-commit-config.yaml` | Secret scan and fast checks before each commit |
-| `.github/workflows/ci.yml` | Runs `scripts/check --ci` on every PR and push to `main` |
-| `scripts/agent-stop-hook`, `.claude/settings.json`, `.cursor/hooks.json`, `.codex/hooks.json` | Run the check when the agent tries to finish |
-| `.cursor/rules/mandatory.mdc` | A Cursor Always Apply rule pointing at the mandatory section of `AGENTS.md` |
+| `architecture-from-idea` | `DEMO.md` (prototype), `LONG.md` (long-lived), `PRINCIPLES.md` (plain-language terms), `LOGGING.md` (log fields) |
+| `agent-constraint-docs` | Blank files in `templates/`, including the usage-map templates `SKILL_MAP.md` and `SKILL_MAP.html` |
+| `vibe-coding-loop` | `SKILL.md` only |
+| `architecture-guardrails` | `recipes/` (dependency direction, file size, hooks, logging, mandatory gates); `templates/project/` (copy into your project) |
+| `debug-with-logs` | `WORKFLOW.md` (the locating steps), `LOGS.md` (what a useful log looks like, and where logs live on each platform), `BUG_REPORT.md` |
+| `project-essentials` | `MANDATORY.md`; one short file per essential in `essentials/`; `.env.example`, `CHANGELOG.md`, `GATE_REPORT.md`, and `WAIVERS.md` in `templates/` |
+| `always-on-agents` | `PRINCIPLES.md`, `CHECKLIST.md`; `inbox.sql`, `timers.sql`, `outbox.sql`, `MEMORY.md`, `PERMISSIONS.md`, and `SEND_POLICY.md` in `templates/` |
+| `stitch-ui` | The steps are in `SKILL.md`. `README.md` is the short note for people |
 
-Setup, the full check list, branch protection steps, and a deliberate-violation test are in [`recipes/mandatory-gates.md`](skills/architecture-guardrails/recipes/mandatory-gates.md). If your project already has some of these files, merge them instead of overwriting.
+## Tiers, gates, and red lines
 
-Honest limits:
+Everyday version: a pre-flight checklist. The full list is only [`MANDATORY.md`](skills/project-essentials/MANDATORY.md), items M-01 to M-15. This section is the short form.
 
-- **Hooks differ by agent** (checked against each vendor's hooks docs): Claude Code and Codex stop hooks can make the agent keep working when the check fails. Cursor's stop hook **cannot block** the agent from finishing; it can only send an automatic follow-up message (up to 5 times by default).
-- `git commit --no-verify` skips pre-commit, and a red CI run only blocks merging once branch protection requires it (and admins are not allowed to bypass).
-- The checks are heuristics: they can miss things and can report false positives. Only parts of M-01–M-06, M-08, and M-09 can be machine-checked; the rest relies on the gate table and review.
-- Not yet verified in a real environment — tracked in [issue #8](https://github.com/wisdom-km/agent-skills/issues/8): hooks firing inside live agent sessions, `check.ps1` on Windows PowerShell 5.1, the CI workflow on real GitHub Actions, and branch protection blocking a merge in a live repo. So far the templates have only been tested with scripts on Linux.
+Each item is **MUST** (stop if it fails), **SHOULD** (write it in the table; you may continue if it fails), or **—** (not used at this tier).
+
+### Three tiers
+
+Chosen in `architecture-from-idea`.
+
+| Tier | In one sentence | MUST items that always apply |
+| --- | --- | --- |
+| Prototype | Answers one question, then is thrown away. The first line of the README says it will be thrown away | 7: version control (M-01), one command to run plus a README (M-02), no secrets in the repo (M-03), minimal logs (M-04), no swallowed errors (M-05), the assistant explains the change in plain words before commit (M-07), committed lockfile (M-09) |
+| Tracer bullet | The thinnest real path through the whole system, kept as the skeleton | 10: a stronger M-01 through M-09, plus decision and architecture notes (M-12) |
+| Long-lived | Will evolve, ship, and be changed by several people or assistants | 11: everything in the tracer bullet, plus a version number, CHANGELOG, and rollback steps (M-13) |
+
+Two conditions depend on the project:
+
+- It stores real user data (marked [D]): every tier also does data safety (M-11).
+- Other people can reach it (marked [P]): every tier also does the 8 beginner security basics (M-10). A long-lived project also adds health checks and error reporting (M-14).
+
+A smoke test on a prototype is recommended. If tests already exist and they fail, the prototype is blocked too.
+
+If the tier is unknown, ask. If nobody can answer, run as a tracer bullet and say so on the first row of the gate table.
+
+An architecture built so the system can keep changing is a poor fit for a throwaway prototype. A throwaway approach is a poor fit for a system that must keep evolving.
+
+### Four gates
+
+| Gate | When | If it fails |
+| --- | --- | --- |
+| G0 start | After the tier is chosen, before the first line of feature code. Also when you pick up an existing project | Fill the required items first |
+| G1 done | Before calling a task done. Also after each bug fix | Do not call it done |
+| G2 merge | Before merging into the main branch | Do not merge. Three reviewers, one sentence each, with evidence |
+| G3 release | Before the first time other people use it, and before every release | Do not release |
+
+Projects with no pull request, committing straight to the main branch (most prototypes): check the G2 items together with G1 before each commit.
+
+Each cell is only **PASS**, **FAIL**, **WAIVED**, or **N/A**. A PASS needs evidence: the command and its exit code, the full commit id, the environment, a file path, or a log line. No evidence means FAIL. If a permission or the network blocked the check, that is also FAIL, and the evidence says what blocked it. The blank table is [`GATE_REPORT.md`](skills/project-essentials/templates/GATE_REPORT.md).
+
+A waiver counts only when you say so in your own words, recorded in the project's `docs/WAIVERS.md`. The assistant cannot waive an item by itself. A long-lived project also writes an ADR for each waiver.
+
+### Three red lines
+
+They apply at every tier. Nothing anyone says can waive them. The full text is in `MANDATORY.md`.
+
+1. **R-1** Secrets do not enter the repo, and they do not enter logs.
+2. **R-2** No irreversible change to real user data (delete, overwrite, or change structure) without a backup.
+3. **R-3** Do not invent test results or check results, including evidence in the gate table.
+
+## Five habits at the door
+
+These five habits are borrowed from how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is used, and written into these eight skills. That pack's 26 skills are not copied here. How to use and update them: [`docs/five-checks.md`](docs/five-checks.md).
+
+| Habit | Where | What it does |
+| --- | --- | --- |
+| Excuse table | Top of every `SKILL.md` | The left column is the excuse the assistant likes to give. The right column is the required action |
+| Stop lines | Next to the excuse table, always five rows | See it, stop. The first three rows are the red lines above |
+| Light pocket | `SKILL.md` keeps the steps and the evidence of done | Longer explanations live in the files beside it, opened when a step needs them |
+| Routing quiz | [`evals/routing.json`](evals/routing.json) | Eight sentences a person might say. Each sentence matches one skill. After you change a trigger, run `pwsh scripts/check-routing.ps1` from the repo root |
+| Three reviewers | `vibe-coding-loop`, step 6 | Before merge, one sentence each: did it work, is it safe, is the architecture still there. These sentences are not new item numbers |
+
+A passing quiz means the eight trigger phrases do not collide. It does not start an assistant, and it does not prove a live chat will pick the right skill.
 
 ## Install
 
-Clone the catalog, then copy from **its root** (the directory that contains `NAVIGATION.md` and `skills/`). The catalog and the directory an agent scans are not the same tree.
+Using these skills needs no Python, Node, or any other runtime. Put the folders where the assistant scans. Installing them does not run the steps.
 
-```text
-agent-skills/                 catalog root, after clone
-  NAVIGATION.md
-  README.md
-  README.zh-CN.md
-  LICENSE
-  skills/<skill-name>/SKILL.md
-```
+Clone this catalog, then copy **from its root**. The root contains `NAVIGATION.md` and `skills/`. The catalog and the directory an assistant scans are not the same tree.
 
-Do not copy this repository's `AGENTS.md` or `docs/approvals.md`. Do not copy `SKILL_MAP.md` or `SKILL_MAP.html` out to a shared directory. The blank map templates stay inside `skills/agent-constraint-docs/templates/`. Each project keeps its own two map files at that project's root.
-
-Agents scan a directory named `skills`. `NAVIGATION.md` stays in the parent of that directory. A skill file links to `../../NAVIGATION.md`, and `NAVIGATION.md` links to `skills/<name>/...`. Both resolve with this layout:
+The assistant scans a directory named `skills`. `NAVIGATION.md` stays in the parent of that directory. Links inside a skill to `../../NAVIGATION.md` and `../../docs/five-checks.md` point at that parent.
 
 ```text
 <parent>/
   NAVIGATION.md
   docs/five-checks.md
+  docs/check-routing.ps1
+  docs/routing.json
   skills/<skill-name>/SKILL.md
 ```
 
-`<parent>` is one of the paths listed in the tables below: a project directory `.agents`, `.cursor`, `.claude`, or `.codex`, or the home directory `~/.agents`, `~/.cursor`, `~/.claude`, or `~/.codex`. The same relative placement covers those eight. It does not cover a scan directory with another name or another depth. Copying these files was checked as a file layout on Linux. It was not checked on Windows, inside a running agent, via `$skill-installer`, or as Cloud Agent sync of `~/.cursor/skills/`.
+`<parent>` is one of the eight paths below. The relative placement is the same for all eight. A scan directory with another name, or another depth, is outside these eight.
 
-Run this from the catalog root. Set `PARENT` to the parent directory, not to the `skills` directory itself. If `NAVIGATION.md` is already there, or any skill folder named in the list below is already there, or `skills` exists and is not a directory, the copy stops. It does not overwrite those files and it does not merge into them. Other skill folders already in that `skills` directory are left as they are.
+| Location | Who sees it |
+| --- | --- |
+| `.agents/skills/`, `.cursor/skills/`, `.claude/skills/`, or `.codex/skills/` inside a project | That project |
+| `~/.agents/skills/`, `~/.cursor/skills/`, `~/.claude/skills/`, or `~/.codex/skills/` | Projects on this machine |
+
+Copy these together:
+
+- The complete skill folders under `skills/`, including dotfiles inside them
+- `NAVIGATION.md` to `<parent>/NAVIGATION.md`
+- `docs/five-checks.md` to `<parent>/docs/five-checks.md`
+- `scripts/check-routing.ps1` to `<parent>/docs/check-routing.ps1`
+- `evals/routing.json` to `<parent>/docs/routing.json`
+
+A project's own documents come from the templates in `agent-constraint-docs`. This repository's [`AGENTS.md`](AGENTS.md) and [`docs/approvals.md`](docs/approvals.md) stay here: the first is this catalog's pointer for assistants, the second is this catalog's own approval log. A project's usage record stays at that project's root. It does not go into `<parent>`, and it does not go into a global skills directory.
+
+The copy stops, and does not overwrite or merge, when `<parent>` already has `NAVIGATION.md`, already has `docs/five-checks.md`, has a `skills` path that is not a directory, or already has any of the eight skill folders named below. Other skill folders already in that `skills` directory are left as they are. When these skills are already installed, replace those eight folders using "装到 agent 能读到的地方" in [`docs/five-checks.md`](docs/five-checks.md).
+
+The bash block below was checked as a file layout on Linux. It was not checked on Windows, inside a running assistant, via `$skill-installer`, or as Cloud Agent sync of `~/.cursor/skills/`.
+
+Run it from this repository's root. `PARENT` is the parent directory, not the `skills` directory itself.
+
+<details>
+<summary>First install (bash; stops when a name is already there)</summary>
 
 ```bash
 PARENT=/absolute/path/to/project/.agents
@@ -170,105 +232,127 @@ cp scripts/check-routing.ps1 "$PARENT/docs/check-routing.ps1"
 cp evals/routing.json "$PARENT/docs/routing.json"
 ```
 
-`cp -R skills/.` copies the skill folders, including dotfiles inside them. Copying a single skill still needs `NAVIGATION.md` in that same parent for `../../NAVIGATION.md`. Links in `NAVIGATION.md` to skills you did not copy will not resolve. `docs/five-checks.md` is what `../../docs/five-checks.md` resolves to. The block above is the full copy of the skills named in that list. If they are already installed, do not use this script: it stops instead of overwriting. Replace those folders using [docs/five-checks.md](docs/five-checks.md).
+</details>
+
+<details>
+<summary>First install (PowerShell; the same stop rules)</summary>
+
+This block does the same job as the bash above, so it can be pasted on Windows. It has not been checked in a real environment. If the skills are already installed, use the replace steps in [`docs/five-checks.md`](docs/five-checks.md).
+
+Run it from this repository's root. Change `$PARENT` to your parent directory.
+
+```powershell
+$PARENT = "$env:USERPROFILE\.agents"
+
+if (Test-Path -LiteralPath (Join-Path $PARENT "NAVIGATION.md")) {
+  Write-Output "STOP: $PARENT\NAVIGATION.md already exists. Not overwriting."
+  exit 1
+}
+$skillsDir = Join-Path $PARENT "skills"
+if ((Test-Path -LiteralPath $skillsDir) -and -not (Test-Path -LiteralPath $skillsDir -PathType Container)) {
+  Write-Output "STOP: $PARENT\skills exists and is not a directory. Not merging."
+  exit 1
+}
+if (Test-Path -LiteralPath (Join-Path $PARENT "docs\five-checks.md")) {
+  Write-Output "STOP: $PARENT\docs\five-checks.md already exists. Not overwriting."
+  exit 1
+}
+$names = @(
+  "architecture-from-idea", "agent-constraint-docs", "vibe-coding-loop",
+  "project-essentials", "architecture-guardrails", "debug-with-logs",
+  "always-on-agents", "stitch-ui"
+)
+foreach ($name in $names) {
+  if (Test-Path -LiteralPath (Join-Path $skillsDir $name)) {
+    Write-Output "STOP: $PARENT\skills\$name already exists. Not merging."
+    exit 1
+  }
+}
+New-Item -ItemType Directory -Force -Path $skillsDir, (Join-Path $PARENT "docs") | Out-Null
+Get-ChildItem -LiteralPath "skills" -Force | ForEach-Object {
+  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $skillsDir $_.Name) -Recurse
+}
+Copy-Item -LiteralPath "NAVIGATION.md" -Destination (Join-Path $PARENT "NAVIGATION.md")
+Copy-Item -LiteralPath "docs\five-checks.md" -Destination (Join-Path $PARENT "docs\five-checks.md")
+Copy-Item -LiteralPath "scripts\check-routing.ps1" -Destination (Join-Path $PARENT "docs\check-routing.ps1")
+Copy-Item -LiteralPath "evals\routing.json" -Destination (Join-Path $PARENT "docs\routing.json")
+```
+
+</details>
+
+Copying a single skill still needs `NAVIGATION.md` in that same parent, or the links inside the skill do not resolve. Links in `NAVIGATION.md` to skills you did not copy will not resolve either.
 
 ### Cursor
 
-From the [Cursor Agent Skills docs](https://cursor.com/docs/skills):
+From the [Cursor Agent Skills docs](https://cursor.com/docs/skills). Inside a project, use `.cursor/skills/` or `.agents/skills/`. For every project on this machine, use `~/.cursor/skills/` or `~/.agents/skills/`. For compatibility, Cursor also reads `.claude/skills/` and `.codex/skills/`. Type `/` in Agent chat and search for a skill name to run it by hand.
 
-| Location | Scope |
-| --- | --- |
-| `.cursor/skills/` or `.agents/skills/` in your project | That project |
-| `~/.cursor/skills/` or `~/.agents/skills/` | All projects on your machine |
-
-Cursor also loads `.claude/skills/` and `.codex/skills/` (and the matching home-directory folders) for compatibility. Type `/` in Agent chat and search for a skill name to invoke it manually. Cursor does not import skills from a GitHub URL on its own (its "From GitHub Repository" import needs a `.cursor-plugin/marketplace.json`, which this repo does not have), so copy the folders. Skills in `~/.cursor/skills/` reach Cloud Agents only after you sync them; see the docs.
+Cursor does not import this repo from a GitHub URL alone. Its "From GitHub Repository" import needs a `.cursor-plugin/marketplace.json`, which this repo does not have. Skills in `~/.cursor/skills/` reach Cloud Agents only after you sync them; see the Cursor docs. This repo has not checked that sync.
 
 ### Claude Code
 
-From the [Claude Code skills docs](https://code.claude.com/docs/en/skills):
-
-| Location | Scope |
-| --- | --- |
-| `.claude/skills/<skill-name>/SKILL.md` in your project | Sessions in that repository; commit it to share with your team |
-| `~/.claude/skills/<skill-name>/SKILL.md` | All your projects on this machine |
-
-Claude picks a skill from its `description`, or you can run it directly, for example `/architecture-from-idea`.
+From the [Claude Code skills docs](https://code.claude.com/docs/en/skills). Inside a project, use `.claude/skills/<name>/SKILL.md` and commit it so the team gets it. For every project on this machine, use `~/.claude/skills/<name>/SKILL.md`. Claude picks a skill from its `description`, or you can run `/architecture-from-idea` directly.
 
 ### Codex
 
-From the [Build skills docs](https://learn.chatgpt.com/docs/build-skills):
+From the [Build skills docs](https://learn.chatgpt.com/docs/build-skills). `.agents/skills/` in a repo is scanned from the working directory up to the repository root. `~/.agents/skills/` is available in any repository. You can also ask the built-in `$skill-installer` to download skills. Mention a skill with `$`, or run `/skills`. Restart Codex if a new skill does not appear. This repo has not been checked through `$skill-installer`.
 
-| Location | Scope |
+### Other assistants
+
+Put each complete skill folder wherever that product's documentation says it reads `SKILL.md` folders, and keep `NAVIGATION.md` in the parent of `skills`. Skills do not move between products by themselves.
+
+## Logs and machine checks
+
+Without logs, a failing test is a guess. The architecture step therefore decides the logs up front: structured, leveled, one `request_id` through every layer, and no secrets or personal data. The field list is [`LOGGING.md`](skills/architecture-from-idea/LOGGING.md). When something breaks, `debug-with-logs` uses that id to find the layer. [`LOGS.md`](skills/debug-with-logs/LOGS.md) lists the minimum fields, and where logs live for web, server, browser extension, desktop, command line, iOS, Android, React Native, and Flutter.
+
+A rule that lives only in a document can only ask the assistant to stop and report. What actually blocks a merge is a required CI check, a hook, and branch protection. Files you can copy into a project are in [`templates/project/`](skills/architecture-guardrails/templates/project/). Setup, which item each check covers, how to turn on branch protection, and how to prove a deliberate violation is rejected, are in [`recipes/mandatory-gates.md`](skills/architecture-guardrails/recipes/mandatory-gates.md). If the project already has a file of the same name, merge into it. A straight overwrite drops the project's own settings.
+
+| File to put in the project | What it does |
 | --- | --- |
-| `.agents/skills/` in your repo (scanned from the working directory up to the repository root) | That repository |
-| `~/.agents/skills/` | You, in any repository |
+| `scripts/check`, and `scripts/check.ps1` for Windows | One command runs the machine-checkable items for the tier. If a MUST fails, the exit code is not 0 |
+| `scripts/check.conf` | The tier, whether real user data is stored, whether other people can reach it, and the run, test, and install commands |
+| `.pre-commit-config.yaml` | Secret scan and a fast check before each commit |
+| `.github/workflows/ci.yml` | On every pull request and every push to `main`, runs `scripts/check --ci` |
+| `scripts/agent-stop-hook`, plus `.claude/settings.json`, `.cursor/hooks.json`, and `.codex/hooks.json` | Runs the check when the assistant tries to stop |
+| `.cursor/rules/mandatory.mdc` | Cursor reads this every time. It points at the mandatory section of the project's `AGENTS.md` |
 
-You can also ask the built-in `$skill-installer` to download skills from a repository. Mention a skill with `$` or run `/skills`. Codex detects new skills automatically; restart it if one does not appear.
+The limits, stated as they are:
 
-### Other agents
-
-Put each complete skill folder wherever that product's documentation says it reads `SKILL.md` folders. Skills do not move between products by themselves; install them in each environment you use.
-
-## Getting started
-
-Phrase your request close to a skill's description, or name the skill. Agents pick skills by matching the `description`; finishing one step does not automatically open the next, so say what the next step is.
-
-> I have a software idea and the architecture is not decided yet. Follow architecture-from-idea: clarify the product, choose prototype vs tracer bullet vs long-lived, then record the architecture. Do not write feature code yet.
-
-> Architecture is agreed. Follow agent-constraint-docs and generate the agent-facing docs.
-
-> The docs are in place. Follow vibe-coding-loop: write the task brief first, then implement: … (describe the feature)
-
-> Turn this no-exceptions rule into a machine check. Follow architecture-guardrails and make it a linter or CI gate, not just prose.
-
-> Saving fails with error ID r-7f3a9c. Follow debug-with-logs: don't change code yet; find the logs, tell me which layer broke, and give a root-cause hypothesis with the log lines that support it.
-
-> This is a new project; it will store user data and other people will use it. Follow project-essentials: list what I must do now, minimum version of each first.
-
-> Is this task done? Follow vibe-coding-loop and output the G1 gate table. If any MUST fails, don't call it done; tell me how to fix it.
-
-> I want an agent that checks my project every morning and pings me only when something changed. Follow always-on-agents: first ask whether it really needs to be always-on, then design the inbox, timers, memory, permissions, and outbox. No feature code yet.
-
-> Stitch exported code.html. Follow stitch-ui: copy the structure and class names as-is, compile Tailwind locally at build time, and save screenshots at 1440×900 and 390×844.
-
-Chinese trigger phrases in the descriptions also work, for example「还没定架构」「下一步写文档」「开始编码」「出错了」「上线前检查」「常驻 agent」「每天早上发我」「code.html」「谷歌 Stitch」「画面走样」.
-
-## Five borrowed checks
-
-Excuse tables, five stop lines, lighter skill files, a routing check with one sentence per skill, and three review questions before merge. How to use and update them: [docs/five-checks.md](docs/five-checks.md). Red-line wording still lives only in `MANDATORY.md`. The routing script checks the descriptions listed in `evals/routing.json`. It does not prove a live agent will pick the right skill.
-
-## Good to know
-
-- These skills borrow ideas from public engineering guidance (Microsoft Engineering Fundamentals, Software Engineering at Google, the Google SRE launch checklist, OpenAI's harness engineering post, Claude Code best practices, DORA, NIST SSDF, OWASP ASVS); sources are listed in `MANDATORY.md` §10. They are not an official standard of any of those organizations.
-- Keep prototype and long-lived methods apart: an architecture built for change is a poor fit for a throwaway prototype, and the reverse.
-- Don't paste a skill's body into your application repo; put the generated project docs (`AGENTS.md`, PRD, ARCHITECTURE, …) there instead.
+- The checks are heuristic. They miss cases, and they false-alarm. Only part of M-01 through M-06, M-08, and M-09 can be checked by a machine. The rest stay on the gate table and in review. A check that is not wired into CI is not "already enforced".
+- `git commit --no-verify` skips the pre-commit check. A red CI check blocks the merge after branch protection marks it required and does not allow administrators to bypass it.
+- The three stop hooks differ (checked against each product's docs): Claude Code and Codex can send the assistant back to keep editing when the check fails. After Claude Code blocks this way 8 times in a row with no tool call in between, the next stop is allowed. Cursor's stop hook cannot block the stop. It can only post a follow-up message, at most 5 times by default. The hook script is bash. How these three assistants run it on Windows is not tested in the template. `check.ps1` was tested on PowerShell 7 on Linux, and was not tested on Windows PowerShell 5.1.
+- What is still unchecked in a real environment is [issue #8](https://github.com/wisdom-km/agent-skills/issues/8): whether the hooks fire in a live assistant session; whether `check.ps1` runs on Windows PowerShell 5.1; whether CI passes on real GitHub Actions; whether branch protection blocks a merge in a real repository.
 
 ## Repository layout
 
-```
-skills/
-  <skill-name>/
-    SKILL.md      # required: YAML frontmatter (name, description) + instructions for the agent
-    README.md     # short human-readable summary
-    ...           # helper files, templates, recipes, scripts
-NAVIGATION.md     # how the skills relate; not a project's usage record
-LICENSE
+```text
+skills/<skill-name>/SKILL.md     steps for the assistant
+NAVIGATION.md                     how the skills relate
+docs/five-checks.md               how to use the five door habits
+docs/approvals.md                 this catalog's own approval log; it stays in this repo
+evals/routing.json                the eight routing-quiz sentences
+scripts/check-routing.ps1         runs those eight sentences
+AGENTS.md                         this catalog's pointer for assistants; it stays in this repo
 README.md
 README.zh-CN.md
-AGENTS.md
+LICENSE
 ```
+
+## Good to know
+
+- The skills borrow ideas from public engineering guidance: Microsoft Engineering Fundamentals, Software Engineering at Google, the Google SRE launch checklist, OpenAI's harness engineering post, Claude Code best practices, DORA, NIST SSDF, and OWASP ASVS. Sources are listed in `MANDATORY.md` section 10. They are not an official standard of any of those organizations.
+- The documents that belong in an application repo are the ones the skills generate: `AGENTS.md`, PRD, ARCHITECTURE, and RULES. The skill text stays in the skills directory.
 
 ## Contributing
 
-Issues and pull requests are welcome — bug reports, unclear steps, broken links, or a check that misfires.
+Issues and pull requests are welcome: unclear steps, broken links, a check that misfires, or a README line that no longer matches the files.
 
-- One folder per skill under `skills/`; the folder name matches `name` in `SKILL.md`.
-- The `description` should say clearly *when* to use the skill — agents rely on it to choose.
+- One folder per skill under `skills/`. The folder name matches `name` in `SKILL.md`.
+- The `description` says when to use the skill. The assistant uses it to decide whether to open the skill. Keep the Chinese trigger phrases in `description`.
 - Reference helper files with relative paths from `SKILL.md`.
-- Don't state anything as verified unless you checked it; mark the rest as unverified.
-- Never commit secrets or real personal data, including in examples.
+- Mark anything you have not checked as unverified.
+- Keep secrets and real personal data out of examples.
 - A new skill is a new folder under `skills/`. If you know how it relates to the others, add a row to [`NAVIGATION.md`](NAVIGATION.md). If you do not know, leave the relationship unknown.
-- Do not record a project's usage status in this repository. That stays in the project's own `SKILL_MAP.md` and `SKILL_MAP.html`.
+- A project's usage status stays in that project's `SKILL_MAP.md` and `SKILL_MAP.html`.
 
 ## License
 
