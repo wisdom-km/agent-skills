@@ -8,7 +8,7 @@ description: >-
   Also when the agent should pull the screen through Stitch MCP and save
   code.html locally, or the user says Stitch, code.html, Google Stitch,
   谷歌 Stitch, 按 Stitch 稿做界面, 画面走样, 像素还原, 不要把 Tailwind 手写成 CSS,
-  自动导出, 自动下载, DESIGN_V2, download_file.
+  自动导出, 自动下载, DESIGN_V2, download_file, 接入 Stitch MCP.
 ---
 # 把 Stitch 稿原样搬进界面
 
@@ -67,7 +67,9 @@ description: >-
 
 ### 方案二：Stitch MCP 拉到本机
 
-Antigravity 以及其他已经接上 Stitch MCP 的助手可以在对话里设计，并把原始 HTML 和预览图写到本机，不必再手工导出、也不必来回拷贝。接法以官方说明为准：[Stitch via MCP](https://stitch.withgoogle.com/docs/mcp/setup/)。远端地址是 `https://stitch.googleapis.com/mcp`。Antigravity 在 Agent 面板打开 MCP Servers，把密钥放进本机配置。
+Cursor、Codex、Claude Code、Grok Build、Antigravity、Gemini CLI 接的是同一台远程服务。各客户端的配置在同目录 [`mcp-setup.zh-CN.md`](mcp-setup.zh-CN.md)，英文在 [`mcp-setup.md`](mcp-setup.md)。官方说明：[Stitch via MCP](https://stitch.withgoogle.com/docs/mcp/setup/)。远端地址是 `https://stitch.googleapis.com/mcp`，请求头是 `X-Goog-Api-Key`。
+
+当前会话里还没有这些工具时，先按那份配置接上，新开对话再拉。接上之后可以在对话里设计，并把原始 HTML 和预览图写到本机。这一步不重写各客户端的配置块。
 
 先看当前会话里实际有哪些工具，再选下面一条。官方把两套接口分开写在 [generate-design](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/generate-design/SKILL.md)：
 

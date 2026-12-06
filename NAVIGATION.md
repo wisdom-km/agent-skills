@@ -98,7 +98,7 @@ flowchart LR
 | `architecture-guardrails` | 有条件，可再用 | 硬规则要变成 lint、CI 或 hook。 | [SKILL.md](skills/architecture-guardrails/SKILL.md) |
 | `debug-with-logs` | 有条件，可再用 | 出了 bug，先按日志定位。 | [SKILL.md](skills/debug-with-logs/SKILL.md) |
 | `always-on-agents` | 只有这类工作才用 | 收件箱、定时器、记忆、权限、发件箱。 | [SKILL.md](skills/always-on-agents/SKILL.md) |
-| `stitch-ui` | 有条件，可再用 | 画面稿是 Google Stitch 的 `code.html`，要原样搬进界面。 | [SKILL.md](skills/stitch-ui/SKILL.md) |
+| `stitch-ui` | 有条件，可再用 | 画面稿是 Google Stitch 的 `code.html`，要原样搬进界面。接入见 [mcp-setup.zh-CN.md](skills/stitch-ui/mcp-setup.zh-CN.md)。 | [SKILL.md](skills/stitch-ui/SKILL.md) |
 
 ## 关系
 

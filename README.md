@@ -15,6 +15,7 @@ Think of it as the co-pilot's checklist. The assistant still flies the plane. At
 - [Start where you are](#start-where-you-are)
 - [How they fit together](#how-they-fit-together)
 - [The eight skills](#the-eight-skills)
+- [Connect Stitch MCP](#connect-stitch-mcp)
 - [Tiers, gates, and red lines](#tiers-gates-and-red-lines)
 - [Five habits at the door](#five-habits-at-the-door)
 - [Install](#install)
@@ -79,7 +80,7 @@ Reading a skill, or installing it, is not the same as having used it. Opening th
 | [`debug-with-logs`](skills/debug-with-logs/) | An error, a crash, a blank screen, a failing test, or "it worked yesterday", and the cause is still unknown | Repro steps, a root cause read from the logs by `request_id`, a minimal fix, one regression test, and a bug report you can hand to the assistant |
 | [`project-essentials`](skills/project-essentials/) | You start a project, pick one up, or prepare to share or release it | [`MANDATORY.md`](skills/project-essentials/MANDATORY.md), the checklist shared by every skill, and the software basics for the chosen tier |
 | [`always-on-agents`](skills/always-on-agents/) | You want an assistant that wakes on events or timers and works while you are away | A check of whether you really need that, then a design for five parts: inbox, timers, memory, permissions, and outbox. This step writes no feature code. The assistant sleeps most of the time and wakes for one run. The SQL and the checks are this repo's own, and have not been validated at scale |
-| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch as `code.html`, or the built screen has drifted from that file | HTML structure and Tailwind class names copied as-is, Tailwind compiled locally at build time, and screenshots at two viewports checked against the file. The file can be a web export or a Stitch MCP download. Step 0 of the skill says which handles `download_file` can see on a `DESIGN_V2` project |
+| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch as `code.html`, or the built screen has drifted from that file | HTML structure and Tailwind class names copied as-is, Tailwind compiled locally at build time, and screenshots at two viewports checked against the file. The file can be a web export or a Stitch MCP download. Step 0 says which handles `download_file` can see. Client setup is [`mcp-setup.md`](skills/stitch-ui/mcp-setup.md) |
 
 Install the **whole folder**. The files beside `SKILL.md` are opened only when a step needs them. Copying `SKILL.md` alone drops the templates.
 
@@ -92,7 +93,13 @@ Install the **whole folder**. The files beside `SKILL.md` are opened only when a
 | `debug-with-logs` | `WORKFLOW.md` (the locating steps), `LOGS.md` (what a useful log looks like, and where logs live on each platform), `BUG_REPORT.md` |
 | `project-essentials` | `MANDATORY.md`; one short file per essential in `essentials/`; `.env.example`, `CHANGELOG.md`, `GATE_REPORT.md`, and `WAIVERS.md` in `templates/` |
 | `always-on-agents` | `PRINCIPLES.md`, `CHECKLIST.md`; `inbox.sql`, `timers.sql`, `outbox.sql`, `MEMORY.md`, `PERMISSIONS.md`, and `SEND_POLICY.md` in `templates/` |
-| `stitch-ui` | The steps are in `SKILL.md`. `README.md` is the short note for people |
+| `stitch-ui` | `SKILL.md` (steps), `README.md` (short note), `mcp-setup.md` and `mcp-setup.zh-CN.md` (how to connect Stitch MCP) |
+
+## Connect Stitch MCP
+
+Google Stitch MCP is one remote server at `https://stitch.googleapis.com/mcp`. The client sends the header `X-Goog-Api-Key`. Create the key in Stitch under Settings, then API Keys. Keep it in `STITCH_API_KEY` or in that client's local config.
+
+Cursor, Codex, Claude Code, Grok Build, Antigravity, and Gemini CLI each have a config block in [`skills/stitch-ui/mcp-setup.md`](skills/stitch-ui/mcp-setup.md). The Chinese copy is [`mcp-setup.zh-CN.md`](skills/stitch-ui/mcp-setup.zh-CN.md). After the server is connected, [`stitch-ui`](skills/stitch-ui/SKILL.md) step 0 is how the assistant saves `code.html`.
 
 ## Tiers, gates, and red lines
 
@@ -324,6 +331,7 @@ The limits, stated as they are:
 
 ```text
 skills/<skill-name>/SKILL.md     steps for the assistant
+skills/stitch-ui/mcp-setup.md     how to connect Stitch MCP; Chinese twin is mcp-setup.zh-CN.md
 NAVIGATION.md                     how the skills relate
 docs/five-checks.md               how to use the five door habits
 docs/approvals.md                 this catalog's own approval log; it stays in this repo

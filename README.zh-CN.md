@@ -15,6 +15,7 @@
 - [你现在在哪一步](#你现在在哪一步)
 - [它们通常怎么配合](#它们通常怎么配合)
 - [八个技能](#八个技能)
+- [接入 Stitch MCP](#接入-stitch-mcp)
 - [三档、四道门、三条红线](#三档四道门三条红线)
 - [门口的五条习惯](#门口的五条习惯)
 - [安装](#安装)
@@ -81,7 +82,7 @@ flowchart LR
 | [`debug-with-logs`](skills/debug-with-logs/) | 报错、崩溃、白屏、测试失败，或「昨天还好好的」，原因还不知道 | 复现步骤、按 `request_id` 读出的根因、最小修复、一条回归测试、一份可以直接交给助手的 bug 报告 |
 | [`project-essentials`](skills/project-essentials/) | 开新项目、接手、准备给别人用或发布 | 全体技能共用的强制清单 [`MANDATORY.md`](skills/project-essentials/MANDATORY.md)，以及按档位列出的软件必备件 |
 | [`always-on-agents`](skills/always-on-agents/) | 要做一个被事件或定时器叫醒、用户不在时也干活的助手 | 先判断是不是真的需要。需要的话，设计五个部件：收件箱、定时器、记忆、权限、发件箱。这一步不写功能代码。它大部分时间在睡觉，被叫醒才做一段。表结构是本库自己的，还没有做过大规模验证 |
-| [`stitch-ui`](skills/stitch-ui/) | 画面稿是 Google Stitch 的 `code.html`，要做进项目，或已经做的画面相对稿走样了 | 层级和 Tailwind 类名原样搬进界面，构建期在本地编译 Tailwind，两档视口的截图对照稿。稿可以网页导出，也可以由 Stitch MCP 拉到本机。怎么拉、`DESIGN_V2` 上哪些句柄拉得到，写在这个技能的第 0 步 |
+| [`stitch-ui`](skills/stitch-ui/) | 画面稿是 Google Stitch 的 `code.html`，要做进项目，或已经做的画面相对稿走样了 | 层级和 Tailwind 类名原样搬进界面，构建期在本地编译 Tailwind，两档视口的截图对照稿。稿可以网页导出，也可以由 Stitch MCP 拉到本机。怎么拉、`DESIGN_V2` 上哪些句柄拉得到，写在第 0 步。各客户端怎么接，写在 [`mcp-setup.zh-CN.md`](skills/stitch-ui/mcp-setup.zh-CN.md) |
 
 装的时候拷**整个文件夹**。旁边的文件是步骤用到才打开的，只拷 `SKILL.md` 会缺模板。
 
@@ -94,7 +95,13 @@ flowchart LR
 | `debug-with-logs` | `WORKFLOW.md`（定位步骤）、`LOGS.md`（好日志长什么样、各平台日志在哪看）、`BUG_REPORT.md` |
 | `project-essentials` | `MANDATORY.md`；`essentials/` 里每个必备件一个短文件；`templates/` 里的 `.env.example`、`CHANGELOG.md`、`GATE_REPORT.md`、`WAIVERS.md` |
 | `always-on-agents` | `PRINCIPLES.md`、`CHECKLIST.md`；`templates/` 里的 `inbox.sql`、`timers.sql`、`outbox.sql`、`MEMORY.md`、`PERMISSIONS.md`、`SEND_POLICY.md` |
-| `stitch-ui` | 步骤在 `SKILL.md`。`README.md` 是给人看的短说明 |
+| `stitch-ui` | `SKILL.md`（步骤）、`README.md`（短说明）、`mcp-setup.zh-CN.md` 和 `mcp-setup.md`（怎么接 Stitch MCP） |
+
+## 接入 Stitch MCP
+
+Google Stitch MCP 是一台远程服务，地址是 `https://stitch.googleapis.com/mcp`。客户端带上请求头 `X-Goog-Api-Key`。在 Stitch 的 Settings → API Keys 里创建密钥，放进环境变量 `STITCH_API_KEY`，或放进该客户端自己的本机配置。
+
+Cursor、Codex、Claude Code、Grok Build、Antigravity、Gemini CLI 的配置块在 [`skills/stitch-ui/mcp-setup.zh-CN.md`](skills/stitch-ui/mcp-setup.zh-CN.md)。英文在 [`mcp-setup.md`](skills/stitch-ui/mcp-setup.md)。接上之后，助手按 [`stitch-ui`](skills/stitch-ui/SKILL.md) 第 0 步把 `code.html` 存到本机。
 
 ## 三档、四道门、三条红线
 
@@ -326,6 +333,7 @@ Cursor 不会只凭 GitHub 地址导入本仓库（「From GitHub Repository」�
 
 ```text
 skills/<skill-name>/SKILL.md     给助手的步骤
+skills/stitch-ui/mcp-setup.md     怎么接 Stitch MCP；中文是 mcp-setup.zh-CN.md
 NAVIGATION.md                     技能之间怎么配合
 docs/five-checks.md               门口五条习惯的用法
 docs/approvals.md                 本库自己的批准记录，留在本仓库
