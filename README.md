@@ -1,6 +1,6 @@
 # agent-skills
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [Chinese](README.zh-CN.md)
 
 Agent skills for building software with an AI coding assistant. You bring an idea. The assistant picks how strict the project should be, writes the architecture down, then changes code under those rules. If a required item fails, it may not say "done".
 
@@ -38,8 +38,6 @@ You do not need all eight. Say which situation you are in. Finishing one step do
 | An assistant that should work while you are away | [`always-on-agents`](skills/always-on-agents/) | Build an always-on agent that messages me every morning. First ask whether it really needs to be always-on, then design the five parts. No feature code yet. |
 | A screen designed in Google Stitch, exported as `code.html` | [`stitch-ui`](skills/stitch-ui/) | Stitch exported code.html. Build the screen from it. Copy the structure and class names as-is, and save screenshots at 1440×900 and 390×844. |
 
-You can also use the Chinese triggers that already live in the descriptions: 「还没定架构」「下一步写文档」「可以合入了吗」「下一步做门禁」「昨天还好好的」「上线前检查」「每天早上发我」「code.html」「谷歌 Stitch」「画面走样」.
-
 ## How they fit together
 
 A solid arrow is the usual next step. A dashed arrow is conditional, and you can take it again later.
@@ -68,7 +66,7 @@ If the picture is hard to read:
 
 The picture and the source of each arrow are in [`NAVIGATION.md`](NAVIGATION.md). This repository stores that catalog only. A project's own history lives in `SKILL_MAP.md` and `SKILL_MAP.html` at that project's root. Blank copies are [`SKILL_MAP.md`](skills/agent-constraint-docs/templates/SKILL_MAP.md) and [`SKILL_MAP.html`](skills/agent-constraint-docs/templates/SKILL_MAP.html). Two projects can share one skills directory and still keep separate histories.
 
-Reading a skill, or installing it, is not the same as having used it. Opening the HTML page does not update those two files. The paragraph to paste for a brand-new project is under "新项目第一次" in [`NAVIGATION.md`](NAVIGATION.md).
+Reading a skill, or installing it, is not the same as having used it. Opening the HTML page does not update those two files. The paragraph to paste the first time you start a project is in [`NAVIGATION.md`](NAVIGATION.md).
 
 ## The eight skills
 
@@ -194,7 +192,7 @@ Copy these together:
 
 A project's own documents come from the templates in `agent-constraint-docs`. This repository's [`AGENTS.md`](AGENTS.md) and [`docs/approvals.md`](docs/approvals.md) stay here: the first is this catalog's pointer for assistants, the second is this catalog's own approval log. A project's usage record stays at that project's root. It does not go into `<parent>`, and it does not go into a global skills directory.
 
-The copy stops, and does not overwrite or merge, when `<parent>` already has `NAVIGATION.md`, already has `docs/five-checks.md`, has a `skills` path that is not a directory, or already has any of the eight skill folders named below. Other skill folders already in that `skills` directory are left as they are. When these skills are already installed, replace those eight folders using "装到 agent 能读到的地方" in [`docs/five-checks.md`](docs/five-checks.md).
+The copy stops, and does not overwrite or merge, when `<parent>` already has `NAVIGATION.md`, already has `docs/five-checks.md`, has a `skills` path that is not a directory, or already has any of the eight skill folders named below. Other skill folders already in that `skills` directory are left as they are. When these skills are already installed, replace those eight folders with the update steps in [`docs/five-checks.md`](docs/five-checks.md).
 
 The bash block below was checked as a file layout on Linux. It was not checked on Windows, inside a running assistant, via `$skill-installer`, or as Cloud Agent sync of `~/.cursor/skills/`.
 
