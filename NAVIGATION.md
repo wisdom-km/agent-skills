@@ -70,12 +70,15 @@ flowchart LR
   B --> C["vibe-coding-loop"]
   A -.-> F["project-essentials"]
   A -.-> G["always-on-agents"]
+  A -.-> I["llm-chat-harness"]
   B -.-> D["architecture-guardrails"]
   C -.-> D
   C -.-> E["debug-with-logs"]
   E -.-> C
   G -.-> B
+  I -.-> B
   C -.-> H["stitch-ui"]
+  C -.-> I
 ```
 
 看不清图时读这几句：
@@ -85,7 +88,8 @@ flowchart LR
 - 有不能例外的规则，才用 `architecture-guardrails`，而且可以再用。
 - 任何阶段出了 bug，用 `debug-with-logs` 先定位，修好再回到 `vibe-coding-loop`。
 - 只有要做被事件或定时器叫醒的 agent，才用 `always-on-agents`。
-- 只有画面稿是 Google Stitch 的 `code.html`，才用 `stitch-ui`。没有稿就不用。
+- 只有要在应用里做人面对面的对话助手，才用 `llm-chat-harness`。用户不在场的仍用 `always-on-agents`。
+- 画面稿来自 Google Stitch 时用 `stitch-ui`。网页按 `code.html` 原样搬；没有 Tailwind 的原生 App 按 `DESIGN.md` 翻译，运行时不用 WebView。没有稿就不用。
 
 ## 每个 Skill
 
@@ -97,8 +101,9 @@ flowchart LR
 | `project-essentials` | 贯穿，不是一站 | 按档位核对强制项。不是门禁表的替代品，细则只在 MANDATORY.md。 | [SKILL.md](skills/project-essentials/SKILL.md) |
 | `architecture-guardrails` | 有条件，可再用 | 硬规则要变成 lint、CI 或 hook。 | [SKILL.md](skills/architecture-guardrails/SKILL.md) |
 | `debug-with-logs` | 有条件，可再用 | 出了 bug，先按日志定位。 | [SKILL.md](skills/debug-with-logs/SKILL.md) |
-| `always-on-agents` | 只有这类工作才用 | 收件箱、定时器、记忆、权限、发件箱。 | [SKILL.md](skills/always-on-agents/SKILL.md) |
-| `stitch-ui` | 有条件，可再用 | 画面稿是 Google Stitch 的 `code.html`，要原样搬进界面。接入见 [mcp-setup.zh-CN.md](skills/stitch-ui/mcp-setup.zh-CN.md)。 | [SKILL.md](skills/stitch-ui/SKILL.md) |
+| `always-on-agents` | 只有这类工作才用 | 收件箱、定时器、记忆、权限、发件箱。用户不在场。 | [SKILL.md](skills/always-on-agents/SKILL.md) |
+| `llm-chat-harness` | 只有这类工作才用 | 应用内嵌、人面对面的对话助手。和上一本分工：常驻后台对应用内嵌对话。 | [SKILL.md](skills/llm-chat-harness/SKILL.md) |
+| `stitch-ui` | 有条件，可再用 | 画面稿来自 Google Stitch。网页按 `code.html` 原样搬；原生 App 按 `DESIGN.md` 翻译，不用 WebView。接入见 [mcp-setup.zh-CN.md](skills/stitch-ui/mcp-setup.zh-CN.md)。 | [SKILL.md](skills/stitch-ui/SKILL.md) |
 
 ## 关系
 
@@ -113,8 +118,11 @@ flowchart LR
 | `debug-with-logs` | `vibe-coding-loop` | 常见下一步 | 修好之后的提交和审查回到编码循环 | [debug-with-logs](skills/debug-with-logs/SKILL.md) |
 | `architecture-from-idea` | `always-on-agents` | 只有这类工作 | 要做用户不在时也会被叫醒的 agent | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
 | `always-on-agents` | `agent-constraint-docs` | 常见下一步 | 五个部件定了，写成给 AI 的文档 | [always-on-agents](skills/always-on-agents/SKILL.md) |
+| `architecture-from-idea` | `llm-chat-harness` | 只有这类工作 | 要在软件里做人面对面的对话助手 | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
+| `llm-chat-harness` | `agent-constraint-docs` | 常见下一步 | 路由和上下文写进决定记录之后，写成给 AI 的文档 | [llm-chat-harness](skills/llm-chat-harness/SKILL.md) |
+| `vibe-coding-loop` | `llm-chat-harness` | 有条件 | 这一轮要做应用里的对话助手 | [vibe-coding-loop](skills/vibe-coding-loop/SKILL.md) |
 | `architecture-from-idea` | `stitch-ui` | 有条件 | 产品有界面，视觉合同是 Stitch 的 `code.html`。架构步只记来源 | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
-| `vibe-coding-loop` | `stitch-ui` | 有条件 | 这一轮要把 Stitch 稿搬进界面 | [vibe-coding-loop](skills/vibe-coding-loop/SKILL.md) |
+| `vibe-coding-loop` | `stitch-ui` | 有条件 | 这一轮要把 Stitch 稿搬进界面。原生 App 走翻译分支 | [vibe-coding-loop](skills/vibe-coding-loop/SKILL.md) |
 
 `debug-with-logs` 什么时候用，以它自己的正文为准：出了问题、原因还不知道就用，不要求先走到 `vibe-coding-loop`。见 [debug-with-logs](skills/debug-with-logs/SKILL.md)。
 

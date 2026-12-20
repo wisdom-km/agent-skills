@@ -55,7 +55,7 @@ description: >-
 
 **哪些是强制的，以 [MANDATORY.md](MANDATORY.md) 为准**：M-01 到 M-15 每项按档位标 MUST / SHOULD / —，加 3 条不可豁免的红线、4 个关口（G0 开工、G1 任务完成、G2 合入、G3 发布）、门禁表格式和豁免规则。其他 Skill 只引用它的编号。
 
-档位（原型 / 曳光弹 / 长期）由 `architecture-from-idea` 第 2 步决定。档位不明先问；问不了按曳光弹。运行日志和定位 bug 不在本 skill：日志设计见 `architecture-from-idea` 第 4 步，出了 bug 用 `debug-with-logs`。规则要机器强制时用 `architecture-guardrails`。
+档位（原型 / 曳光弹 / 长期）由 `architecture-from-idea` 第 2 步决定。档位不明先问；问不了按曳光弹。日志字段和定位 bug 不在本 skill：字段见 `architecture-from-idea` 第 4 步，出了 bug 用 `debug-with-logs`。保留天数和单日体积上限的最低版在 [essentials/errors.md](essentials/errors.md)，不另编编号。规则要机器强制时用 `architecture-guardrails`。
 
 ## 总表
 
@@ -74,7 +74,7 @@ description: >-
 | E11 | M-13 | 版本号、CHANGELOG、回滚办法 | — | SHOULD | MUST | 发布前 | [release.md](essentials/release.md) |
 | E12 | M-14 | 健康检查与崩溃上报 | — | SHOULD | [P] MUST | 发布前 | [after-launch.md](essentials/after-launch.md) |
 
-E1（能定位问题的日志，M-04）和 E2（定位 bug 的流程）在 `architecture-from-idea` 和 `debug-with-logs` 里，这里不重复。M-07 审查、M-08 CI、M-12 文档、M-15 无障碍没有单独的细则文件，级别见 MANDATORY.md。
+E1（能定位问题的日志，M-04）和 E2（定位 bug 的流程）在 `architecture-from-idea` 和 `debug-with-logs` 里，这里不重复字段。从第一版就要的保留天数和单日体积上限写在 [essentials/errors.md](essentials/errors.md)。M-07 审查、M-08 CI、M-12 文档、M-15 无障碍没有单独的细则文件，级别见 MANDATORY.md。
 
 ## 怎么用
 
