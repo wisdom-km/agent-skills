@@ -14,7 +14,7 @@
 
 - [你现在在哪一步](#你现在在哪一步)
 - [它们通常怎么配合](#它们通常怎么配合)
-- [八个技能](#八个技能)
+- [九个技能](#九个技能)
 - [接入 Stitch MCP](#接入-stitch-mcp)
 - [三档、四道门、三条红线](#三档四道门三条红线)
 - [门口的五条习惯](#门口的五条习惯)
@@ -25,7 +25,7 @@
 
 ## 你现在在哪一步
 
-不必八个都用。从你现在的情况开口就行。做完一步不会自动打开下一步，所以把下一步说出来。
+不必九个都用。从你现在的情况开口就行。做完一步不会自动打开下一步，所以把下一步说出来。
 
 | 你的情况 | 打开 | 可以这样说 |
 | --- | --- | --- |
@@ -37,9 +37,10 @@
 | 出错了，还不知道为什么 | [`debug-with-logs`](skills/debug-with-logs/) | 昨天还好好的，今天白屏了。先别改代码。按日志告诉我断在哪一层。 |
 | 新项目、接手，或准备给别人用 | [`project-essentials`](skills/project-essentials/) | 这是新项目，上线前检查一下哪些是强制的。每项先做最低版。 |
 | 用户不在时也要做事的助手 | [`always-on-agents`](skills/always-on-agents/) | 请做一个常驻 agent，每天早上发我。先问是不是真的需要，再设计五个部件。先别写功能代码。 |
-| 画面稿来自 Google Stitch | [`stitch-ui`](skills/stitch-ui/) | 网页导出，或用 Stitch MCP 把 `code.html` 拉到本机。类名和层级原样搬，并在 1440×900 和 390×844 留截图。 |
+| 软件里要加人面对面的对话 | [`llm-chat-harness`](skills/llm-chat-harness/) | 给这个软件加一个应用内嵌AI助手。回答太慢或被截断时，先做本地快通道，再叫模型。 |
+| 画面稿来自 Google Stitch | [`stitch-ui`](skills/stitch-ui/) | 网页按 `code.html` 原样搬。原生 App 把 `DESIGN.md` 译成主题色，不用 WebView。网页路径在 1440×900 和 390×844 留截图。 |
 
-不说英文名也可以。这些词已经写在触发说明里：「还没定架构」「下一步写文档」「可以合入了吗」「下一步做门禁」「昨天还好好的」「上线前检查」「每天早上发我」「code.html」、Google Stitch、「画面走样」。
+不说英文名也可以。这些词已经写在触发说明里：「还没定架构」「下一步写文档」「可以合入了吗」「下一步做门禁」「昨天还好好的」「上线前检查」「每天早上发我」「code.html」、Google Stitch、「画面走样」「应用内嵌AI助手」。
 
 ## 它们通常怎么配合
 
@@ -51,12 +52,15 @@ flowchart LR
   B --> C["vibe-coding-loop"]
   A -.-> F["project-essentials"]
   A -.-> G["always-on-agents"]
+  A -.-> I["llm-chat-harness"]
   B -.-> D["architecture-guardrails"]
   C -.-> D
   C -.-> E["debug-with-logs"]
   E -.-> C
   G -.-> B
+  I -.-> B
   C -.-> H["stitch-ui"]
+  C -.-> I
 ```
 
 看不清图时读这几句：
@@ -65,13 +69,13 @@ flowchart LR
 2. 文档有了，每个编码任务用一次 `vibe-coding-loop`。一个对话做完整个应用会留下半成品。
 3. `project-essentials` 贯穿全程，不是顺序里的一站。开工和发布时按档位核对。
 4. 有不能例外的规则，才用 `architecture-guardrails`。任何阶段出了问题、原因还不知道，都先用 `debug-with-logs`，修好再回到编码循环。
-5. 只有要做被事件或定时器叫醒的助手，才用 `always-on-agents`。只有画面稿是 Google Stitch 的 `code.html`（网页导出，或 Stitch MCP 拉到本机），才用 `stitch-ui`。
+5. 只有要做被事件或定时器叫醒的助手，才用 `always-on-agents`。只有人面对面的应用内嵌对话，才用 `llm-chat-harness`。画面稿来自 Google Stitch 时用 `stitch-ui`：网页按 `code.html` 原样搬，原生 App 按 `DESIGN.md` 翻译，运行时不用 WebView。
 
 图和每条关系的出处在 [`NAVIGATION.md`](NAVIGATION.md)。本仓库只保存这张总图。某个项目用过哪些技能，记在那个项目自己根目录的 `SKILL_MAP.md` 和 `SKILL_MAP.html`。空白稿在 [`SKILL_MAP.md`](skills/agent-constraint-docs/templates/SKILL_MAP.md) 和 [`SKILL_MAP.html`](skills/agent-constraint-docs/templates/SKILL_MAP.html)。两个项目可以共用这一份技能目录，使用记录仍然分开。
 
 读过或装上，都不算用过。打开网页不会自动改这两份文件。新项目第一次要说的那段话，写在 [`NAVIGATION.md`](NAVIGATION.md) 的「新项目第一次」。
 
-## 八个技能
+## 九个技能
 
 | 技能 | 它做什么 | 你得到什么 |
 | --- | --- | --- |
@@ -82,7 +86,8 @@ flowchart LR
 | [`debug-with-logs`](skills/debug-with-logs/) | 报错、崩溃、白屏、测试失败，或「昨天还好好的」，原因还不知道 | 复现步骤、按 `request_id` 读出的根因、最小修复、一条回归测试、一份可以直接交给助手的 bug 报告 |
 | [`project-essentials`](skills/project-essentials/) | 开新项目、接手、准备给别人用或发布 | 全体技能共用的强制清单 [`MANDATORY.md`](skills/project-essentials/MANDATORY.md)，以及按档位列出的软件必备件 |
 | [`always-on-agents`](skills/always-on-agents/) | 要做一个被事件或定时器叫醒、用户不在时也干活的助手 | 先判断是不是真的需要。需要的话，设计五个部件：收件箱、定时器、记忆、权限、发件箱。这一步不写功能代码。它大部分时间在睡觉，被叫醒才做一段。表结构是本库自己的，还没有做过大规模验证 |
-| [`stitch-ui`](skills/stitch-ui/) | 画面稿是 Google Stitch 的 `code.html`，要做进项目，或已经做的画面相对稿走样了 | 层级和 Tailwind 类名原样搬进界面，构建期在本地编译 Tailwind，两档视口的截图对照稿。稿可以网页导出，也可以由 Stitch MCP 拉到本机。怎么拉、`DESIGN_V2` 上哪些句柄拉得到，写在第 0 步。各客户端怎么接，写在 [`mcp-setup.zh-CN.md`](skills/stitch-ui/mcp-setup.zh-CN.md) |
+| [`llm-chat-harness`](skills/llm-chat-harness/) | 要在软件里做人面对面的对话助手 | 本地快通道、代码预计算、先看 `finish_reason` 的流式、客户端排版、草稿留存。常驻后台仍用 `always-on-agents` |
+| [`stitch-ui`](skills/stitch-ui/) | 画面稿来自 Google Stitch，要做进项目，或已经做的画面相对稿走样了 | 网页：层级和 Tailwind 类名从 `code.html` 原样搬，构建期在本地编译，两档视口对照稿。原生 App：以 `DESIGN.md` 和 `preview.png` 为合同，译成主题色和共享组件，不用 WebView。怎么拉稿写在第 0 步。各客户端怎么接，写在 [`mcp-setup.zh-CN.md`](skills/stitch-ui/mcp-setup.zh-CN.md) |
 
 装的时候拷**整个文件夹**。旁边的文件是步骤用到才打开的，只拷 `SKILL.md` 会缺模板。
 
@@ -95,6 +100,7 @@ flowchart LR
 | `debug-with-logs` | `WORKFLOW.md`（定位步骤）、`LOGS.md`（好日志长什么样、各平台日志在哪看）、`BUG_REPORT.md` |
 | `project-essentials` | `MANDATORY.md`；`essentials/` 里每个必备件一个短文件；`templates/` 里的 `.env.example`、`CHANGELOG.md`、`GATE_REPORT.md`、`WAIVERS.md` |
 | `always-on-agents` | `PRINCIPLES.md`、`CHECKLIST.md`；`templates/` 里的 `inbox.sql`、`timers.sql`、`outbox.sql`、`MEMORY.md`、`PERMISSIONS.md`、`SEND_POLICY.md` |
+| `llm-chat-harness` | `SKILL.md`；`references/prompt-blueprint.md`（静态 system 和动态 XML user 的骨架） |
 | `stitch-ui` | `SKILL.md`（步骤）、`README.md`（短说明）、`mcp-setup.zh-CN.md` 和 `mcp-setup.md`（怎么接 Stitch MCP） |
 
 ## 接入 Stitch MCP
@@ -155,17 +161,17 @@ Cursor、Codex、Claude Code、Grok Build、Antigravity、Gemini CLI 的配置�
 
 ## 门口的五条习惯
 
-这五条借自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 的用法，写进这八个技能自己的正文。没有把他的 26 个技能搬进来。怎么用、怎么更新，见 [`docs/five-checks.md`](docs/five-checks.md)。
+这五条借自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 的用法，写进这九个技能自己的正文。没有把他的 26 个技能搬进来。怎么用、怎么更新，见 [`docs/five-checks.md`](docs/five-checks.md)。
 
 | 习惯 | 在哪 | 做什么 |
 | --- | --- | --- |
 | 借口本 | 每本 `SKILL.md` 开头 | 左边是助手爱说的借口，右边是必须做的事 |
 | 警报清单 | 紧挨着借口本，固定五行 | 看见就停。前三行就是上面的三条红线 |
 | 口袋要轻 | `SKILL.md` 留步骤和交卷证据 | 长讲解放在旁边的文件，用到再打开 |
-| 抢答小测验 | [`evals/routing.json`](evals/routing.json) | 八句人话，每句只能有一个技能对上。改了触发词之后，在仓库根运行 `pwsh scripts/check-routing.ps1` |
+| 抢答小测验 | [`evals/routing.json`](evals/routing.json) | 九句人话，每句只能有一个技能对上。改了触发词之后，在仓库根运行 `pwsh scripts/check-routing.ps1` |
 | 三个检查员 | `vibe-coding-loop` 第 6 步 | 合入前各写一句：做对了吗、安全吗、房子图还在吗。这三句不是新的编号 |
 
-测验通过只说明这八个触发词没有撞车。它不启动助手，也不证明真实对话里一定会选对。
+测验通过只说明这九个触发词没有撞车。它不启动助手，也不证明真实对话里一定会选对。
 
 ## 安装
 
@@ -201,7 +207,7 @@ Cursor、Codex、Claude Code、Grok Build、Antigravity、Gemini CLI 的配置�
 
 使用方项目自己的文档，用 `agent-constraint-docs` 的模板生成。本仓库的 [`AGENTS.md`](AGENTS.md) 和 [`docs/approvals.md`](docs/approvals.md) 留在本仓库：前者是这份目录给助手的指针，后者是本库自己的批准记录。使用记录放在每个项目自己的根目录，不放到 `<parent>`，也不放到全局技能目录。
 
-目标里已经有 `NAVIGATION.md`，已经有 `docs/five-checks.md`，`skills` 存在但不是目录，或者下面这八个技能文件夹已经有同名的一个，拷贝会停，不会覆盖，也不会合并进去。该目录里其他名字的技能文件夹保持不动。已经装过时，按 [`docs/five-checks.md`](docs/five-checks.md) 的「装到 agent 能读到的地方」替换这八个文件夹。
+目标里已经有 `NAVIGATION.md`，已经有 `docs/five-checks.md`，`skills` 存在但不是目录，或者下面这九个技能文件夹已经有同名的一个，拷贝会停，不会覆盖，也不会合并进去。该目录里其他名字的技能文件夹保持不动。已经装过时，按 [`docs/five-checks.md`](docs/five-checks.md) 的「装到 agent 能读到的地方」替换这九个文件夹。
 
 下面的 bash 只在 Linux 上按文件布局核对过。没有在 Windows 上核对，没有在正在运行的助手里核对，没有用 `$skill-installer` 核对，也没有核对 Cloud Agent 对 `~/.cursor/skills/` 的同步。
 
@@ -225,7 +231,7 @@ if [ -e "$PARENT/docs/five-checks.md" ]; then
   printf '%s\n' "STOP: $PARENT/docs/five-checks.md already exists. Not overwriting."
   exit 1
 fi
-for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui; do
+for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui llm-chat-harness; do
   if [ -e "$PARENT/skills/$name" ]; then
     printf '%s\n' "STOP: $PARENT/skills/$name already exists. Not merging."
     exit 1
@@ -267,7 +273,7 @@ if (Test-Path -LiteralPath (Join-Path $PARENT "docs\five-checks.md")) {
 $names = @(
   "architecture-from-idea", "agent-constraint-docs", "vibe-coding-loop",
   "project-essentials", "architecture-guardrails", "debug-with-logs",
-  "always-on-agents", "stitch-ui"
+  "always-on-agents", "stitch-ui", "llm-chat-harness"
 )
 foreach ($name in $names) {
   if (Test-Path -LiteralPath (Join-Path $skillsDir $name)) {
@@ -337,8 +343,8 @@ skills/stitch-ui/mcp-setup.md     怎么接 Stitch MCP；中文是 mcp-setup.zh-
 NAVIGATION.md                     技能之间怎么配合
 docs/five-checks.md               门口五条习惯的用法
 docs/approvals.md                 本库自己的批准记录，留在本仓库
-evals/routing.json                抢答小测验的八句话
-scripts/check-routing.ps1         跑这八句话的脚本
+evals/routing.json                抢答小测验的九句话
+scripts/check-routing.ps1         跑这九句话的脚本
 AGENTS.md                         本库给助手的指针，留在本仓库
 README.md
 README.zh-CN.md

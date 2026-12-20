@@ -14,7 +14,7 @@ Think of it as the co-pilot's checklist. The assistant still flies the plane. At
 
 - [Start where you are](#start-where-you-are)
 - [How they fit together](#how-they-fit-together)
-- [The eight skills](#the-eight-skills)
+- [The nine skills](#the-nine-skills)
 - [Connect Stitch MCP](#connect-stitch-mcp)
 - [Tiers, gates, and red lines](#tiers-gates-and-red-lines)
 - [Five habits at the door](#five-habits-at-the-door)
@@ -25,7 +25,7 @@ Think of it as the co-pilot's checklist. The assistant still flies the plane. At
 
 ## Start where you are
 
-You do not need all eight. Say which situation you are in. Finishing one step does not open the next, so say what the next step is.
+You do not need all nine. Say which situation you are in. Finishing one step does not open the next, so say what the next step is.
 
 | You are here | Open | You can say |
 | --- | --- | --- |
@@ -37,7 +37,8 @@ You do not need all eight. Say which situation you are in. Finishing one step do
 | Something is broken and you do not know why | [`debug-with-logs`](skills/debug-with-logs/) | It worked yesterday and the screen is blank today. Do not change code yet. Use the logs and tell me which layer broke. |
 | A new project, a takeover, or a release | [`project-essentials`](skills/project-essentials/) | This is a new project. Before release, check which items are mandatory. Do the smallest version of each. |
 | An assistant that should work while you are away | [`always-on-agents`](skills/always-on-agents/) | Build an always-on agent that messages me every morning. First ask whether it really needs to be always-on, then design the five parts. No feature code yet. |
-| A screen designed in Google Stitch | [`stitch-ui`](skills/stitch-ui/) | Export from the web, or pull `code.html` with Stitch MCP. Copy the structure and class names as-is, and save screenshots at 1440×900 and 390×844. |
+| An in-app assistant the user talks to | [`llm-chat-harness`](skills/llm-chat-harness/) | Add an in-app assistant. Replies are slow or cut off. Design the local fast path before calling a model. |
+| A screen designed in Google Stitch | [`stitch-ui`](skills/stitch-ui/) | On the web, copy `code.html` as-is. For a native app, translate `DESIGN.md` into theme tokens. No WebView. Save screenshots at 1440×900 and 390×844 for the web path. |
 
 ## How they fit together
 
@@ -49,12 +50,15 @@ flowchart LR
   B --> C["vibe-coding-loop"]
   A -.-> F["project-essentials"]
   A -.-> G["always-on-agents"]
+  A -.-> I["llm-chat-harness"]
   B -.-> D["architecture-guardrails"]
   C -.-> D
   C -.-> E["debug-with-logs"]
   E -.-> C
   G -.-> B
+  I -.-> B
   C -.-> H["stitch-ui"]
+  C -.-> I
 ```
 
 If the picture is hard to read:
@@ -63,13 +67,13 @@ If the picture is hard to read:
 2. After the docs exist, use `vibe-coding-loop` once per coding task. One chat for a whole app leaves half-finished work.
 3. `project-essentials` runs alongside the path. It is the checklist at the start and at release.
 4. Use `architecture-guardrails` when a rule cannot have exceptions. At any stage, if something is broken and the cause is unknown, use `debug-with-logs` first, then come back to the coding loop.
-5. Use `always-on-agents` only for an assistant that wakes on events or timers. Use `stitch-ui` only when the screen source is a Google Stitch `code.html`, from a web export or a Stitch MCP download.
+5. Use `always-on-agents` only for an assistant that wakes on events or timers. Use `llm-chat-harness` only for an in-app assistant the user talks to face to face. Use `stitch-ui` when the screen comes from Google Stitch: copy `code.html` on the web, and translate `DESIGN.md` for a native app with no WebView.
 
 The picture and the source of each arrow are in [`NAVIGATION.md`](NAVIGATION.md). This repository stores that catalog only. A project's own history lives in `SKILL_MAP.md` and `SKILL_MAP.html` at that project's root. Blank copies are [`SKILL_MAP.md`](skills/agent-constraint-docs/templates/SKILL_MAP.md) and [`SKILL_MAP.html`](skills/agent-constraint-docs/templates/SKILL_MAP.html). Two projects can share one skills directory and still keep separate histories.
 
 Reading a skill, or installing it, is not the same as having used it. Opening the HTML page does not update those two files. The paragraph to paste the first time you start a project is in [`NAVIGATION.md`](NAVIGATION.md).
 
-## The eight skills
+## The nine skills
 
 | Skill | What it does | What you get |
 | --- | --- | --- |
@@ -80,7 +84,8 @@ Reading a skill, or installing it, is not the same as having used it. Opening th
 | [`debug-with-logs`](skills/debug-with-logs/) | An error, a crash, a blank screen, a failing test, or "it worked yesterday", and the cause is still unknown | Repro steps, a root cause read from the logs by `request_id`, a minimal fix, one regression test, and a bug report you can hand to the assistant |
 | [`project-essentials`](skills/project-essentials/) | You start a project, pick one up, or prepare to share or release it | [`MANDATORY.md`](skills/project-essentials/MANDATORY.md), the checklist shared by every skill, and the software basics for the chosen tier |
 | [`always-on-agents`](skills/always-on-agents/) | You want an assistant that wakes on events or timers and works while you are away | A check of whether you really need that, then a design for five parts: inbox, timers, memory, permissions, and outbox. This step writes no feature code. The assistant sleeps most of the time and wakes for one run. The SQL and the checks are this repo's own, and have not been validated at scale |
-| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch as `code.html`, or the built screen has drifted from that file | HTML structure and Tailwind class names copied as-is, Tailwind compiled locally at build time, and screenshots at two viewports checked against the file. The file can be a web export or a Stitch MCP download. Step 0 says which handles `download_file` can see. Client setup is [`mcp-setup.md`](skills/stitch-ui/mcp-setup.md) |
+| [`llm-chat-harness`](skills/llm-chat-harness/) | You want an assistant inside the app, talking with the user face to face | A local fast path, facts computed in code, streaming that reads `finish_reason` first, a client layout engine, and chat state that keeps drafts. Background agents stay in `always-on-agents` |
+| [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch, or the built screen has drifted from that design | On the web, HTML structure and Tailwind class names copied as-is from `code.html`, Tailwind compiled locally, and screenshots at two viewports. On a native app, `DESIGN.md` and `preview.png` become theme tokens and shared components, with no WebView and no runtime CDN. Client setup is [`mcp-setup.md`](skills/stitch-ui/mcp-setup.md) |
 
 Install the **whole folder**. The files beside `SKILL.md` are opened only when a step needs them. Copying `SKILL.md` alone drops the templates.
 
@@ -93,6 +98,7 @@ Install the **whole folder**. The files beside `SKILL.md` are opened only when a
 | `debug-with-logs` | `WORKFLOW.md` (the locating steps), `LOGS.md` (what a useful log looks like, and where logs live on each platform), `BUG_REPORT.md` |
 | `project-essentials` | `MANDATORY.md`; one short file per essential in `essentials/`; `.env.example`, `CHANGELOG.md`, `GATE_REPORT.md`, and `WAIVERS.md` in `templates/` |
 | `always-on-agents` | `PRINCIPLES.md`, `CHECKLIST.md`; `inbox.sql`, `timers.sql`, `outbox.sql`, `MEMORY.md`, `PERMISSIONS.md`, and `SEND_POLICY.md` in `templates/` |
+| `llm-chat-harness` | `SKILL.md`; `references/prompt-blueprint.md` (static system prompt and dynamic XML user skeleton) |
 | `stitch-ui` | `SKILL.md` (steps), `README.md` (short note), `mcp-setup.md` and `mcp-setup.zh-CN.md` (how to connect Stitch MCP) |
 
 ## Connect Stitch MCP
@@ -153,17 +159,17 @@ They apply at every tier. Nothing anyone says can waive them. The full text is i
 
 ## Five habits at the door
 
-These five habits are borrowed from how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is used, and written into these eight skills. That pack's 26 skills are not copied here. How to use and update them: [`docs/five-checks.md`](docs/five-checks.md).
+These five habits are borrowed from how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is used, and written into these nine skills. That pack's 26 skills are not copied here. How to use and update them: [`docs/five-checks.md`](docs/five-checks.md).
 
 | Habit | Where | What it does |
 | --- | --- | --- |
 | Excuse table | Top of every `SKILL.md` | The left column is the excuse the assistant likes to give. The right column is the required action |
 | Stop lines | Next to the excuse table, always five rows | See it, stop. The first three rows are the red lines above |
 | Light pocket | `SKILL.md` keeps the steps and the evidence of done | Longer explanations live in the files beside it, opened when a step needs them |
-| Routing quiz | [`evals/routing.json`](evals/routing.json) | Eight sentences a person might say. Each sentence matches one skill. After you change a trigger, run `pwsh scripts/check-routing.ps1` from the repo root |
+| Routing quiz | [`evals/routing.json`](evals/routing.json) | Nine sentences a person might say. Each sentence matches one skill. After you change a trigger, run `pwsh scripts/check-routing.ps1` from the repo root |
 | Three reviewers | `vibe-coding-loop`, step 6 | Before merge, one sentence each: did it work, is it safe, is the architecture still there. These sentences are not new item numbers |
 
-A passing quiz means the eight trigger phrases do not collide. It does not start an assistant, and it does not prove a live chat will pick the right skill.
+A passing quiz means the nine trigger phrases do not collide. It does not start an assistant, and it does not prove a live chat will pick the right skill.
 
 ## Install
 
@@ -199,7 +205,7 @@ Copy these together:
 
 A project's own documents come from the templates in `agent-constraint-docs`. This repository's [`AGENTS.md`](AGENTS.md) and [`docs/approvals.md`](docs/approvals.md) stay here: the first is this catalog's pointer for assistants, the second is this catalog's own approval log. A project's usage record stays at that project's root. It does not go into `<parent>`, and it does not go into a global skills directory.
 
-The copy stops, and does not overwrite or merge, when `<parent>` already has `NAVIGATION.md`, already has `docs/five-checks.md`, has a `skills` path that is not a directory, or already has any of the eight skill folders named below. Other skill folders already in that `skills` directory are left as they are. When these skills are already installed, replace those eight folders with the update steps in [`docs/five-checks.md`](docs/five-checks.md).
+The copy stops, and does not overwrite or merge, when `<parent>` already has `NAVIGATION.md`, already has `docs/five-checks.md`, has a `skills` path that is not a directory, or already has any of the nine skill folders named below. Other skill folders already in that `skills` directory are left as they are. When these skills are already installed, replace those nine folders with the update steps in [`docs/five-checks.md`](docs/five-checks.md).
 
 The bash block below was checked as a file layout on Linux. It was not checked on Windows, inside a running assistant, via `$skill-installer`, or as Cloud Agent sync of `~/.cursor/skills/`.
 
@@ -223,7 +229,7 @@ if [ -e "$PARENT/docs/five-checks.md" ]; then
   printf '%s\n' "STOP: $PARENT/docs/five-checks.md already exists. Not overwriting."
   exit 1
 fi
-for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui; do
+for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui llm-chat-harness; do
   if [ -e "$PARENT/skills/$name" ]; then
     printf '%s\n' "STOP: $PARENT/skills/$name already exists. Not merging."
     exit 1
@@ -265,7 +271,7 @@ if (Test-Path -LiteralPath (Join-Path $PARENT "docs\five-checks.md")) {
 $names = @(
   "architecture-from-idea", "agent-constraint-docs", "vibe-coding-loop",
   "project-essentials", "architecture-guardrails", "debug-with-logs",
-  "always-on-agents", "stitch-ui"
+  "always-on-agents", "stitch-ui", "llm-chat-harness"
 )
 foreach ($name in $names) {
   if (Test-Path -LiteralPath (Join-Path $skillsDir $name)) {
@@ -335,8 +341,8 @@ skills/stitch-ui/mcp-setup.md     how to connect Stitch MCP; Chinese twin is mcp
 NAVIGATION.md                     how the skills relate
 docs/five-checks.md               how to use the five door habits
 docs/approvals.md                 this catalog's own approval log; it stays in this repo
-evals/routing.json                the eight routing-quiz sentences
-scripts/check-routing.ps1         runs those eight sentences
+evals/routing.json                the nine routing-quiz sentences
+scripts/check-routing.ps1         runs those nine sentences
 AGENTS.md                         this catalog's pointer for assistants; it stays in this repo
 README.md
 README.zh-CN.md

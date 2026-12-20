@@ -7,7 +7,8 @@
     "debug-with-logs",
     "project-essentials",
     "always-on-agents",
-    "stitch-ui"
+    "stitch-ui",
+    "llm-chat-harness"
   ],
   "cases": [
     {
@@ -49,6 +50,11 @@
       "sentence": "Stitch 导出了 code.html，按它做界面。",
       "anchor": "code.html",
       "skill": "stitch-ui"
+    },
+    {
+      "sentence": "给这个软件加一个应用内嵌AI助手，回答太慢。",
+      "anchor": "应用内嵌AI助手",
+      "skill": "llm-chat-harness"
     }
   ]
 }
