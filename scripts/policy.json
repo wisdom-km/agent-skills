@@ -6,18 +6,7 @@
     "code-changes",
     "plain-chinese"
   ],
-  "strict": [
-    "skill-orchestrator",
-    "project-essentials",
-    "architecture-from-idea",
-    "agent-constraint-docs",
-    "vibe-coding-loop",
-    "architecture-guardrails",
-    "debug-with-logs",
-    "runtime-verification",
-    "independent-code-review",
-    "optimize-speed-and-size"
-  ],
+  "strict": "all",
   "max_description": 260,
   "max_lines": 160,
   "max_bytes": 10000,
@@ -26,9 +15,11 @@
     "MANDATORY.md"
   ],
   "english_only": [
-    "skills/(skill-orchestrator|project-essentials|architecture-from-idea|agent-constraint-docs|vibe-coding-loop|architecture-guardrails|debug-with-logs|runtime-verification|independent-code-review|optimize-speed-and-size)/.*",
+    "skills/",
     "(NAVIGATION|AGENTS)\\.md$",
-    "docs/"
+    "docs/",
+    "scripts/",
+    "hooks/"
   ],
   "english_exempt": [
     "skills/stitch-ui/",

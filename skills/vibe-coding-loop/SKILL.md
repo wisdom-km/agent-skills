@@ -35,6 +35,7 @@ Read the project's instructions and the code on this path. If there are no instr
 - When a change crosses a new boundary (entry point, adapter, external call), log there with the correlation id. Log each error once, with context.
 - Validate input at the boundary. Untrusted input never reaches paths, queries, shell, or HTML unchecked.
 - Before touching real stored data, make a backup and confirm it is readable.
+- For unfamiliar or risky ground, scan the matching pitfalls in `skill-orchestrator` `pitfalls/README.md`.
 - Bring in a specialist only when its condition holds: `llm-chat-harness` for model-powered features, `ai-action-safety` when model output writes state, `stitch-ui` when the screen comes from a Stitch design.
 
 ### Keep it lean while coding

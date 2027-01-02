@@ -1,8 +1,13 @@
-# 重发、未知结果和撤销
+# Retries, unknown outcomes, and undo
 
-1. 为每个明确的业务操作持久化唯一键，限定租户、主体及用途。保存规范化参数摘要与结果指针，避免保存敏感原文。相同键同参数只返回原结果；同键不同参数拒绝。先查再写会竞态，用唯一约束和事务共同保护。
-2. 业务相似只提示疑似重复。请求重放和再次真实发生必须可区分。取消提案与撤销已提交动作分开，撤销本身也要有幂等键并关联原记录。
-3. 更正前查下游依赖。有审计要求时保留原记录，以原子更正或冲销重建处理。故意使重建失败，核对原状态完整；存在不可逆依赖时先给出补偿计划。
-4. 外部动作把意图落入持久队列，沿用同一服务端幂等标识，凭回执对账。网络断开不能证明对方未执行。外端既不能查又不支持去重时冻结自动重发，交给人核实。
+| Case | Behavior |
+| --- | --- |
+| Same key, same parameters | Return the stored result |
+| Same key, different parameters | Reject |
+| New key, similar content | A separate operation; optionally warn about a likely duplicate |
+| Sent, response lost | Status unknown. Query the outcome; do not resend until known |
 
-例：同一运单的取件通知已投递但回执丢失。先查投递记录；后来由用户明确要求再发一次才建立新的操作。
+- Enforce key uniqueness in storage, scoped to actor and operation. Write the key and the change atomically.
+- For external services, record the intent durably before calling, pass a stable idempotency key, and reconcile. If the service supports neither lookup nor deduplication, hand unknown outcomes to a person.
+- Undo is a new, idempotent action linked to the original. Check whether later edits touched the same data and surface conflicts instead of overwriting them.
+- Where an audit trail matters, correct with a compensating entry.

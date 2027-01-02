@@ -89,7 +89,7 @@ For any software task, load the `skill-orchestrator` skill first and follow it.
 | [`data-recovery-drill`](skills/data-recovery-drill/SKILL.md) | 专项 | 演练数据损坏、中断和迁移后的恢复 |
 | [`stitch-ui`](skills/stitch-ui/SKILL.md) | 专项 | 按 Google Stitch 设计稿实现界面（按需） |
 
-另外还有接手旧代码、重构与迁移、接口与数据设计、界面质量、并行协作和发布等任务手册。详见 [NAVIGATION.md](NAVIGATION.md)。
+另外还有接手旧代码、重构与迁移、接口与数据设计、界面质量、并行协作和发布等任务手册，以及常见陷阱索引和各平台要点。详见 [NAVIGATION.md](NAVIGATION.md)。
 
 ## 它怎么做事
 

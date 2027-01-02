@@ -109,18 +109,18 @@
       ]
     },
     {
-      "sentence": "给这个软件加一个应用内嵌AI助手，回答太慢。",
-      "anchor": "应用内嵌AI助手",
       "skill": "llm-chat-harness",
+      "anchor": "LLM-powered feature",
+      "sentence": "Add a chatbot that answers from our docs",
       "prompts": [
         "Add a chatbot that answers from our docs",
         "给应用加一个 AI 助手"
       ]
     },
     {
-      "sentence": "让助手更正刚刚提交的工单，做一次 AI 写入安全审查。",
-      "anchor": "AI 写入安全审查",
       "skill": "ai-action-safety",
+      "anchor": "model-initiated",
+      "sentence": "Allow the assistant to issue refunds",
       "prompts": [
         "Allow the assistant to issue refunds",
         "让助手可以直接修改用户的订单"
@@ -145,9 +145,9 @@
       ]
     },
     {
-      "sentence": "在可销毁副本做中断恢复演练，核对附件与另一个租户。",
-      "anchor": "中断恢复演练",
       "skill": "data-recovery-drill",
+      "anchor": "restore drill",
+      "sentence": "Test that restoring from backup really works",
       "prompts": [
         "Test that restoring from backup really works",
         "演练一下备份到底能不能恢复"

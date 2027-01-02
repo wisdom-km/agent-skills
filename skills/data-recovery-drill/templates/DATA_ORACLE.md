@@ -1,12 +1,9 @@
-# 独立预期示例
+# Expected states
 
-以下以替换为例。A 有文档甲和封面 X，B 有甲乙两篇且封面改成 Y。C 有独立标记。预期由建样记录手算。
-
-| 操作 | 预期主记录与附件 | 无关空间 |
-|---|---|---|
-| B 拒绝损坏的 A | 甲乙、Y | C 不变 |
-| B 恢复 A 两次 | 仅甲、X，无悬挂引用 | C 不变 |
-| 回到 B | 甲乙、Y | C 不变 |
-| 从 B 新增丙并回读 | 甲乙丙各一次、Y | C 不变 |
-
-另填各中断点预计前滚或回滚的版本、实际记录集、内容摘要、差异及允许排除项。
+| Item | A (backed up) | B (after changes) | Expected after restoring A |
+| --- | --- | --- | --- |
+| record 1 | v1 | v2 | v1 |
+| record 2 | present | deleted | present |
+| record 3 | absent | present | absent |
+| attachment | hash X | hash Y | hash X |
+| dataset C | unchanged | unchanged | unchanged |

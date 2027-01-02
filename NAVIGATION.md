@@ -23,7 +23,7 @@ Users do not need this page. `skill-orchestrator` chooses for them. It exists fo
 | `data-recovery-drill` | Specialist | Prove data survives corruption, interruption, or migration. | [SKILL.md](skills/data-recovery-drill/SKILL.md) |
 | `stitch-ui` | Specialist | Only with a Google Stitch design or on request. Setup: [mcp-setup.md](skills/stitch-ui/mcp-setup.md). | [SKILL.md](skills/stitch-ui/SKILL.md) |
 
-Task playbooks (takeover, refactoring, interface design, UI, parallel work, release) live in [skills/skill-orchestrator/playbooks/](skills/skill-orchestrator/playbooks/).
+Task playbooks (takeover, refactoring, interface design, UI, parallel work, release) live in [skills/skill-orchestrator/playbooks/](skills/skill-orchestrator/playbooks/), with a [pitfalls index](skills/skill-orchestrator/pitfalls/README.md) and [platform notes](skills/skill-orchestrator/platforms/).
 
 ## How they fit
 

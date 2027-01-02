@@ -1,7 +1,10 @@
-# 演练边界
+# Recovery drill plan
 
-- 目标身份、隔离证据、授权、外部依赖、终止与解除故障办法：
-- 数据版本、恢复模式、提交点、恢复中允许的访问：
-- A / B / C 差异、只读保护副本位置、独立校验来源：
-- 正常往返与异常矩阵、各断点如何证实、故障影响范围：
-- 哪些差异必须停止，哪些演练无法安全执行：
+- **What is being proven:**
+- **Objectives:** RPO / RTO
+- **Environment and how isolation is verified:**
+- **Side effects disabled:**
+- **Backups and versions covered:**
+- **Scenarios:**
+- **Abort conditions:**
+- **Cleanup:**

@@ -109,6 +109,9 @@ def main():
             for gone in POLICY.get('retired_refs', []):
                 if f'`{gone}`' in text:
                     err(f, f'refers to missing skill {gone}')
+            for other, inner in re.findall(r'`([a-z0-9-]+)` `([A-Za-z0-9_./-]+\.[a-z]+)`', text):
+                if other in skills and not (ROOT / 'skills' / other / inner).exists():
+                    err(f, f'refers to missing file {other}/{inner}')
 
     for pattern in POLICY.get('english_only', []):
         for f in files:
