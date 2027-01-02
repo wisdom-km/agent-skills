@@ -2,7 +2,7 @@
 
 这一页说明本仓库里有哪些 Skill、它们通常怎么配合。它不是某个项目的进度，也不是系统架构。
 
-使用这些 Skill **不需要** Python、Node 或任何别的运行时，也没有扫描脚本、后台进程或钩子。把 Skill 装进工具，或让 agent 读了 `SKILL.md`，都不会自动执行里面的步骤。
+使用这些 Skill **不需要** Python、Node 或任何别的运行时，可选的本地同步工具使用 Python 3.10+，不需要后台进程或钩子。把 Skill 装进工具，或让 agent 读了 `SKILL.md`，都不会自动执行里面的步骤。
 
 五条借用（借口本、警报清单、轻口袋、抢答测验、三个检查员）的用法在 [`docs/five-checks.md`](docs/five-checks.md)。每本 `SKILL.md` 开头有门口。合入前的三个检查员在 `vibe-coding-loop` 第 6 步。红线全文仍只在 `project-essentials` 的 MANDATORY.md。抢答脚本不启动 agent。
 
@@ -10,7 +10,13 @@
 
 安装之后，本文件在 agent 所扫描的 `skills` 目录的上一级，不在某一个 Skill 文件夹里。Skill 里的 `../../NAVIGATION.md` 指向这里，这里的 `skills/<名字>/...` 指向旁边的 Skill。项目自己的两份使用地图仍只放在该项目根目录，不放到这个上一级，也不放到全局技能目录。拷贝步骤，以及目标里已经有同名文件时要停下来，写在 README 的安装一节。
 
-## 开工时 agent 做什么
+## 自动开工入口
+
+已接入启动规则时优先按 [skill-orchestrator](skills/skill-orchestrator/SKILL.md) 判断。先分轮对齐，再取得开工授权。产品讨论、无关任务、只读分析和未确认的阶段变更均不生成文件。不能通过历史授权推断新的外部权限。
+
+受管项目识别 `.agents/skill-lock.json`。这时以下手动模板步骤由[同步协议](skills/skill-orchestrator/references/sync.md)代替，不手工重写受管文件。项目内视本文为总库导航，未安装的目标由受信任源补齐，不从未知来源下载。当前阶段的精简地图以已发现、已选择、已读取、已执行、已验证分层，每次转换需证据。完整历史留在选择记录内。用户默认只看进展、结果、风险和需决定的问题，无须先学技能名称。
+
+## 手动方式下的项目记录
 
 用平时读文件的方式看 `skills/` 下面每个带 `SKILL.md` 的目录名，再读本项目的 `SKILL_MAP.md`。
 
@@ -30,7 +36,7 @@
 2. 程序一跑就失败、报错、白屏或结果不对，而且原因还不知道：任何阶段都先打开 `debug-with-logs`。关系表里它写在 `vibe-coding-loop` 旁边，只说明修好之后回到编码循环，不是说别的阶段不能用。依据是这个 Skill 自己的正文：出了问题、原因还不知道时就用。
 3. 没打开那个 Skill，就不要在地图里写成用过或正在用。一段做完，再按下面的步骤改两份文件。
 
-## 新项目第一次
+## 未配置自动入口时的首次引导
 
 在你要做的那个项目里，对 agent 说一次下面这段话就够了。把尖括号里的路径换成你的技能库目录。之后靠该项目 `AGENTS.md` 里的指针接着记，不用每条消息都再提醒。
 
@@ -103,6 +109,7 @@ flowchart LR
 
 | Skill | 角色 | 什么时候用 | 文件 |
 | --- | --- | --- | --- |
+| `skill-orchestrator` | 入口 | 项目初次对齐、接手或重新评估所需能力。 | [SKILL.md](skills/skill-orchestrator/SKILL.md) |
 | `architecture-from-idea` | 常见顺序 | 有想法或新项目，要先分流、定架构。未确认路径前不写业务代码。 | [SKILL.md](skills/architecture-from-idea/SKILL.md) |
 | `agent-constraint-docs` | 常见顺序 | 架构已经或正在定下来，要写 agent 会遵循的文档。 | [SKILL.md](skills/agent-constraint-docs/SKILL.md) |
 | `vibe-coding-loop` | 常见顺序，每个任务可再用 | 文档有了之后，一个编码任务走一轮。 | [SKILL.md](skills/vibe-coding-loop/SKILL.md) |
@@ -111,9 +118,9 @@ flowchart LR
 | `debug-with-logs` | 有条件，可再用 | 出了 bug，先按日志定位。 | [SKILL.md](skills/debug-with-logs/SKILL.md) |
 | `always-on-agents` | 只有这类工作才用 | 收件箱、定时器、记忆、权限、发件箱。用户不在场。 | [SKILL.md](skills/always-on-agents/SKILL.md) |
 | `llm-chat-harness` | 只有这类工作才用 | 应用内嵌、人面对面的对话助手。和上一本分工：常驻后台对应用内嵌对话。 | [SKILL.md](skills/llm-chat-harness/SKILL.md) |
-| `ai-action-safety` | 有条件 | 模型提议改变持久状态或触发外部动作 | [SKILL.md](skills/ai-action-safety/SKILL.md) |
-| `real-model-evaluation` | 有条件 | 比较真实模型的理解、工具选择或端到端效果 | [SKILL.md](skills/real-model-evaluation/SKILL.md) |
-| `data-recovery-drill` | 有条件 | 验证备份能回读、失败后能恢复且范围不越界 | [SKILL.md](skills/data-recovery-drill/SKILL.md) |
+| `ai-action-safety` | 有条件 | 核对模型对业务对象的写入授权、撤销与并发，包含防错、备份和可逆性设计 | [SKILL.md](skills/ai-action-safety/SKILL.md) |
+| `real-model-evaluation` | 有条件 | 交付物是线上模型效果评估方案或实测。普通功能安全评审不选 | [SKILL.md](skills/real-model-evaluation/SKILL.md) |
+| `data-recovery-drill` | 有条件 | 交付物是验证恢复、故障中断或迁移一致性的方案或实测。只讨论单笔或批量操作可撤回不选 | [SKILL.md](skills/data-recovery-drill/SKILL.md) |
 | `stitch-ui` | 有条件，可再用 | 画面稿来自 Google Stitch。网页按 `code.html` 原样搬；原生 App 按 `DESIGN.md` 翻译，不用 WebView。接入见 [mcp-setup.zh-CN.md](skills/stitch-ui/mcp-setup.zh-CN.md)。 | [SKILL.md](skills/stitch-ui/SKILL.md) |
 
 ## 关系
@@ -132,10 +139,10 @@ flowchart LR
 | `architecture-from-idea` | `llm-chat-harness` | 只有这类工作 | 要在软件里做人面对面的对话助手 | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
 | `llm-chat-harness` | `agent-constraint-docs` | 常见下一步 | 路由和上下文写进决定记录之后，写成给 AI 的文档 | [llm-chat-harness](skills/llm-chat-harness/SKILL.md) |
 | `vibe-coding-loop` | `llm-chat-harness` | 有条件 | 这一轮要做应用里的对话助手 | [vibe-coding-loop](skills/vibe-coding-loop/SKILL.md) |
-| `llm-chat-harness` | `ai-action-safety` | 有条件 | 模型提议改变持久状态或触发外部动作 | [ai-action-safety](skills/ai-action-safety/SKILL.md) |
+| `llm-chat-harness` | `ai-action-safety` | 有条件 | 核对模型对业务对象的写入授权、撤销与并发，包含防错、备份和可逆性设计 | [ai-action-safety](skills/ai-action-safety/SKILL.md) |
 | `llm-chat-harness` | `real-model-evaluation` | 有条件 | 验证真实服务与客户端的配合 | [real-model-evaluation](skills/real-model-evaluation/SKILL.md) |
-| `vibe-coding-loop` | `real-model-evaluation` | 有条件 | 比较真实模型的理解、工具选择或端到端效果 | [real-model-evaluation](skills/real-model-evaluation/SKILL.md) |
-| `project-essentials` | `data-recovery-drill` | 有条件 | 验证备份能回读、失败后能恢复且范围不越界 | [data-recovery-drill](skills/data-recovery-drill/SKILL.md) |
+| `vibe-coding-loop` | `real-model-evaluation` | 有条件 | 交付物是线上模型效果评估方案或实测。普通功能安全评审不选 | [real-model-evaluation](skills/real-model-evaluation/SKILL.md) |
+| `project-essentials` | `data-recovery-drill` | 有条件 | 交付物是验证恢复、故障中断或迁移一致性的方案或实测。只讨论单笔或批量操作可撤回不选 | [data-recovery-drill](skills/data-recovery-drill/SKILL.md) |
 | `architecture-from-idea` | `stitch-ui` | 有条件 | 产品有界面，视觉合同是 Stitch 的 `code.html`。架构步只记来源 | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
 | `vibe-coding-loop` | `stitch-ui` | 有条件 | 这一轮要把 Stitch 稿搬进界面。原生 App 走翻译分支 | [vibe-coding-loop](skills/vibe-coding-loop/SKILL.md) |
 
@@ -143,7 +150,7 @@ flowchart LR
 
 ## 以后多了一个 Skill
 
-在 `skills/<名字>/` 里放一份 `SKILL.md` 即可。这一页如果还没写它和谁有关，关系就是未知，不要为了整齐补箭头。项目开工时 agent 仍会在该项目的 `SKILL_MAP.md` 里看到这个新名字，并标成未核实；HTML 里放在「路线以外」，不画线。
+手动使用可在 `skills/<名字>/` 里放一份 `SKILL.md`。进入托管目录前须经审查，同步职责表、静态题库并重建目录和清单。这一页如果还没写它和谁有关，关系就是未知，不要为了整齐补箭头。项目开工时 agent 仍会在该项目的 `SKILL_MAP.md` 里看到这个新名字，并标成未核实；HTML 里放在「路线以外」，不画线。
 
 ## 状态词
 

@@ -1,5 +1,7 @@
 # agent-skills
 
+Describe the outcome you want. With the [portable startup workflow](docs/portable-start.md), the assistant resolves uncertainty over multiple turns and waits for scope and start approval. Existing manual use remains available.
+
 **English** | [Chinese](README.zh-CN.md)
 
 Agent skills for building software with an AI coding assistant. You bring an idea. The assistant picks how strict the project should be, writes the architecture down, then changes code under those rules. If a required item fails, it may not say "done".
@@ -14,7 +16,7 @@ Think of it as the co-pilot's checklist. The assistant still flies the plane. At
 
 - [Start where you are](#start-where-you-are)
 - [How they fit together](#how-they-fit-together)
-- [The twelve skills](#the-twelve-skills)
+- [The thirteen skills](#the-thirteen-skills)
 - [Connect Stitch MCP](#connect-stitch-mcp)
 - [Tiers, gates, and red lines](#tiers-gates-and-red-lines)
 - [Five habits at the door](#five-habits-at-the-door)
@@ -25,7 +27,7 @@ Think of it as the co-pilot's checklist. The assistant still flies the plane. At
 
 ## Start where you are
 
-You do not need all twelve. Say which situation you are in. Finishing one step does not open the next, so say what the next step is.
+Use the entries below as examples. You can describe your goal in your own words.
 
 | You are here | Open | You can say |
 | --- | --- | --- |
@@ -80,10 +82,11 @@ The picture and the source of each arrow are in [`NAVIGATION.md`](NAVIGATION.md)
 
 Reading a skill, or installing it, is not the same as having used it. Opening the HTML page does not update those two files. The paragraph to paste the first time you start a project is in [`NAVIGATION.md`](NAVIGATION.md).
 
-## The twelve skills
+## The thirteen skills
 
 | Skill | What it does | What you get |
 | --- | --- | --- |
+| [`skill-orchestrator`](skills/skill-orchestrator/) | Clarify scope and coordinate capabilities | Explicit decisions, scoped versions and evidence |
 | [`architecture-from-idea`](skills/architecture-from-idea/) | You have an idea or a new project. Choose a path before any feature code | A tier, layers and a dependency rule, and one ADR per key decision. If the product has a screen, the ADR records where the visual source lives |
 | [`agent-constraint-docs`](skills/agent-constraint-docs/) | Architecture is agreed, or being agreed, and the next step is the docs the assistant will follow | `AGENTS.md`, PRD, ARCHITECTURE, RULES, plus plan, ADR, PR, and task templates. `AGENTS.md` stays a short index, about 100 lines |
 | [`vibe-coding-loop`](skills/vibe-coding-loop/) | Docs exist. One round per coding task | A scoped task, a plan when the task is not small, the change, real command evidence, a review, and a gate table |
@@ -172,17 +175,17 @@ They apply at every tier. Nothing anyone says can waive them. The full text is i
 
 ## Five habits at the door
 
-These five habits are borrowed from how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is used, and written into these twelve skills. That pack's 26 skills are not copied here. How to use and update them: [`docs/five-checks.md`](docs/five-checks.md).
+These five habits are borrowed from how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is used, and written into these thirteen skills. That pack's 26 skills are not copied here. How to use and update them: [`docs/five-checks.md`](docs/five-checks.md).
 
 | Habit | Where | What it does |
 | --- | --- | --- |
 | Excuse table | Top of every `SKILL.md` | The left column is the excuse the assistant likes to give. The right column is the required action |
 | Stop lines | Next to the excuse table, always five rows | See it, stop. The first three rows are the red lines above |
 | Light pocket | `SKILL.md` keeps the steps and the evidence of done | Longer explanations live in the files beside it, opened when a step needs them |
-| Routing quiz | [`evals/routing.json`](evals/routing.json) | Twelve sentences a person might say. Each sentence matches one skill. After you change a trigger, run `pwsh scripts/check-routing.ps1` from the repo root |
+| Routing quiz | [`evals/routing.json`](evals/routing.json) | Thirteen sentences a person might say. Each sentence matches one skill. After you change a trigger, run `pwsh scripts/check-routing.ps1` from the repo root |
 | Three reviewers | `vibe-coding-loop`, step 6 | Before merge, one sentence each: did it work, is it safe, is the architecture still there. These sentences are not new item numbers |
 
-A passing quiz means the twelve trigger phrases do not collide. It does not start an assistant, and it does not prove a live chat will pick the right skill.
+A passing quiz means the thirteen trigger phrases do not collide. It does not start an assistant, and it does not prove a live chat will pick the right skill.
 
 ## Install
 
@@ -218,7 +221,7 @@ Copy these together:
 
 A project's own documents come from the templates in `agent-constraint-docs`. This repository's [`AGENTS.md`](AGENTS.md) and [`docs/approvals.md`](docs/approvals.md) stay here: the first is this catalog's pointer for assistants, the second is this catalog's own approval log. A project's usage record stays at that project's root. It does not go into `<parent>`, and it does not go into a global skills directory.
 
-Check for conflicts with the navigation file, guide, routing script, quiz and twelve skill directories before copying. Use trusted ordinary directories. Start in an empty location and follow the [update procedure](docs/five-checks.md) for existing installations.
+Check for conflicts with the navigation file, guide, routing script, quiz and thirteen skill directories before copying. Use trusted ordinary directories. Start in an empty location and follow the [update procedure](docs/five-checks.md) for existing installations.
 
 The two installation examples were checked in temporary directories on Windows using Git Bash and PowerShell. This covers the files copied and conflict handling. Loading in an active agent, `$skill-installer` and cloud sync remain unverified.
 
@@ -231,7 +234,7 @@ Run it from this repository's root. `PARENT` is the parent directory, not the `s
 PARENT=/absolute/path/to/project/.agents
 
 set -eu
-names="architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui llm-chat-harness ai-action-safety real-model-evaluation data-recovery-drill"
+names="skill-orchestrator architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui llm-chat-harness ai-action-safety real-model-evaluation data-recovery-drill"
 for dir in "$PARENT" "$PARENT/docs" "$PARENT/skills"; do
   if [ -L "$dir" ] || { [ -e "$dir" ] && [ ! -d "$dir" ]; }; then
     echo "STOP: $dir"
@@ -289,6 +292,7 @@ foreach ($file in "NAVIGATION.md","docs/five-checks.md","docs/check-routing.ps1"
   if (Test-Path -LiteralPath (Join-Path $PARENT $file)) { throw "STOP: $file already exists." }
 }
 $names = @(
+  "skill-orchestrator",
   "architecture-from-idea", "agent-constraint-docs", "vibe-coding-loop",
   "project-essentials", "architecture-guardrails", "debug-with-logs",
   "always-on-agents", "stitch-ui", "llm-chat-harness", "ai-action-safety", "real-model-evaluation", "data-recovery-drill"
@@ -363,8 +367,8 @@ NAVIGATION.md                     how the skills relate
 docs/five-checks.md               how to use the five door habits
 docs/approvals.md                 this catalog's own approval log; it stays in this repo
 evals/behavior.md                 cross-domain behavior checks
-evals/routing.json                the twelve routing-quiz sentences
-scripts/check-routing.ps1         runs those twelve sentences
+evals/routing.json                the thirteen routing-quiz sentences
+scripts/check-routing.ps1         runs those thirteen sentences
 AGENTS.md                         this catalog's pointer for assistants; it stays in this repo
 README.md
 README.zh-CN.md

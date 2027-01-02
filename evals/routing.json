@@ -11,7 +11,8 @@
     "llm-chat-harness",
     "ai-action-safety",
     "real-model-evaluation",
-    "data-recovery-drill"
+    "data-recovery-drill",
+    "skill-orchestrator"
   ],
   "cases": [
     {
@@ -73,6 +74,11 @@
       "sentence": "在可销毁副本做中断恢复演练，核对附件与另一个租户。",
       "anchor": "中断恢复演练",
       "skill": "data-recovery-drill"
+    },
+    {
+      "skill": "skill-orchestrator",
+      "anchor": "新项目能力编排",
+      "sentence": "请帮我做新项目能力编排，先澄清需求。"
     }
   ]
 }
