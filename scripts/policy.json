@@ -24,6 +24,7 @@
   "english_exempt": [
     "skills/stitch-ui/",
     "docs/approvals.md",
+    "docs/assets/how-it-works.zh-CN.svg",
     "skills/architecture-guardrails/templates/project/scripts/check"
   ]
 }

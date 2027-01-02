@@ -32,6 +32,8 @@ Prefer, in order: sharpen an existing rule, add a pitfall entry, add a reference
 
 For a new skill, add a row to `NAVIGATION.md` and a case to `evals/routing.json`.
 
+When the overall workflow in `skill-orchestrator` changes, update both overview diagrams in `docs/assets/` (`how-it-works.svg` and `how-it-works.zh-CN.svg`).
+
 ## Glossary
 
 | Term | Meaning |

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1759" viewBox="0 0 960 1759" role="img" aria-labelledby="t d" xml:lang="zh-CN" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif">
+<title id="t">给 AI 编程助手，配一套靠谱的做事方法</title>
+<desc id="d">用户用日常语言提出需求后，AI 依次听懂需求、判断风险、选择做法、小步实现、实际验证并审查，最后如实汇报。全程遵守三条底线：不泄露密钥、改动真实数据前先备份、不编造结果。</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F54EB"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="959" height="1758" rx="24" fill="#F6F7FB" stroke="#E1E5EE"/>
+<!-- Header -->
+<rect x="32.0" y="26.0" width="232.3" height="30.0" rx="15" fill="#EDF1FF"/>
+<text x="148.1" y="46.0" font-size="14" font-weight="600" fill="#2F54EB" text-anchor="middle">WKM Agent Skills · 工作原理</text>
+<text x="32.0" y="100.0" font-size="32" font-weight="700" fill="#172033">给 AI 编程助手，配一套靠谱的做事方法</text>
+<text x="32.0" y="136.0" font-size="18" font-weight="400" fill="#4A5568">装一次就行。之后你只管提需求，AI 会先想清楚、再动手、亲自验证，最后如实汇报。</text>
+<!-- Start: the user asks in plain words -->
+<rect x="32" y="163" width="896" height="134" rx="18" fill="url(#g)"/>
+<text x="54.0" y="195.0" font-size="15" font-weight="600" fill="#C7D2FE">你只要像平时聊天一样说</text>
+<rect x="54.0" y="209.0" width="289.8" height="40.0" rx="20" fill="#FFFFFF"/>
+<g transform="translate(69.0,219.0) scale(0.85)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></g>
+<text x="97.0" y="235.0" font-size="17" font-weight="500" fill="#172033">我想给店里做个记库存的应用</text>
+<rect x="355.8" y="209.0" width="325.2" height="40.0" rx="20" fill="#FFFFFF"/>
+<g transform="translate(370.8,219.0) scale(0.85)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></g>
+<text x="398.8" y="235.0" font-size="17" font-weight="500" fill="#172033">这个按钮点了没反应，帮我修一下</text>
+<text x="54.0" y="279.0" font-size="16" font-weight="400" fill="#E0E7FF">不用写专业提示词，也不用挑技能。接到编程任务，这套方法会自动接手。</text>
+<g transform="translate(32.0,318.0) scale(0.9)" fill="none" stroke="#B4441F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></g>
+<text x="59.0" y="335.0" font-size="17" font-weight="700" fill="#B4441F">用 AI 写代码常遇到的烦恼</text>
+<g transform="translate(356.0,317.0) scale(0.95)" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<text x="386.0" y="335.0" font-size="17" font-weight="700" fill="#15803D">装上之后，AI 会这样做</text>
+<path d="M322 297.0V1198.0" stroke="#B9C6F7" stroke-width="3"/><path d="M316 344.0l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 476.2l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 642.8l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 819.0l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 971.5l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 1118.5l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Step 1 -->
+<rect x="356" y="353.0" width="572" height="108.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="387.0" font-size="20" font-weight="700" fill="#172033">听懂需求，先给方案</text>
+<text x="908.0" y="386.0" font-size="13" font-weight="500" fill="#8A94A8" text-anchor="end">skill-orchestrator</text>
+<text x="376.0" y="415.0" font-size="16" font-weight="400" fill="#4A5568">先了解你的项目，再给一个具体建议。只问会影响结果的问题，</text>
+<text x="376.0" y="439.0" font-size="16" font-weight="400" fill="#4A5568">不懂的技术选择可以交给它。</text>
+<rect x="32.0" y="369.0" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="401.0" font-size="16" font-weight="500" fill="#7C2D12">“我不太懂技术，</text>
+<text x="49.0" y="425.0" font-size="16" font-weight="500" fill="#7C2D12">AI 却问我一堆专业问题。”</text>
+<path d="M287 407.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 407.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="407.0" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="413.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<!-- Step 2 -->
+<rect x="356" y="473.0" width="572" height="157.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="507.0" font-size="20" font-weight="700" fill="#172033">看风险大小，决定做多细</text>
+<text x="908.0" y="506.0" font-size="13" font-weight="500" fill="#8A94A8" text-anchor="end">MANDATORY.md</text>
+<rect x="376.0" y="523.0" width="170.7" height="89.0" rx="10" fill="#EAF7EF" stroke="#BFE3CC" stroke-width="1.2"/>
+<text x="388.0" y="548.0" font-size="16" font-weight="700" fill="#15803D">小改动</text>
+<text x="388.0" y="570.0" font-size="14" font-weight="400" fill="#4A5568">改文字、调颜色</text>
+<text x="388.0" y="594.0" font-size="15" font-weight="600" fill="#172033">直接改，快速检查</text>
+<rect x="556.7" y="523.0" width="170.7" height="89.0" rx="10" fill="#EDF1FF" stroke="#CBD6FF" stroke-width="1.2"/>
+<text x="568.7" y="548.0" font-size="16" font-weight="700" fill="#2F54EB">常规改动</text>
+<text x="568.7" y="570.0" font-size="14" font-weight="400" fill="#4A5568">加功能、修问题</text>
+<text x="568.7" y="594.0" font-size="15" font-weight="600" fill="#172033">走完流程，实际验证</text>
+<rect x="737.3" y="523.0" width="170.7" height="89.0" rx="10" fill="#FDEEEE" stroke="#F3C9C9" stroke-width="1.2"/>
+<text x="749.3" y="548.0" font-size="16" font-weight="700" fill="#B91C1C">高风险</text>
+<text x="749.3" y="570.0" font-size="14" font-weight="400" fill="#4A5568">数据、登录、付款</text>
+<text x="749.3" y="594.0" font-size="15" font-weight="600" fill="#172033">全面检查 + 独立审查</text>
+<rect x="32.0" y="513.5" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="545.5" font-size="16" font-weight="500" fill="#7C2D12">“改几个字折腾半天，</text>
+<text x="49.0" y="569.5" font-size="16" font-weight="500" fill="#7C2D12">动重要数据却很随意。”</text>
+<path d="M287 551.5H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 551.5H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="551.5" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="557.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<!-- Step 3 -->
+<rect x="356" y="642.0" width="572" height="196.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="676.0" font-size="20" font-weight="700" fill="#172033">按任务，自动选对做法</text>
+<rect x="376.0" y="692.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="439.5" y="713.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">从零做项目</text>
+<rect x="511.0" y="692.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="574.5" y="713.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">添加新功能</text>
+<rect x="646.0" y="692.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="709.5" y="713.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">排查故障</text>
+<rect x="781.0" y="692.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="844.5" y="713.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">看懂旧代码</text>
+<rect x="376.0" y="732.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="439.5" y="753.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">整理旧代码</text>
+<rect x="511.0" y="732.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="574.5" y="753.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">提速和瘦身</text>
+<rect x="646.0" y="732.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="709.5" y="753.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">检查代码</text>
+<rect x="781.0" y="732.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="844.5" y="753.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">上线发布</text>
+<text x="376.0" y="792.0" font-size="16" font-weight="400" fill="#4A5568">修故障，先找原因再改代码；做新项目，先搭合适的框架，</text>
+<text x="376.0" y="816.0" font-size="16" font-weight="400" fill="#4A5568">再做出一个能用的最小版本。</text>
+<rect x="32.0" y="702.0" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="734.0" font-size="16" font-weight="500" fill="#7C2D12">“不管遇到什么问题，</text>
+<text x="49.0" y="758.0" font-size="16" font-weight="500" fill="#7C2D12">AI 都上来就写代码。”</text>
+<path d="M287 740.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 740.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="740.0" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="746.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<!-- Step 4 -->
+<rect x="356" y="850.0" width="572" height="108.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="884.0" font-size="20" font-weight="700" fill="#172033">小步推进，提前避坑</text>
+<text x="908.0" y="883.0" font-size="13" font-weight="500" fill="#8A94A8" text-anchor="end">vibe-coding-loop</text>
+<text x="376.0" y="912.0" font-size="16" font-weight="400" fill="#4A5568">一次做完一小块能用的功能，再做下一块。动手前先对照</text>
+<text x="376.0" y="936.0" font-size="16" font-weight="400" fill="#4A5568">80 多条实战避坑经验，遇到 AI 功能等难题再调用专项技能。</text>
+<rect x="32.0" y="866.0" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="898.0" font-size="16" font-weight="500" fill="#7C2D12">“一次改一大堆，</text>
+<text x="49.0" y="922.0" font-size="16" font-weight="500" fill="#7C2D12">越改越乱，还总踩坑。”</text>
+<path d="M287 904.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 904.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="904.0" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="910.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<!-- Step 5 -->
+<rect x="356" y="970.0" width="572" height="150.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="1004.0" font-size="20" font-weight="700" fill="#172033">亲自跑一遍，再做检查</text>
+<text x="376.0" y="1032.0" font-size="16" font-weight="400" fill="#4A5568">除了自动测试，还会像用户一样实际操作。重要改动再交给</text>
+<text x="376.0" y="1056.0" font-size="16" font-weight="400" fill="#4A5568">另一个 AI 独立审查，查错误、安全隐患和结构问题。</text>
+<rect x="376.0" y="1070.0" width="532.0" height="32.0" rx="10" fill="#FEF6E0" stroke="#F1DDA6" stroke-width="1.2"/>
+<g transform="translate(388.0,1077.0) scale(0.75)" fill="none" stroke="#A16207" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.6-5.9M20 4v5h-5"/></g>
+<text x="413.0" y="1091.5" font-size="15" font-weight="600" fill="#A16207">没通过就回去修，反复修不好会停下来找你</text>
+<rect x="32.0" y="1007.0" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="1039.0" font-size="16" font-weight="500" fill="#7C2D12">“AI 说已经修好了，</text>
+<text x="49.0" y="1063.0" font-size="16" font-weight="500" fill="#7C2D12">我一打开还是不能用。”</text>
+<path d="M287 1045.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 1045.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="1045.0" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="1051.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<!-- Step 6 -->
+<rect x="356" y="1132.0" width="572" height="132.0" rx="14" fill="#FFFFFF" stroke="#BFE3CC" stroke-width="1.5"/>
+<text x="376.0" y="1166.0" font-size="20" font-weight="700" fill="#172033">如实交代结果</text>
+<rect x="376.0" y="1182.0" width="170.7" height="64.0" rx="10" fill="#EAF7EF" stroke="#BFE3CC" stroke-width="1.2"/>
+<text x="388.0" y="1207.0" font-size="16" font-weight="700" fill="#15803D">做成了什么</text>
+<text x="388.0" y="1229.0" font-size="14" font-weight="400" fill="#4A5568">先说结论</text>
+<rect x="556.7" y="1182.0" width="170.7" height="64.0" rx="10" fill="#EAF7EF" stroke="#BFE3CC" stroke-width="1.2"/>
+<text x="568.7" y="1207.0" font-size="16" font-weight="700" fill="#15803D">怎么验证的</text>
+<text x="568.7" y="1229.0" font-size="14" font-weight="400" fill="#4A5568">讲清楚测了哪些</text>
+<rect x="737.3" y="1182.0" width="170.7" height="64.0" rx="10" fill="#EAF7EF" stroke="#BFE3CC" stroke-width="1.2"/>
+<text x="749.3" y="1207.0" font-size="16" font-weight="700" fill="#15803D">哪些没验证</text>
+<text x="749.3" y="1229.0" font-size="14" font-weight="400" fill="#4A5568">没测过的直说</text>
+<rect x="32.0" y="1160.0" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="1192.0" font-size="16" font-weight="500" fill="#7C2D12">“不知道它改了什么，</text>
+<text x="49.0" y="1216.0" font-size="16" font-weight="500" fill="#7C2D12">也不知道测没测过。”</text>
+<path d="M287 1198.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 1198.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="1198.0" r="18" fill="#15803D" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="1204.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<!-- Red lines R-1 to R-3 -->
+<rect x="32" y="1290.0" width="896" height="188.0" rx="18" fill="#FDEEEE" stroke="#F3C9C9" stroke-width="1.5"/>
+<g transform="translate(54.0,1307.0) scale(1.1)" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+<text x="90.0" y="1327.0" font-size="20" font-weight="700" fill="#B91C1C">三条底线，每一步都要守</text>
+<text x="54.0" y="1355.0" font-size="15" font-weight="400" fill="#7F1D1D">怕 AI 闯祸？下面这三件事，不管任务大小都不能破例。</text>
+<rect x="54.0" y="1372.0" width="276.0" height="56.0" rx="12" fill="#FFFFFF" stroke="#F3C9C9" stroke-width="1.2"/>
+<g transform="translate(70.0,1388.0) scale(1.0)" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></g>
+<text x="106.0" y="1406.0" font-size="16" font-weight="600" fill="#172033">不泄露密码和密钥</text>
+<rect x="342.0" y="1372.0" width="276.0" height="56.0" rx="12" fill="#FFFFFF" stroke="#F3C9C9" stroke-width="1.2"/>
+<g transform="translate(358.0,1388.0) scale(1.0)" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="394.0" y="1406.0" font-size="16" font-weight="600" fill="#172033">动真实数据前先备份</text>
+<rect x="630.0" y="1372.0" width="276.0" height="56.0" rx="12" fill="#FFFFFF" stroke="#F3C9C9" stroke-width="1.2"/>
+<g transform="translate(646.0,1388.0) scale(1.0)" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM9 5.5H6v15h12v-15h-3"/><path d="M9 13.5l2 2 4-4"/></g>
+<text x="682.0" y="1406.0" font-size="16" font-weight="600" fill="#172033">不编造测试结果</text>
+<text x="54.0" y="1458.0" font-size="16" font-weight="500" fill="#7F1D1D">另外，花钱、发布上线，以及无法撤回的操作之前，都会先问你。</text>
+<!-- More benefits -->
+<text x="32.0" y="1522.0" font-size="20" font-weight="700" fill="#172033">这些烦恼，也一并照顾到</text>
+<rect x="32.0" y="1540.0" width="290.7" height="156.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.2"/>
+<rect x="50.0" y="1558.0" width="36.0" height="36.0" rx="10" fill="#EDF1FF"/>
+<g transform="translate(56.0,1564.0) scale(1.0)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></g>
+<text x="96.0" y="1582.0" font-size="17" font-weight="700" fill="#172033">说你听得懂的话</text>
+<text x="50.0" y="1624.0" font-size="15" font-weight="500" fill="#B4441F">“满屏术语看不懂。”</text>
+<text x="50.0" y="1652.0" font-size="15" font-weight="400" fill="#4A5568">对新手多引导、少用术语，</text>
+<text x="50.0" y="1674.0" font-size="15" font-weight="400" fill="#4A5568">对老手简洁直接，自动调整。</text>
+<rect x="334.7" y="1540.0" width="290.7" height="156.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.2"/>
+<rect x="352.7" y="1558.0" width="36.0" height="36.0" rx="10" fill="#EDF1FF"/>
+<g transform="translate(358.7,1564.0) scale(1.0)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l9-11h-6.5z"/></g>
+<text x="398.7" y="1582.0" font-size="17" font-weight="700" fill="#172033">又快又轻巧</text>
+<text x="352.7" y="1624.0" font-size="15" font-weight="500" fill="#B4441F">“越做越卡，体积越来越大。”</text>
+<text x="352.7" y="1652.0" font-size="15" font-weight="400" fill="#4A5568">平时就控制速度和体积。</text>
+<text x="352.7" y="1674.0" font-size="15" font-weight="400" fill="#4A5568">专门优化时先测量，用数据说话。</text>
+<rect x="637.3" y="1540.0" width="290.7" height="156.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.2"/>
+<rect x="655.3" y="1558.0" width="36.0" height="36.0" rx="10" fill="#EDF1FF"/>
+<g transform="translate(661.3,1564.0) scale(1.0)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M15 7.5h2v3M9 16.5H7v-3"/></g>
+<text x="701.3" y="1582.0" font-size="17" font-weight="700" fill="#172033">换个工具也能用</text>
+<text x="655.3" y="1624.0" font-size="15" font-weight="500" fill="#B4441F">“换了 AI 工具就得重来。”</text>
+<text x="655.3" y="1652.0" font-size="15" font-weight="400" fill="#4A5568">支持 Claude Code、Codex、</text>
+<text x="655.3" y="1674.0" font-size="15" font-weight="400" fill="#4A5568">Grok Build 等主流编程助手。</text>
+<text x="480.0" y="1730.0" font-size="14" font-weight="400" fill="#6B7689" text-anchor="middle">图中是开发和修复类任务的典型流程。只提问或讨论时，它只查看、不修改。</text>
+</svg>
