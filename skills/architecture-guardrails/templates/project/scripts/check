@@ -53,6 +53,13 @@ APP_DIRS=$(conf_get APP_DIRS ".")
 LINT_CMD=$(conf_get LINT_CMD "")
 LOG_CHECK_CMD=$(conf_get LOG_CHECK_CMD "")
 CORE_DIRS=$(conf_get CORE_DIRS "")
+DISTRIBUTED=$(conf_get DISTRIBUTED "$PUBLIC")
+NETWORKED=$(conf_get NETWORKED "$PUBLIC")
+CONFIG=$(conf_get CONFIG yes)
+OBSERVE=$(conf_get OBSERVE "")
+SCOPE=$(conf_get SCOPE "")
+SHIPPED_MODULES=$(conf_get SHIPPED_MODULES "")
+DOCS_MAX_BYTES=$(conf_get DOCS_MAX_BYTES "")
 
 # ---------- fingerprint (for agent hooks) ----------
 IN_GIT=no
@@ -78,11 +85,20 @@ if [ "$MODE_IF_CHANGED" = yes ] && [ -n "$FP_FILE" ] && [ -f "$FP_FILE" ]; then
 fi
 
 # ---------- reporting ----------
-WAIVED_IDS=""
+# Waiver rows: | W-001 | granted | words | M-xx | reason | risk | expires | ADR | status |
+# Legacy Chinese status words are still accepted.
+WAIVED_IDS=""; EXPIRED_IDS=""
 if [ -f docs/WAIVERS.md ]; then
-  WAIVED_IDS=$(grep -E '^\|[[:space:]]*W-[0-9]+' docs/WAIVERS.md \
-    | grep -E '有效|[Aa]ctive' | grep -vE '已到期|已补齐|[Ee]xpired' \
-    | grep -oE 'M-[0-9]{2}' | sort -u | tr '\n' ' ')
+  today=$(date +%Y-%m-%d)
+  while IFS='|' read -r _ wid _ _ item _ _ expires _ status _; do
+    wid=$(echo $wid); status=$(printf '%s' "$status" | tr -d '\r')
+    case "$wid" in W-[0-9]*) ;; *) continue ;; esac
+    printf '%s' "$status" | grep -qiE '^[[:space:]]*(active|有效)[[:space:]]*$' || continue
+    ids=$(printf '%s' "$item" | grep -oE 'M-[0-9]{2}' | tr '\n' ' ')
+    exp=$(printf '%s' "$expires" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -n 1)
+    if [ -n "$exp" ] && [ "$(echo "$exp" | tr -d -)" -lt "$(echo "$today" | tr -d -)" ]; then EXPIRED_IDS="$EXPIRED_IDS $wid($exp)"; continue; fi
+    WAIVED_IDS="$WAIVED_IDS $ids"
+  done < docs/WAIVERS.md
 fi
 NOT_WAIVABLE="M-03"   # red line R-1
 
@@ -91,6 +107,9 @@ SHOULD_FAILED=""
 report() { # report ID LEVEL STATUS TEXT   (STATUS: PASS FAIL N/A MANUAL)
   local id=$1 level=$2 status=$3 text=$4
   if [ "$status" = FAIL ]; then
+    if [ "$level" = MUST ] && [ "$id" != "$NOT_WAIVABLE" ] && case " $OBSERVE " in *" $id "*|*" all "*) true ;; *) false ;; esac; then
+      level=SHOULD; text="$text (observe mode)"
+    fi
     if [ "$level" = SHOULD ]; then
       status=WARN; SHOULD_FAILED="$SHOULD_FAILED $id"
     elif [ "$level" = MUST ] && case " $WAIVED_IDS " in *" $id "*) true ;; *) false ;; esac \
@@ -113,8 +132,10 @@ run_cmd() { # run a configured command, keep the last lines of output
 }
 LAST_OUT=""
 
-echo "scripts/check  tier=$TIER  [D]=$REAL_DATA  [P]=$PUBLIC  ci=$MODE_CI  fast=$MODE_FAST"
+echo "scripts/check  tier=$TIER  [D]=$REAL_DATA  [P-dist]=$DISTRIBUTED  [P-net]=$NETWORKED  ci=$MODE_CI  fast=$MODE_FAST"
 [ -n "$TIER_NOTE" ] && echo "NOTE: $TIER_NOTE"
+[ -n "$EXPIRED_IDS" ] && echo "NOTE: expired waivers ignored:$EXPIRED_IDS"
+[ -n "$SCOPE" ] && echo "NOTE: source scans limited to SCOPE=$SCOPE"
 [ -f "$CONF" ] || echo "NOTE: $CONF not found; using defaults. Copy it from the template and fill it in."
 echo "ID    LEVEL  STATUS DETAIL"
 
@@ -148,14 +169,14 @@ elif ! grep -qF -- "$RUN_CMD" README.md; then
 elif [ -n "$TEST_CMD" ] && ! grep -qF -- "$TEST_CMD" README.md; then
   report M-02 MUST FAIL "README.md does not show the test command '$TEST_CMD'. Fix: add it."
 else
-  first=$(grep -m1 -v '^[[:space:]]*$' README.md)
+  first=$(grep -v '^[[:space:]]*$' README.md | head -n 10)
   case "$TIER" in
     demo) words='原型|prototype|demo' ;;
     tracer) words='曳光弹|tracer' ;;
     *) words='' ;;
   esac
   if [ -n "$words" ] && ! printf '%s' "$first" | grep -qiE "$words"; then
-    report M-02 MUST FAIL "README first line must name the tier ($words), e.g. '原型，会扔掉. Run: $RUN_CMD'."
+    report M-02 MUST FAIL "README must name the tier near the top ($TIER), e.g. 'Status: $TIER'."
   else
     shown="'$RUN_CMD'"; [ -n "$TEST_CMD" ] && shown="$shown and '$TEST_CMD'"
     report M-02 MUST PASS "README.md shows $shown"
@@ -169,8 +190,10 @@ if [ "$IN_GIT" = yes ]; then
     report M-03 MUST FAIL "R-1: env file tracked: $(echo "$tracked_env" | tr '\n' ' '). Fix: git rm --cached <file>, add to .gitignore, rotate every key in it (see essentials/config-and-secrets.md)."
   elif ! git check-ignore -q --no-index .env; then
     report M-03 MUST FAIL "R-1: .gitignore does not ignore .env. Fix: add a line '.env' to .gitignore."
+  elif [ "$CONFIG" = none ]; then
+    report M-03 MUST PASS ".env ignored and not tracked; no runtime config (CONFIG=none)"
   elif [ ! -f .env.example ]; then
-    report M-03 MUST FAIL ".env.example missing. Fix: add it with every config key and placeholder values only."
+    report M-03 MUST FAIL ".env.example missing. Fix: add it with placeholder values, or set CONFIG=none if the project has no configuration."
   else
     report M-03 MUST PASS ".env ignored and not tracked; .env.example present"
   fi
@@ -239,7 +262,7 @@ check_lock() { # check_lock DIR MANIFEST LOCK1 LOCK2 ...
     report M-09 "$lock_level" FAIL "$dir/$manifest has no lockfile ($*). Fix: run the install once, commit the lockfile."
   fi
 }
-SAW_MANIFEST=no
+SAW_MANIFEST=no; SAW_JVM=no
 for d in $APP_DIRS; do
   d=${d%/}
   check_lock "$d" package.json package-lock.json npm-shrinkwrap.json pnpm-lock.yaml yarn.lock bun.lock bun.lockb
@@ -263,12 +286,25 @@ for d in $APP_DIRS; do
       report M-09 "$lock_level" FAIL "$d/requirements.txt not committed. Fix: git add it."
     fi
   fi
-  if [ -f "$d/build.gradle" ] || [ -f "$d/build.gradle.kts" ]; then
-    SAW_MANIFEST=yes
-    report M-09 SHOULD FAIL "$d: Gradle has no default lockfile. Pin exact versions; consider Gradle dependency locking."
+  check_lock "$d" mix.exs mix.lock
+  check_lock "$d" deno.json deno.lock
+  if [ -f "$d/build.gradle" ] || [ -f "$d/build.gradle.kts" ] || [ -f "$d/settings.gradle" ] || [ -f "$d/settings.gradle.kts" ] || [ -f "$d/pom.xml" ]; then
+    SAW_JVM=yes
+    jvm=$(list_files | grep -E '(^|/)((build|settings)\.gradle(\.kts)?|libs\.versions\.toml|pom\.xml)$')
+    [ "$d" != . ] && jvm=$(printf '%s\n' "$jvm" | grep -E "^$d/")
+    locks=$(list_files | grep -E '(^|/)([^/]*\.lockfile|verification-metadata\.xml)$' | head -n 1)
+    dyn=$( [ -n "$jvm" ] && printf '%s\n' "$jvm" | tr '\n' '\0' | xargs -0 grep -HnE "(:[0-9][0-9.]*\\+|:latest\\.|[\"']latest\\.(release|integration)|<version>[\\[(]|version[[:space:]]*=[[:space:]]*[\"'][0-9.]*\\+)" 2>/dev/null | cut -d: -f1,2 | head -n 5)
+    dyn=$(printf '%s' "$dyn" | grep -v '^$')
+    if [ -n "$dyn" ]; then
+      report M-09 "$lock_level" FAIL "dynamic JVM dependency version at $(echo "$dyn" | tr '\n' ' '). Fix: pin an exact version."
+    elif [ -n "$locks" ]; then
+      report M-09 "$lock_level" PASS "$d: JVM dependencies locked ($locks)"
+    else
+      report M-09 "$lock_level" PASS "$d: no dynamic JVM versions found (dependency locking recommended)"
+    fi
   fi
 done
-[ "$SAW_MANIFEST" = no ] && report M-09 MUST N/A "no dependency manifest found in APP_DIRS ($APP_DIRS)"
+[ "$SAW_MANIFEST" = no ] && [ "$SAW_JVM" = no ] && report M-09 MUST N/A "no dependency manifest found in APP_DIRS ($APP_DIRS)"
 if [ "$SAW_MANIFEST" = yes ] && [ "$TIER" != demo ]; then
   if [ -z "$INSTALL_CMD" ]; then
     report M-09 MUST FAIL "INSTALL_CMD empty. Fix: set a lockfile install command in $CONF (e.g. npm ci)."
@@ -290,8 +326,13 @@ if [ "$MODE_CI" = yes ] && [ "$MODE_FAST" = no ] && [ -n "$INSTALL_CMD" ]; then
 fi
 
 # ---------- M-05 no swallowed errors ----------
+in_scope() { # limit scans to SCOPE prefixes when set (adopting checks in an existing repo)
+  if [ -z "$SCOPE" ]; then cat; return; fi
+  pat=$(printf '%s\n' $SCOPE | sed 's/[.]/\\./g; s|^|^|' | tr '\n' '|' | sed 's/|$//')
+  grep -E "$pat"
+}
 src_files() {
-  list_files | grep -E '\.(js|jsx|ts|tsx|mjs|cjs|vue|svelte|java|kt|kts|cs|dart|swift|php|py|go)$'
+  list_files | in_scope | grep -E '\.(js|jsx|ts|tsx|mjs|cjs|vue|svelte|java|kt|kts|cs|dart|swift|php|py|go)$'
 }
 if command -v perl >/dev/null 2>&1; then
   # shellcheck disable=SC2016  # perl code, not shell
@@ -346,6 +387,21 @@ if [ "$MODE_FAST" = no ]; then
     # Every tier: a test that exists and fails blocks. Only "no tests at all" is SHOULD on demo.
     report M-06 MUST FAIL "'$TEST_CMD' failed: $LAST_OUT"
   fi
+  # Every shipped module needs its own check unless TEST_CMD is known to cover all.
+  for m in $SHIPPED_MODULES; do
+    key="TEST_CMD_$(printf '%s' "$m" | tr 'a-z./-' 'A-Z___')"
+    mcmd=$(conf_get "$key" "")
+    if [ -z "$mcmd" ]; then report M-06 MUST FAIL "shipped module '$m' has no $key in $CONF."
+    elif run_cmd "$mcmd"; then report M-06 MUST PASS "$m: '$mcmd' exit 0"
+    else report M-06 MUST FAIL "$m: '$mcmd' failed: $LAST_OUT"; fi
+  done
+fi
+
+# ---------- M-12 instruction size ----------
+if [ -n "$DOCS_MAX_BYTES" ] && [ -f AGENTS.md ]; then
+  size=$(wc -c < AGENTS.md | tr -d ' ')
+  if [ "$size" -gt "$DOCS_MAX_BYTES" ]; then report M-12 SHOULD FAIL "AGENTS.md is $size bytes (limit $DOCS_MAX_BYTES). Move history and evidence out."
+  else report M-12 SHOULD PASS "AGENTS.md is $size bytes"; fi
 fi
 
 # ---------- M-08 CI ----------

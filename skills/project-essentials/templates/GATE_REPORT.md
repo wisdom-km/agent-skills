@@ -1,26 +1,11 @@
-# 门禁表
+### Gate G_ · tier: ___ · risk: ___ · [D] _ [P-dist] _ [P-net] _
+Tested commit: `<full sha>` · Environment: ___
 
-复制本表，在每个关口填一次。规则见 `project-essentials` 的 MANDATORY.md 第 6 节。贴进 PR 描述，或存到 `docs/evidence/`。
+Automated: `scripts/check` exit _ (covers M-..)
 
-### 门禁 G_（开工 / 任务完成 / 合入 / 发布）· 档位：_（原型 / 曳光弹 / 长期；档位未确认时写「档位未确认，按曳光弹」）· [D] 是 / 否 · [P] 是 / 否
-
-| 编号 | 级别 | 状态 | 证据 |
+| ID | Level | Status | Evidence |
 | --- | --- | --- | --- |
-| M-__ | MUST / SHOULD | PASS / FAIL / WAIVED / N/A | 命令和退出码、提交号、文件路径、日志行；WAIVED 写 W-___；N/A 写理由 |
-| | | | |
+| M-__ | MUST | PASS / FAIL / BLOCKED / WAIVED / N/A | command + exit code, path, link, waiver id, or reason |
 
-红线：R-1 密钥不进仓库 PASS / FAIL；R-2 真实数据不可逆操作前有备份 PASS / FAIL / N/A；R-3 本表证据都真实可查 PASS / FAIL。
-
-结论：满足 / 未满足（M-__）。
-SHOULD 未满足：_（没有就写「无」）
-下一步：_（未满足时写补法，并主动提出去做）
-
-填写规则：
-- 只列本关口要查的编号（MANDATORY.md 矩阵「关口」列）。
-- PASS 没有证据就改成 FAIL。不写「应该没问题」。
-- 证据里写明：精确提交号（`git rev-parse HEAD` 的完整输出）、环境、真实流程、结果、证据位置。提交号不是当前 HEAD，这一格不能写 PASS。细则在 MANDATORY.md 第 4 节。
-- 权限、审批、网络或没有环境：状态写 FAIL，证据写「事实：被阻断」和原因。不写 PASS、WAIVED、N/A。这不表示产品已经坏了。
-- 未核实同样是 FAIL，不能通过。
-- 复用没变的证据时写基线提交和理由。不把旧的全绿表抄过来。变更后重查受影响项和既定必测项。
-- 文字里说点过，或产物文件在，都不等于真人操作或界面合格。日志去掉授权头、密钥和个人数据。
-- 任一 MUST 是 FAIL，结论只能写「未满足」，不能说完成、不能合入、不能发布。
+Verdict: met / not met (M-__). Next step:
+SHOULD not met:

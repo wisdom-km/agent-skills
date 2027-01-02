@@ -101,7 +101,7 @@ class Portable(unittest.TestCase):
     def test_stage_and_evidence(self):
         self.install()
         self.install(dict(stage="Review",selected={'debug-with-logs':'Unknown cause'},risks=[]))
-        self.assertIn('已发现',(self.root/'SKILL_MAP.md').read_text(encoding='utf8'))
+        self.assertIn('available',(self.root/'SKILL_MAP.md').read_text(encoding='utf8'))
         states=['read','executed','verified']
         def event(s):
             return dict(FIRST,evidence=[dict(id='ai-action-safety',state=s,proof='<script>fake</script>')])
@@ -110,7 +110,7 @@ class Portable(unittest.TestCase):
             self.install(event(state))
         html=(self.root/'SKILL_MAP.html').read_text(encoding='utf8')
         self.assertNotIn('<script>',html)
-        self.assertIn('已验证',html)
+        self.assertIn('verified',html)
 
     def test_lock_and_local_skill(self):
         self.install()
@@ -202,9 +202,9 @@ class Portable(unittest.TestCase):
         event=dict(FIRST,evidence=[dict(id='ai-action-safety',state=state,proof='old')
                                    for state in ('read','executed','verified')])
         history=[dict(plan=event,bundle='a')]
-        self.assertIn('已验证',maps(history,FIRST['selected'])['SKILL_MAP.md'].decode())
+        self.assertIn('verified',maps(history,FIRST['selected'])['SKILL_MAP.md'].decode())
         history.append(dict(plan=FIRST,bundle='b'))
-        self.assertNotIn('已验证',maps(history,FIRST['selected'])['SKILL_MAP.md'].decode())
+        self.assertNotIn('verified',maps(history,FIRST['selected'])['SKILL_MAP.md'].decode())
 
     def test_rule_block_conflict(self):
         self.install()
@@ -291,3 +291,9 @@ class Portable(unittest.TestCase):
         with self.assertRaises(OSError):
             sync_files.apply(self.root,{'gone':b'keep me'},{'gone':None},fail)
         self.assertEqual(a.read_bytes(),b'keep me')
+
+    def test_no_map(self):
+        self.install(extra=['--no-map'])
+        self.assertFalse((self.root/'SKILL_MAP.md').exists())
+        self.install(dict(stage="Later",selected={'debug-with-logs':'x'},risks=[]))
+        self.assertFalse((self.root/'SKILL_MAP.html').exists())

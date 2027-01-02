@@ -98,7 +98,7 @@ def validate(plan, catalog):
 
 def maps(history, ids):
     rows = {}
-    states = {'read': '已读取', 'executed': '已执行', 'verified': '已验证'}
+    states = {'read': 'read', 'executed': 'executed', 'verified': 'verified'}
     phase = None
     for record in history:
         event = record['plan']
@@ -107,27 +107,27 @@ def maps(history, ids):
             rows.clear()
             phase = revision
         for name in event['selected']:
-            rows.setdefault(name, ['已选择', []])
+            rows.setdefault(name, ['selected', []])
         for entry in event.get('evidence', []):
             require(set(entry) == {'id','state','proof'}, 'Invalid evidence fields')
             name, state = entry['id'], entry['state']
             require(name in rows and state in states, 'Unknown evidence')
             label, proofs = rows[name]
-            order = ['已选择', *states.values()]
+            order = ['selected', *states.values()]
             require(order.index(states[state]) == order.index(label)+1, 'Evidence must advance one step')
             proofs.append(states[state] + ' · ' + text(entry['proof']))
             rows[name][0] = states[state]
     tag = digest(encode(history))[:16]
-    title = 'Skills 使用地图 · ' + tag
-    md = ['# ' + title, '', '记录标记：' + tag, '', '阶段记录见 `.agents/skill-selection.json`。未选中的能力仅在目录中可发现。', '',
-          '| 能力 | 本阶段状态 | 证据 |', '| --- | --- | --- |']
-    page = ['<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">',
+    title = 'Skill usage map · ' + tag
+    md = ['# ' + title, '', 'Record: ' + tag, '', 'History: `.agents/skill-selection.json`.', '',
+          '| Skill | State | Evidence |', '| --- | --- | --- |']
+    page = ['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">',
             '<title>' + title + '</title><style>body{font:16px/1.7 system-ui;max-width:55em;margin:5%;color:#143341}'
             'td,th{padding:12px;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #ccdadd}</style>',
-            '<h1>' + title + '</h1><p>阶段记录见 .agents/skill-selection.json</p>',
-            '<table><tr><th>能力</th><th>本阶段状态</th><th>证据</th></tr>']
+            '<h1>' + title + '</h1><p>History: .agents/skill-selection.json</p>',
+            '<table><tr><th>Skill</th><th>State</th><th>Evidence</th></tr>']
     for n in sorted(ids):
-        status, proofs = rows.get(n, ['已发现', []])
+        status, proofs = rows.get(n, ['available', []])
         proof = ' / '.join(proofs)
         clean = ''.join(ch if ch.isalnum() or ch.isspace() else f'&#{ord(ch)};' for ch in proof)
         md.append(f'| {n} | {status} | {clean} |')
@@ -181,12 +181,14 @@ def prepare(root, args):
     current = parse(raw) if raw is not None else None
     previous = {}
     history = []
+    with_map = not getattr(args, 'no_map', False)
     if raw is not None:
         require(isinstance(current, dict) and set(current)=={'format','files','bundle','rules'}
                 and set(current['rules'])==set(RULES) and all(current['rules'].values())
                 and type(current['format']) is int and isinstance(current['files'],dict)
                 and isinstance(current['bundle'],str) and len(current['bundle'])==64, 'Invalid lock')
-        required = set(RULES+MAPS+[PLAN]+['.agents/'+x for x in SHARED]+
+        with_map = any(m in current['files'] for m in MAPS)
+        required = set(RULES+(MAPS if with_map else [])+[PLAN]+['.agents/'+x for x in SHARED]+
                        [f'.agents/skills/{n}/SKILL.md' for n in (ORCH,ESS)])
         require(required <= current['files'].keys(), 'Incomplete lock')
         require(current['format'] == 1, 'Unknown lock')
@@ -221,7 +223,8 @@ def prepare(root, args):
         if not history or history[-1] != record:
             history.append(record)
     chosen = closure({ORCH, ESS} | {n for e in history for n in e['plan']['selected']}, manifest, catalog)
-    new = {PLAN:encode(history), **maps(history, chosen)}
+    rendered = maps(history, chosen)  # always validates evidence
+    new = {PLAN:encode(history), **(rendered if with_map else {})}
     for n in chosen:
         folder = plain(root/'.agents/skills'/n)
         prefix = '.agents/skills/'+n+'/'
@@ -270,6 +273,7 @@ def main():
     parser.add_argument('--verify', action='store_true')
     parser.add_argument('--upgrade', action='store_true')
     parser.add_argument('--extend-rules', action='store_true')
+    parser.add_argument('--no-map', action='store_true')
     a = parser.parse_args()
     require(not a.verify or not (a.plan or a.apply or a.upgrade or a.extend_rules), 'Verify only')
     old, new = prepare(a.root, a)

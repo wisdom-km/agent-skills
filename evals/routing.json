@@ -1,84 +1,141 @@
 {
   "skills": [
+    "skill-orchestrator",
     "architecture-from-idea",
     "agent-constraint-docs",
     "vibe-coding-loop",
+    "project-essentials",
     "architecture-guardrails",
     "debug-with-logs",
-    "project-essentials",
-    "always-on-agents",
-    "stitch-ui",
     "llm-chat-harness",
     "ai-action-safety",
     "real-model-evaluation",
+    "always-on-agents",
     "data-recovery-drill",
-    "skill-orchestrator"
+    "stitch-ui"
   ],
   "cases": [
     {
-      "sentence": "我还没定架构，不知道怎么分层。",
-      "anchor": "还没定架构",
-      "skill": "architecture-from-idea"
+      "skill": "skill-orchestrator",
+      "anchor": "Start here for any software engineering task",
+      "sentence": "I need help with my codebase",
+      "prompts": [
+        "I need help with my codebase",
+        "帮我看看这个需求该怎么做"
+      ]
     },
     {
-      "sentence": "架构已经定了，下一步写文档。",
-      "anchor": "下一步写文档",
-      "skill": "agent-constraint-docs"
+      "sentence": "我还没定架构，不知道怎么分层。",
+      "anchor": "还没定架构",
+      "skill": "architecture-from-idea",
+      "prompts": [
+        "What stack and structure should this new app use?",
+        "我想做个新应用，还没想好用什么技术"
+      ]
+    },
+    {
+      "skill": "agent-constraint-docs",
+      "anchor": "AGENTS.md",
+      "sentence": "Write agent instructions for this repo",
+      "prompts": [
+        "Write agent instructions for this repo",
+        "给仓库写一份 AGENTS.md"
+      ]
     },
     {
       "sentence": "文档已经有了，可以合入了吗？",
       "anchor": "可以合入了吗",
-      "skill": "vibe-coding-loop"
+      "skill": "vibe-coding-loop",
+      "prompts": [
+        "Add CSV export to the reports page",
+        "给设置页加一个导出按钮"
+      ]
+    },
+    {
+      "skill": "project-essentials",
+      "anchor": "pre-release checklist",
+      "sentence": "Are we ready to ship v1?",
+      "prompts": [
+        "Are we ready to ship v1?",
+        "上线前帮我检查一下还缺什么"
+      ]
     },
     {
       "sentence": "下一步做门禁，把规则变成 CI。",
       "anchor": "下一步做门禁",
-      "skill": "architecture-guardrails"
+      "skill": "architecture-guardrails",
+      "prompts": [
+        "Make CI fail when the UI imports the database layer",
+        "把这些规范变成 CI 检查"
+      ]
     },
     {
       "sentence": "昨天还好好的，今天白屏了。",
       "anchor": "昨天还好好的",
-      "skill": "debug-with-logs"
-    },
-    {
-      "sentence": "这是新项目，上线前检查一下哪些是强制的。",
-      "anchor": "上线前检查",
-      "skill": "project-essentials"
-    },
-    {
-      "sentence": "请做一个常驻 agent，每天早上发我。",
-      "anchor": "每天早上发我",
-      "skill": "always-on-agents"
-    },
-    {
-      "sentence": "Stitch 导出了 code.html，按它做界面。",
-      "anchor": "code.html",
-      "skill": "stitch-ui"
+      "skill": "debug-with-logs",
+      "prompts": [
+        "The app crashes on launch since yesterday",
+        "昨天还好好的，今天一打开就白屏"
+      ]
     },
     {
       "sentence": "给这个软件加一个应用内嵌AI助手，回答太慢。",
       "anchor": "应用内嵌AI助手",
-      "skill": "llm-chat-harness"
+      "skill": "llm-chat-harness",
+      "prompts": [
+        "Add a chatbot that answers from our docs",
+        "给应用加一个 AI 助手"
+      ]
     },
     {
       "sentence": "让助手更正刚刚提交的工单，做一次 AI 写入安全审查。",
       "anchor": "AI 写入安全审查",
-      "skill": "ai-action-safety"
+      "skill": "ai-action-safety",
+      "prompts": [
+        "Allow the assistant to issue refunds",
+        "让助手可以直接修改用户的订单"
+      ]
     },
     {
-      "sentence": "给文档问答做真实模型盲测，比较改述与追问。",
-      "anchor": "真实模型盲测",
-      "skill": "real-model-evaluation"
+      "skill": "real-model-evaluation",
+      "anchor": "live model",
+      "sentence": "Compare two models on our support questions",
+      "prompts": [
+        "Compare two models on our support questions",
+        "用真实模型测一下问答准确率"
+      ]
+    },
+    {
+      "skill": "always-on-agents",
+      "anchor": "unattended",
+      "sentence": "Build an agent that triages incoming email on its own",
+      "prompts": [
+        "Build an agent that triages incoming email on its own",
+        "做一个每天早上自动汇总并发给我的 agent"
+      ]
     },
     {
       "sentence": "在可销毁副本做中断恢复演练，核对附件与另一个租户。",
       "anchor": "中断恢复演练",
-      "skill": "data-recovery-drill"
+      "skill": "data-recovery-drill",
+      "prompts": [
+        "Test that restoring from backup really works",
+        "演练一下备份到底能不能恢复"
+      ]
     },
     {
-      "skill": "skill-orchestrator",
-      "anchor": "新项目能力编排",
-      "sentence": "请帮我做新项目能力编排，先澄清需求。"
+      "skill": "stitch-ui",
+      "anchor": "code.html",
+      "sentence": "Implement this screen from Stitch code.html",
+      "prompts": [
+        "Implement this screen from Stitch code.html",
+        "按 Stitch 导出的稿子做界面"
+      ]
     }
+  ],
+  "negative": [
+    "Translate this paragraph into French.",
+    "帮我写一首关于秋天的诗",
+    "What is the capital of Australia?"
   ]
 }

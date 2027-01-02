@@ -20,10 +20,10 @@ fi
 out=$(scripts/check --if-changed 2>&1); rc=$?
 if [ "$rc" -eq 0 ]; then echo '{}'; exit 0; fi
 
-fails=$(printf '%s\n' "$out" | grep -E '^(M-[0-9]{2}|LINT)[[:space:]]+MUST[[:space:]]+FAIL' | head -n 12)
+fails=$(printf '%s\n' "$out" | grep -E '^[A-Z0-9-]+[[:space:]]+MUST[[:space:]]+FAIL' | head -n 12)
 msg="scripts/check failed (exit $rc), so the task is not done.
 Fix the FAIL lines and run scripts/check again. Do not edit scripts/check, its config, CI, or docs/WAIVERS.md to make it pass.
-If a fix needs the user (install, permission, a waiver in their own words), stop and end your reply with: 未满足：<M-xx> and what the user must do.
+If a fix needs the user (install, permission, a waiver in their own words), stop and end your reply with: not met: <M-xx> and what the user must do.
 $fails"
 
 if [ "$fmt" = cursor ]; then
