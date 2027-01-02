@@ -1,6 +1,6 @@
 # 五条借用：使用指南
 
-这五条借自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 的用法，写进本库自己的九个 Skill。没有把他的 26 个技能抄进来。不是他的官方配套，也不是某家公司的标准。
+这五条借自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 的用法，写进本库自己的十二个 Skill。没有把他的 26 个技能抄进来。不是他的官方配套，也不是某家公司的标准。
 
 红线 R-1 到 R-3 的全文仍只在 [`skills/project-essentials/MANDATORY.md`](../skills/project-essentials/MANDATORY.md)。本页和每本 Skill 门口只是把它们贴在手边。M-01 到 M-15 的编号、三档和四个关口都没有改。
 
@@ -11,7 +11,7 @@
 | 借口本 | 每个 `skills/<名字>/SKILL.md` 的「门口」 | agent 一打开这本 Skill 就读 |
 | 警报清单 | 同上，紧挨着借口本，固定五行 | 同上 |
 | 口袋要轻 | `SKILL.md` 留步骤和交卷证据；长讲解在旁边的文件 | 要解释、要定日志、要维护使用地图时再打开 |
-| 抢答小测验 | [`evals/routing.json`](../evals/routing.json)，用 [`scripts/check-routing.ps1`](../scripts/check-routing.ps1) 跑 | 改了 `description` 之后，人来跑 |
+| 抢答小测验 | 仓库中的 `evals/routing.json`，用 `scripts/check-routing.ps1` 跑。已安装副本见第 4 节 | 改了 `description` 之后，人来跑 |
 | 三个检查员 | [`skills/vibe-coding-loop/SKILL.md`](../skills/vibe-coding-loop/SKILL.md) 第 6 步 | 要合入之前 |
 
 ## 1. 借口本
@@ -24,7 +24,7 @@
 
 每本 Skill 有五行「看见就停，然后做右边的事」。
 
-前三行在九本里相同，因为它们是红线：
+前三行在十二本里相同，因为它们是红线：
 
 1. 密钥在仓库或日志里：先移出，按泄露处理。R-1。
 2. 没有备份，却要对真实用户数据删除、覆盖或改结构：只做可逆的部分。R-2。
@@ -42,7 +42,7 @@
 
 | 要做什么 | 打开 |
 | --- | --- |
-| 维护项目的使用地图 | 技能库上一级的 [`NAVIGATION.md`](../NAVIGATION.md)。九本 Skill 不再各抄一遍那段步骤 |
+| 维护项目的使用地图 | 技能库上一级的 [`NAVIGATION.md`](../NAVIGATION.md)。十二本 Skill 不再各抄一遍那段步骤 |
 | 向人解释架构词 | [`skills/architecture-from-idea/PRINCIPLES.md`](../skills/architecture-from-idea/PRINCIPLES.md) |
 | 定运行日志的字段和级别 | [`skills/architecture-from-idea/LOGGING.md`](../skills/architecture-from-idea/LOGGING.md) |
 | 按 12 步查 bug | [`skills/debug-with-logs/WORKFLOW.md`](../skills/debug-with-logs/WORKFLOW.md) |
@@ -53,7 +53,7 @@
 
 ## 4. 抢答小测验
 
-九句人会说的话。每句规定谁站起来。两个人同时站起来，或没有人站起来，测验就不通过。
+十二句人会说的话。每句规定谁站起来。两个人同时站起来，或没有人站起来，测验就不通过。
 
 | 人说的话 | 应该站起来的 Skill | 锚点 |
 | --- | --- | --- |
@@ -66,8 +66,11 @@
 | 请做一个常驻 agent，每天早上发我。 | `always-on-agents` | 每天早上发我 |
 | Stitch 导出了 code.html，按它做界面。 | `stitch-ui` | code.html |
 | 给这个软件加一个应用内嵌AI助手，回答太慢。 | `llm-chat-harness` | 应用内嵌AI助手 |
+| 让助手更正刚刚提交的工单，做一次 AI 写入安全审查。 | `ai-action-safety` | AI 写入安全审查 |
+| 给文档问答做真实模型盲测，比较改述与追问。 | `real-model-evaluation` | 真实模型盲测 |
+| 在可销毁副本做中断恢复演练，核对附件与另一个租户。 | `data-recovery-drill` | 中断恢复演练 |
 
-锚点必须出现在该 Skill 的 `description` 里，并且不能出现在另外八本里。改触发词之后跑：
+锚点必须出现在该 Skill 的 `description` 里，并且不能出现在其他任何一本里。改触发词之后跑：
 
 ```powershell
 pwsh scripts/check-routing.ps1
@@ -105,36 +108,16 @@ pwsh docs/check-routing.ps1 -SkillsRoot skills -CasesPath docs/routing.json
 
 第一次安装仍用 README 里的拷贝步骤。那个脚本在目标里已经有同名文件时会停，不会覆盖。
 
-已经装过这些 Skill 时，只替换下面名单里的文件夹，并放上本指南。其他名字的 Skill 不要动。在本仓库根目录执行，把 `PARENT` 改成你的上一级（里面有 `skills` 和 `NAVIGATION.md`）：
+更新时，先在空的临时上级目录按 README 完成初装并运行第 4 节的路由测验。临时副本通过后再处理现有安装。
 
-```powershell
-$PARENT = "$env:USERPROFILE\.agents"
-$names = @(
-  "architecture-from-idea", "agent-constraint-docs", "vibe-coding-loop",
-  "project-essentials", "architecture-guardrails", "debug-with-logs", "always-on-agents",
-  "stitch-ui", "llm-chat-harness"
-)
-foreach ($name in $names) {
-  $dest = Join-Path $PARENT "skills\$name"
-  if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }
-  Copy-Item -LiteralPath "skills\$name" -Destination $dest -Recurse
-}
-Copy-Item -LiteralPath "NAVIGATION.md" -Destination (Join-Path $PARENT "NAVIGATION.md") -Force
-New-Item -ItemType Directory -Force -Path (Join-Path $PARENT "docs") | Out-Null
-Copy-Item -LiteralPath "docs\five-checks.md" -Destination (Join-Path $PARENT "docs\five-checks.md") -Force
-Copy-Item -LiteralPath "scripts\check-routing.ps1" -Destination (Join-Path $PARENT "docs\check-routing.ps1") -Force
-Copy-Item -LiteralPath "evals\routing.json" -Destination (Join-Path $PARENT "docs\routing.json") -Force
-```
-
-不要把本仓库的 `AGENTS.md` 或 `docs/approvals.md` 拷进那个上一级。
-
-Skill 里的 `../../docs/five-checks.md` 要找得到，本指南必须在 `skills` 的上一级的 `docs/` 里，和 `NAVIGATION.md` 那一层相邻。
-
-这次拷贝在 Windows 上会随本库的更新做一次。README 里原来的 bash 安装步骤，仍只在 Linux 上按文件布局核对过，没有在正在运行的 agent 里核对。
+1. 逐一核对源目录、目标绝对路径、旧安装来源和差异。遇到链接、未知来源的同名项、未协调的本地修改或缺失源文件时停止。不要按文件夹名字批量删除。
+2. 确认本次允许更新的清单。先将受影响的原文件和目录备份到安装范围外并验证能读回。新增项只写空位，已有项只替换核实过的内容，其他技能保持原样。
+3. 同步 `NAVIGATION.md`、`docs/five-checks.md`、`docs/check-routing.ps1` 和 `docs/routing.json` 时执行同样的核对。Skill 的 `../../docs/five-checks.md` 应能解析。仓库的 `AGENTS.md` 和 `docs/approvals.md` 留在仓库里。
+4. 在目标目录复跑测验并检查本次文件清单。任何一步失败立即停止，恢复已改动的旧项，只撤回本次确实新建的项，再复核。单纯提交仓库变更不会更新本机安装。
 
 ## 不要借的
 
-- 不要一次装上 Addy 的 26 个技能来替换这九本。
+- 不要一次装上 Addy 的 26 个技能来替换这十二本。
 - 不要改成全英文。触发词保留中文。
 - 不要丢掉原型、曳光弹、长期这三档。
 - 不要用三个检查员换掉 `architecture-from-idea`。画整栋房子仍是那一本的事。三个检查员只问：房子图还在不在。

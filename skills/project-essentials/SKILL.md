@@ -99,6 +99,11 @@ E1（能定位问题的日志，M-04）和 E2（定位 bug 的流程）在 `arch
 
 照抄原话，记进项目的 `docs/WAIVERS.md`（[templates/WAIVERS.md](templates/WAIVERS.md)）；长期项目另写一条 ADR。之后门禁表里这一条写 WAIVED 和编号。没有用户原话，不能写 WAIVED。红线 R-1 到 R-3 不能豁免：停下，说明风险，只做可逆的部分。
 
+### 什么时候需要实际演练
+
+- 涉及用户数据替换、导入或迁移，按 [E8](essentials/data-safety.md) 明确恢复边界。需要验证故障窗口时打开 [数据恢复演练](../data-recovery-drill/SKILL.md)。先查目标隔离，禁止在真实数据上试错。
+- 交付二进制或分发包时，按 [E11](essentials/release.md) 核验构建输入、实际内容和分发文件。明确哪些检查只覆盖源码，哪些覆盖安装后的行为。
+
 ## 给 AI 的话
 
 可以直接说：

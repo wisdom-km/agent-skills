@@ -34,6 +34,9 @@
 | `always-on-agents` | 未核实 unverified | | |
 | `stitch-ui` | 未核实 unverified | | |
 | `llm-chat-harness` | 未核实 unverified | | |
+| `ai-action-safety` | 未核实 unverified | | |
+| `real-model-evaluation` | 未核实 unverified | | |
+| `data-recovery-drill` | 未核实 unverified | | |
 
 表里没有、但 `skills/` 里有的名字，补在表末，状态同样是未核实。
 
