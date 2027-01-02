@@ -2,6 +2,8 @@
 import argparse
 import html
 import json
+import posixpath
+import re
 import sys
 from pathlib import Path
 
@@ -20,6 +22,38 @@ RISK = {'model_action': 'ai-action-safety', 'recovery': 'data-recovery-drill',
 SHARED = ['NAVIGATION.md', 'docs/five-checks.md']
 BLOCK = '<!-- wisdom-km:start -->'
 END = '<!-- wisdom-km:end -->'
+LINK = re.compile(r'\]\(([^)\s#]+)')
+OBSOLETE = re.compile(r'\.agents/skills/([a-z0-9-]+)/((?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+)')
+
+
+def linked(key, data):
+    """Skills that a bundled Markdown file links to with a relative path."""
+    found = set()
+    if key.endswith('.md'):
+        for target in LINK.findall(data.decode('utf8')):
+            if '://' in target:
+                continue
+            parts = posixpath.normpath(posixpath.join(posixpath.dirname(key), target)).split('/')
+            if len(parts) > 2 and parts[0] == 'skills':
+                found.add(parts[1])
+    return found
+
+
+def closure(chosen, manifest, catalog):
+    """Add every skill the selection links to, so a partial install has no broken links."""
+    done, todo = set(), set(chosen)
+    while todo:
+        name = todo.pop()
+        done.add(name)
+        for key in manifest:
+            if key.startswith(f'skills/{name}/') and key.endswith('.md'):
+                todo |= (linked(key, source(key, manifest)) & catalog.keys()) - done
+    return done
+
+
+def obsolete(key):
+    m = OBSOLETE.fullmatch(key)
+    return bool(m) and not any(part in ('.', '..') for part in key.split('/'))
 
 
 def unique(pairs):
@@ -159,9 +193,16 @@ def prepare(root, args):
         require(current['bundle'] == release or (args.upgrade and not args.verify), 'Different version. Review upgrade')
         previous = current['files']
         allowed = {'.agents/'+k for k in manifest if k.startswith('skills/') or k in SHARED}
-        require(previous.keys() <= allowed | set(RULES+MAPS+[PLAN]), 'Unrecognized lock paths')
+        extra = previous.keys() - (allowed | set(RULES+MAPS+[PLAN]))
+        require(not extra or (args.upgrade and not args.verify and current['bundle'] != release
+                              and all(obsolete(k) for k in extra)), 'Unrecognized lock paths')
         for k, h in previous.items():
-            if k not in RULES or not args.extend_rules:
+            if k in RULES:
+                # Only the managed block is ours; the rest of the file belongs to the project.
+                data = blob(root/k)
+                require(data is not None, 'Local change: '+k)
+                require(block(data) == current['rules'][k], 'Rule block edited: '+k)
+            else:
                 require(h and digest(canon(blob(root/k))) == h, 'Local change: '+k)
         history = parse(blob(root/PLAN))
         require(isinstance(history, list) and history, 'Missing history')
@@ -179,7 +220,7 @@ def prepare(root, args):
         record = dict(bundle=release, plan=event)
         if not history or history[-1] != record:
             history.append(record)
-    chosen = {ORCH, ESS} | {n for e in history for n in e['plan']['selected']}
+    chosen = closure({ORCH, ESS} | {n for e in history for n in e['plan']['selected']}, manifest, catalog)
     new = {PLAN:encode(history), **maps(history, chosen)}
     for n in chosen:
         folder = plain(root/'.agents/skills'/n)
@@ -198,13 +239,20 @@ def prepare(root, args):
     for k in RULES:
         new[k] = instruction(blob(root/k), entry if k == RULES[0] else '@AGENTS.md',
                              current['rules'][k] if current else None, args.extend_rules)
-    require(previous.keys() <= new.keys(), 'Migration would remove files')
-    new[LOCK] = encode(dict(format=1,bundle=release,rules={k:block(new[k]) for k in RULES},files={k:digest(canon(v)) for k,v in new.items()}))
+    removed = sorted(previous.keys() - new.keys())
+    require(not removed or (args.upgrade and all(obsolete(k) for k in removed)), 'Migration would remove files')
+    # Rule files are pinned by their managed block only.
+    files = {k:(block(v) if k in RULES else digest(canon(v))) for k,v in new.items()}
+    new[LOCK] = encode(dict(format=1,bundle=release,rules={k:block(new[k]) for k in RULES},files=files))
+    for k in removed:
+        new[k] = None
     old = {k:blob(root/k) for k in new}
     require(old[LOCK] == raw, 'Concurrent update')
     for k, v in old.items():
         if k in previous:
-            if k not in RULES or not args.extend_rules:
+            if k in RULES:
+                require(v is not None and block(v) == current['rules'][k], 'Changed during preview')
+            else:
                 require(digest(canon(v))==previous[k], 'Changed during preview')
         elif k not in RULES+[LOCK]:
             require(v is None, 'Unmanaged file: '+k)
