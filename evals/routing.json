@@ -7,6 +7,9 @@
     "project-essentials",
     "architecture-guardrails",
     "debug-with-logs",
+    "runtime-verification",
+    "independent-code-review",
+    "optimize-speed-and-size",
     "llm-chat-harness",
     "ai-action-safety",
     "real-model-evaluation",
@@ -25,9 +28,9 @@
       ]
     },
     {
-      "sentence": "我还没定架构，不知道怎么分层。",
-      "anchor": "还没定架构",
       "skill": "architecture-from-idea",
+      "anchor": "choose an architecture",
+      "sentence": "What stack and structure should this new app use?",
       "prompts": [
         "What stack and structure should this new app use?",
         "我想做个新应用，还没想好用什么技术"
@@ -43,9 +46,9 @@
       ]
     },
     {
-      "sentence": "文档已经有了，可以合入了吗？",
-      "anchor": "可以合入了吗",
       "skill": "vibe-coding-loop",
+      "anchor": "implement a feature",
+      "sentence": "Add CSV export to the reports page",
       "prompts": [
         "Add CSV export to the reports page",
         "给设置页加一个导出按钮"
@@ -61,21 +64,48 @@
       ]
     },
     {
-      "sentence": "下一步做门禁，把规则变成 CI。",
-      "anchor": "下一步做门禁",
       "skill": "architecture-guardrails",
+      "anchor": "enforce architecture rules",
+      "sentence": "Make CI fail when the UI imports the database layer",
       "prompts": [
         "Make CI fail when the UI imports the database layer",
         "把这些规范变成 CI 检查"
       ]
     },
     {
-      "sentence": "昨天还好好的，今天白屏了。",
-      "anchor": "昨天还好好的",
       "skill": "debug-with-logs",
+      "anchor": "unknown cause",
+      "sentence": "The app crashes on launch since yesterday",
       "prompts": [
         "The app crashes on launch since yesterday",
         "昨天还好好的，今天一打开就白屏"
+      ]
+    },
+    {
+      "skill": "runtime-verification",
+      "anchor": "running app",
+      "sentence": "Set up a way for agents to verify the app actually works",
+      "prompts": [
+        "Set up a way for agents to verify the app actually works",
+        "帮这个项目建一套能真正跑起来验证的流程"
+      ]
+    },
+    {
+      "skill": "independent-code-review",
+      "anchor": "review a pull request",
+      "sentence": "Can you review this PR before I merge?",
+      "prompts": [
+        "Can you review this PR before I merge?",
+        "帮我审一下这个 PR"
+      ]
+    },
+    {
+      "skill": "optimize-speed-and-size",
+      "anchor": "bundle size",
+      "sentence": "Startup takes 8 seconds, make it faster",
+      "prompts": [
+        "Startup takes 8 seconds, make it faster",
+        "安装包太大了，帮我压一压"
       ]
     },
     {

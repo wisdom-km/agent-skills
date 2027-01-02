@@ -43,11 +43,11 @@ For low risk, stop reading here and do the work.
 | Fix something broken | `debug-with-logs` |
 | Understand or take over unfamiliar code | [takeover](playbooks/takeover.md) |
 | Restructure, upgrade, or migrate | [refactor and migrate](playbooks/refactor-migrate.md) |
-| Make it faster or smaller | measure a baseline, fix the largest cost, measure again |
+| Make it faster or smaller | `optimize-speed-and-size` |
 | Design an API, schema, or file format | [interfaces and data](playbooks/interfaces-data.md) |
 | Build or improve UI | [UI quality](playbooks/ui-quality.md); `stitch-ui` only with a Stitch design |
-| Review a change | `vibe-coding-loop` (independent review) |
-| Prove the app really works | `vibe-coding-loop` (verification) |
+| Review a change | `independent-code-review` |
+| Prove the app really works | `runtime-verification` |
 | Split work across agents or hand off | [parallel work and handoff](playbooks/parallel-handoff.md) |
 | Ship | [release](playbooks/release.md) |
 | Write project rules or docs | `agent-constraint-docs` |

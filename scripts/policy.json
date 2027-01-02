@@ -8,7 +8,15 @@
   ],
   "strict": [
     "skill-orchestrator",
-    "project-essentials"
+    "project-essentials",
+    "architecture-from-idea",
+    "agent-constraint-docs",
+    "vibe-coding-loop",
+    "architecture-guardrails",
+    "debug-with-logs",
+    "runtime-verification",
+    "independent-code-review",
+    "optimize-speed-and-size"
   ],
   "max_description": 260,
   "max_lines": 160,
@@ -18,12 +26,13 @@
     "MANDATORY.md"
   ],
   "english_only": [
-    "skills/(skill-orchestrator|project-essentials)/.*\\.md$",
+    "skills/(skill-orchestrator|project-essentials|architecture-from-idea|agent-constraint-docs|vibe-coding-loop|architecture-guardrails|debug-with-logs|runtime-verification|independent-code-review|optimize-speed-and-size)/.*",
     "(NAVIGATION|AGENTS)\\.md$",
     "docs/"
   ],
   "english_exempt": [
     "skills/stitch-ui/",
-    "docs/approvals.md"
+    "docs/approvals.md",
+    "skills/architecture-guardrails/templates/project/scripts/check"
   ]
 }

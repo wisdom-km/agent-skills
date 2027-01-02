@@ -1,19 +1,12 @@
-# ADR-XXXX 标题
+# ADR-NNN: <title>
 
-- 状态：提议 / 采纳 / 被取代（被取代时指向 ADR-YYYY，不在正文追加「后来改为」）
-- 日期：
+- Status: proposed | accepted | superseded by ADR-NNN
+- Date:
 
-## 背景
+## Context
 
-## 选项
+## Options considered
 
-1.
-2.
+## Decision
 
-## 决定
-
-## 后果
-
-## 可选补充
-
-证据、谁做的、为什么走捷径。
+## Consequences

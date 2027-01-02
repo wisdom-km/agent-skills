@@ -79,6 +79,9 @@ You never choose a skill. The agent also adapts to you: brief and direct when yo
 | [`project-essentials`](skills/project-essentials/SKILL.md) | Core | Check engineering basics, gates, waivers, and release readiness. |
 | [`architecture-guardrails`](skills/architecture-guardrails/SKILL.md) | Core | Turn rules into automated enforcement: types, lint, CI, hooks, budgets. |
 | [`debug-with-logs`](skills/debug-with-logs/SKILL.md) | Core | Diagnose a failure with an unknown cause; design logging. |
+| [`runtime-verification`](skills/runtime-verification/SKILL.md) | Core | Create or run a project-specific way to drive the real app and capture proof. |
+| [`independent-code-review`](skills/independent-code-review/SKILL.md) | Core | Review a diff or PR for correctness, safety, and design. |
+| [`optimize-speed-and-size`](skills/optimize-speed-and-size/SKILL.md) | Core | Reduce latency, memory, build size, or export size with measurements. |
 | [`llm-chat-harness`](skills/llm-chat-harness/SKILL.md) | Specialist | Build features powered by a language model. |
 | [`ai-action-safety`](skills/ai-action-safety/SKILL.md) | Specialist | Let model output change state safely. |
 | [`real-model-evaluation`](skills/real-model-evaluation/SKILL.md) | Specialist | Measure behavior of a live model. |

@@ -7,7 +7,7 @@
 3. Set up the G0 basics from `project-essentials`. For a guided user, do this silently.
 4. Write only the docs the tier needs (`agent-constraint-docs`).
 5. Build one thin end-to-end slice with `vibe-coding-loop` before widening.
-6. Once the slice runs, capture how to verify it and, from tracer up, add CI (`architecture-guardrails`).
+6. Once the slice runs, capture how to verify it (`runtime-verification`) and, from tracer up, add CI (`architecture-guardrails`).
 
 **Judgment**
 

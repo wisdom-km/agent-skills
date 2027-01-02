@@ -1,56 +1,29 @@
-# PRD
+# <Product>
 
-- 状态：草稿 / 已确认
-- 版本：
-- 同级文档：[ARCHITECTURE.md](ARCHITECTURE.md) · [RULES.md](RULES.md) · [AGENTS.md](AGENTS.md)
-- 依据：_（来源）_
+## Problem and users
 
-## 1. 一句话
+## Goals
 
-## 2. 为谁
+## Not in scope
 
-## 3. 范围
+## User stories
 
-### 范围内
-
-### 范围外（明确不做）
-
-## 4. 产品原则
-
-1.
-2.
-3.
-
-## 5. 用户故事
-
-| ID | 优先级 | 故事 | 主要验收 |
+| ID | Priority | Story | Acceptance criteria |
 | --- | --- | --- | --- |
-| US-01 | P1 | | AC-01 |
+| US-01 | P1 | | |
 
-## 6. 验收标准
+## Quality requirements
 
-### 确定性标准（必须能写成自动测试）
-
-| ID | 标准 |
-| --- | --- |
-| AC-01 | |
-
-### 质量 / 性能标准（没基准前写「待定标」）
-
-| ID | 标准 | 基准 |
+| ID | Requirement | Measure |
 | --- | --- | --- |
-| QM-01 | | 待定标 |
+| Q-01 | | <number, or "to be measured"> |
 
-## 7. 边界情况
+## Edge cases
 
-## 8. 里程碑
+## Assumptions and open questions
 
-每个里程碑写交付，以及可观察的退出证据，不估时间。
+## Milestones
 
-| 里程碑 | 交付 | 退出条件 |
+| Milestone | Delivers | Exit criterion |
 | --- | --- | --- |
-| M1 | | |
-
-## 9. 决策与术语、假设
-
-决策见 `docs/adr/`。术语表：。假设：。
+| | | |

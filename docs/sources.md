@@ -22,5 +22,7 @@ Ideas drawn from these works are restated in original words. No endorsement impl
 - [DORA capabilities](https://dora.dev/capabilities/), [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final), [Twelve-Factor App](https://12factor.net/)
 - [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), [OWASP cheat sheets](https://cheatsheetseries.owasp.org/)
 - [OpenTelemetry logs](https://opentelemetry.io/docs/specs/otel/logs/data-model/)
-- [The Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html), Parnas on modularity, Ousterhout's *A Philosophy of Software Design*
+- [The Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html), Parnas on modularity, Ousterhout's *A Philosophy of Software Design*, Bass et al. *Software Architecture in Practice*, Hunt and Thomas *The Pragmatic Programmer*, Nygard on architecture decision records
+- [Google engineering practices for code review](https://google.github.io/eng-practices/review/), [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- [mattpocock/skills](https://github.com/mattpocock/skills), [github/spec-kit](https://github.com/github/spec-kit)
 - [Semantic Versioning](https://semver.org/), [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)

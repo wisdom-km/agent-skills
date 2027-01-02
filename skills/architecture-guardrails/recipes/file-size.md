@@ -1,10 +1,8 @@
-# 文件大小检查
+# Oversized files
 
-目的：防止入口或模块在没有结构的情况下长成「一个巨大文件」。上限数字由项目自定，写进 ARCH，不要抄别的仓库的数字。
+File length is a rough proxy for "too many responsibilities". Use it as an early warning.
 
-## 做法
-
-1. 在 ARCH 写建议上限和硬上限，以及哪些生成文件除外。
-2. 用仓库内脚本按路径统计；建议上限警告，硬上限失败。
-3. 超过硬上限只能走 ADR，写原因和到期日；到期后检查恢复失败。
-4. 报错指向「拆模块，而不是关检查」：这个文件承担了几种变化、建议按信息隐藏切开。
+- Set a warning level and, if needed, a hard limit suited to the language. Exclude generated files and fixtures.
+- For existing offenders, record the current size and forbid growth.
+- The message should suggest splitting by responsibility.
+- Pair with a complexity or import-count rule if agents start splitting files arbitrarily to satisfy the number.

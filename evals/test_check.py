@@ -83,3 +83,16 @@ class Check(unittest.TestCase):
     def test_docs_size(self):
         self.w('AGENTS.md', 'x' * 50); self.conf['DOCS_MAX_BYTES'] = '10'
         self.run_all(0, 'M-12 SHOULD WARN')
+
+    def test_budgets(self):
+        self.w('out/a.bin', 'x' * 30); self.w('out/sub/b.bin', 'x' * 30)
+        self.conf['SIZE_BUDGETS'] = 'out/a.bin:30 out:100'
+        self.run_all(0, 'SIZE SHOULD PASS out is 60 of 100 bytes')
+        self.conf['SIZE_BUDGETS'] = 'out:50'
+        self.run_all(0, 'SIZE SHOULD WARN')
+        self.conf['BUDGET_LEVEL'] = 'MUST'
+        self.run_all(1, 'SIZE MUST FAIL')
+        self.conf['SIZE_BUDGETS'] = 'missing:50'
+        self.run_all(1, 'missing not found')
+        self.conf.update(SIZE_BUDGETS='', PERF_CMD='exit 3')
+        self.run_all(1, 'PERF MUST FAIL')
