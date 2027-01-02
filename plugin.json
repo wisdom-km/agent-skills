@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wkm-agent-skills",
+  "version": "2.0.0",
+  "description": "General-purpose engineering skills for coding agents. Describe the task; the agent picks the workflow, scales checks to risk, verifies in the running app, and reports evidence.",
+  "author": {
+    "name": "wisdom-km",
+    "url": "https://github.com/wisdom-km"
+  },
+  "homepage": "https://github.com/wisdom-km/agent-skills",
+  "repository": "https://github.com/wisdom-km/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "coding",
+    "architecture",
+    "debugging",
+    "verification",
+    "code-review",
+    "performance"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks-codex.json",
+      "interface": {
+        "displayName": "WKM Agent Skills",
+        "shortDescription": "Engineering workflows that pick themselves",
+        "longDescription": "General-purpose engineering skills for coding agents. Describe the task; the agent picks the workflow, scales checks to risk, verifies in the running app, and reports evidence.",
+        "developerName": "wisdom-km",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/wisdom-km/agent-skills",
+        "defaultPrompt": [
+          "Help me build an app from this idea.",
+          "Find out why this is broken and fix it."
+        ]
+      }
+    }
+  }
+}

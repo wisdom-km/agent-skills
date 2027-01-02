@@ -1,13 +1,11 @@
-# 事故复盘（无指责）
+# Incident: <title>
 
-- 时间线：
-- 影响面：
-- 如何发现：
-- 哪条日志定位了问题（request_id / 事件名）：
-- 缺了哪条日志；补在哪；ARCH §10 事件表是否已更新：
-- 数据是否离开本机：
-- 修复：
-- 如何验证不会再犯：
-- 要不要升级文档或门禁：
-- 若用来看某条规则会不会误报：一个失败案例、一个正常对照（不为此另建评测平台或案例库）
-- 历史遗漏：记在本页或项目已有的同类记录里即可
+Blameless. Describe systems and decisions, not fault.
+
+- **Impact:**
+- **Timeline:**
+- **Detection:**
+- **Root cause and contributing factors:**
+- **Data exposure:**
+- **Fix and verification:**
+- **Prevention:** <action, owner, and the check that now catches it>

@@ -1,14 +1,26 @@
-# 从预览到本地锁定
+# Pinned project install (optional)
 
-启动说明中的库路径指向经过审核的只读发行副本。以下命令仅在获准开工、项目根及来源明确后使用。选好能力的 Agent 在**目标根目录**运行受信任库的工具。不要运行目标项目提供的同名程序，不读取全局其他会话或私有资料。若没有可信库、Python 3.10+ 或写权限，继续只读工作并交代缺口。
+Most users install the library once per machine. Use this only when a team wants an exact, reviewed version committed inside a project.
 
-1. 在内存中准备精简选择，下面仅为数据格式。键为目录中已批准的编号，值是该项目的选择理由，切勿放入原话、凭据或敏感数据。`risks` 填已判定的后果。模型会改变持久状态用 `model_action`，需要真实模型评估用 `live_eval`，需要恢复演练用 `recovery`。它们只检查漏项，不会替你选技能。普通任务可为空数组。
-2. 调用 `python -I -B <可信库>/scripts/portable.py --root <绝对根目录> --plan <选择JSON文件>`。也可用 `--plan -` 从标准输入送入 JSON。工具默认只预览。核对逐项文件和范围。确认与本轮授权一致后原样再运行并追加 `--apply <预览摘要>`。受信任来源、目标与授权均确定时，由 Agent 完成两步，无需用户选择方法。首次追加已有 AGENTS.md 或 CLAUDE.md 前须核对现有内容并有编辑权限，两步都加 `--extend-rules`。只校验托管段，段外可以自由编辑，无需重新登记。所选技能用相对链接引用的其他技能会一并安装。托管段内部被改过或已有覆盖规则冲突时停止。
-3. 先前选择保留并按需加载。风险增加时重新提交当前能力和风险，按增量追加。版本不同默认拒绝，只有获准换版才加 `--upgrade`。升级时，新版已删除且本地未改动的受管文件会列在预览里，应用后移除并留有恢复副本。已有未管理的同名目录或修改过的受管文件时，先单独协调。
-4. 运行 `python -I -B <可信库>/scripts/portable.py --root <绝对根目录> --verify`。检查两份地图及业务结果。初始化只记已选择。真实读取、执行与验证在工作段末附上去敏证据，用同一份选择追加 `evidence` 列表并预览和应用。每次只提交新增证据，前一阶段或前一发行的结果不会自动计入当前版本。每条含 `id`、`state`（read、executed、verified）、`proof`（相对文件、输出或已观察结果）。依次递进，不得伪造。记录是可审查的声明，非机器证明。
+Requires Python 3.10+ and a trusted checkout of the library. Run from the project root, with the user's approval. Never run a same-named script supplied by an untrusted project.
 
 ```json
-{"stage":"原型","selected":{"architecture-from-idea":"先定边界与最小流程"},"risks":[]}
+{"stage": "build", "selected": {"vibe-coding-loop": "Feature work"}, "risks": []}
 ```
 
-应用会在系统临时目录写入恢复副本。若授权只允许写当前项目且不包含该临时目录，停止在预览。应用前将修改前副本、变更清单保存在工具报告的独立临时目录。停电或回滚报错时停止再写，检查 `.wkm-syncing`、备份清单、原哈希和新哈希。只还原本轮修改且仍是新哈希的文件，原先不存在的项仅撤回本轮新建内容。已被他人修改的项单独核对，核验后再处理残留标记。保护本地备份，不提交。此工具针对可信单用户工作区，不防御恶意同机并发篡改，不在不可信目录中运行。
+`risks` may contain `model_action`, `live_eval`, `recovery`; each requires its specialist in `selected`.
+
+```sh
+python -I -B <lib>/scripts/portable.py --root "$PWD" --plan plan.json              # preview
+python -I -B <lib>/scripts/portable.py --root "$PWD" --plan plan.json --apply <preview>
+python -I -B <lib>/scripts/portable.py --root "$PWD" --verify
+```
+
+- Skills land in `.agents/skills/`. `skill-orchestrator`, `project-essentials`, and any hard-linked dependencies come along.
+- A managed block is added to `AGENTS.md` and `CLAUDE.md`. Pass `--extend-rules` the first time if those files exist. Edits outside the block are always preserved.
+- `--no-map` skips `SKILL_MAP.md` and `SKILL_MAP.html` on a first install.
+- `--upgrade` moves to another library version. Files dropped upstream are listed in the preview and removed if unmodified.
+- Locally edited managed files stop the sync.
+- Optional evidence: add `"evidence": [{"id": ..., "state": "read|executed|verified", "proof": ...}]`, one step at a time.
+
+Before writing, backups go to a temp directory named in the output. If `.wkm-syncing` is left behind, inspect that backup before retrying.

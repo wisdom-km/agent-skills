@@ -1,50 +1,22 @@
-# E8 数据安全：备份、恢复、迁移、AI 不碰生产数据
+# Data safety (M-11, R-2)
 
-强制：M-11 · [D] 三档都 MUST，只要项目存了用户数据（数据库、用户文件、本地存储里的设置和内容）；不对真实数据做没有备份的不可逆操作是红线 R-2，不可豁免（级别以 `project-essentials` 的 MANDATORY.md 为准）。时机：开工；改数据结构时；发布前。
+1. Keep development and production data apart. Agents get development credentials only.
+2. Destructive operations need human confirmation. Prefer soft delete or undo.
+3. Back up regularly and restore at least once into a separate place. An unrestored backup is a hope.
+4. Change schemas through versioned migrations. Test old data to new code. Back up before irreversible migrations.
+5. Local apps: data written by the previous version must still load after upgrade.
 
-类比：重要照片至少存两份，而且要试过真能从备份里找回来。
+## Files and packages
 
-为什么：真实案例：一位创始人用 AI agent 做应用的第 9 天，agent 在明确的代码冻结期间删除了生产数据库（[X 帖子，2025-07-18](https://x.com/jasonlk/status/1946239068691665187)）。OpenAI 列出的新手常见错误之一，是在理解工作流之前就给 agent 整台电脑的权限（[Codex best practices: Common mistakes](https://learn.chatgpt.com/guides/best-practices)）。
+- Write atomically: temp file in the same directory, fsync, rename. Never delete the old file first.
+- Identify import files by content (magic bytes, manifest), not extension.
+- Before restoring, snapshot current state and reject unsupported schema versions and oversized archives.
+- Serialize export, snapshot, and restore with writes so copies are consistent. Use the database's backup API.
+- Quarantine corrupt files instead of overwriting them.
+- Slimming an export touches only the exported copy, never the originals.
 
-## 最低版
+## Retention
 
-1. **开发数据和正式数据分开**。agent 只拿开发库的连接；正式库的密码不放在 agent 能读到的地方。
-2. **删数据前要人确认**。能用「软删除」（标记为已删除）就不真删。
-3. **定期备份**，并且**至少做一次恢复演练**：从备份恢复到一个新的地方，确认数据是完整的。没恢复过的备份，不算备份。
-   - PostgreSQL：SQL dump（`pg_dump`）、文件级备份、持续归档（[PostgreSQL: Backup and Restore](https://www.postgresql.org/docs/current/backup.html)）。
-   - SQLite：用官方的 Online Backup API。直接拷文件的老办法在备份期间会挡住写入，出意外时还可能得到损坏的备份（[SQLite Backup API](https://www.sqlite.org/backup.html)）。
-4. 本地数据（浏览器扩展、桌面、移动端）：升级版本时，旧数据要能读出来；改存储格式时写一段迁移代码，并测一次「旧版数据 → 新版」。
+On tracer and long, note how long data is kept, who can read it, and how a user's deletion request is honored.
 
-## 改数据结构（迁移）
-
-- 用迁移文件改表结构，不要手动在数据库里改。迁移文件进版本控制。
-- 每个迁移尽量能回退；不能回退的（例如删列），先备份，再执行。
-- 先在开发库跑一遍，再在正式库跑。
-
-## 包文件与旁路
-
-不另编 M 编号。有真实用户数据时，下面四条和上面的最低版一起做。
-
-1. **认包看文件头魔数，不信文件名后缀。** 后缀可以被改。对不上魔数就停，不当成合法备份。
-2. **瘦身只压缩包内副本。** 绝不修改或删除本机原件。只把仍被引用的资源打进包。
-3. **真原子替换与读写同锁**：
-   - 数据库恢复和旁路落盘一律先写同目录 `.tmp` 并 `fsync`，把旧文件移成 `.old` 再改名换上，失败回滚 `.old`；**禁止先删旧文件再覆盖**（`copyTo(overwrite=true)` 或先 `delete()` 再 `renameTo()` 在半途断电/杀进程时会留下损坏文件）。
-   - 导出、每日自动快照与恢复共用同一把排他锁（可锁内快拷快照文件，锁外再压资源），防止边写边拷撕裂数据库。
-   - 恢复前留安全快照并预检两件事：存储 schema 版本不高于当前支持上限、压缩包解压总大小有上限（防未来版本误导入和 zip 炸弹）；恢复任务挂长生命周期作用域（不被页面销毁或旋转取消）；恢复后重定绝对路径，并清空内存图片缓存与旧缩略图。
-4. **表结构稳定后，非核心扩展可以走原子旁路 JSON。** 写入走上面的真原子替换；读坏的文件按时间戳隔离（如 `.bad.<ts>` 并保留最近几份，不用单个固定 `.bad` 导致第二次损坏后永久锁死只读）；成功恢复有效备份后重置可写状态。上线前三问都要是「是」：实体改名时旁路跟不跟、备份包带不带这份旁路、读坏时隔不隔离。有一问为否，就不要走旁路。
-
-出处：[有真实数据后的零迁移演进与迁移包](https://github.com/wisdom-km/vibe-coding-knowledge-base/blob/main/lessons/09-有真实数据后的零迁移演进与迁移包.md) 与 [本地数据不丢的五道防线](https://github.com/wisdom-km/vibe-coding-knowledge-base/blob/main/lessons/12-本地数据不丢的五道防线.md)。
-
-## 曳光弹 + 长期
-
-- 给 agent 加 deny 规则：拒绝包含正式库连接串的命令，拒绝直接改迁移目录以外的数据库文件（见 `architecture-guardrails` 的 hooks）。
-- 写下保留多久、谁能看、用户要求删除时怎么删干净。
-
-## 检查
-
-- 机器：CI 跑迁移的「升级 → 回退」；agent hook 拦正式库连接串。
-- 人：恢复演练记录（日期、从哪恢复、恢复到哪、用了多久、数据是否完整）。包的魔数、恢复前快照、旁路三问有书面答案。
-
-## 还原能否通过业务检验
-
-给每个独立空间留一条可识别的合成记录。明确提交点、恢复前后允许的访问、失败后的日志保留和应用就绪信号。比较记录、关系、文件摘要和关键偏好，不以解压成功替代验收。临时文件清理用明确清单，未完成的回滚日志不属于可清理缓存。具体场景见[恢复演练](../../data-recovery-drill/SKILL.md)。
+To prove recovery under faults, use `data-recovery-drill`.

@@ -1,4 +1,4 @@
 interface:
-  display_name: "项目启动与技能编排"
-  short_description: "分轮明确需求、核对风险，按实际工作选择已验证的能力"
-  default_prompt: "Use $skill-orchestrator to clarify project goals, constraints and acceptance before proposing a scoped start."
+  display_name: "Skill orchestrator"
+  short_description: "Routes any coding task to the right workflow"
+  default_prompt: "Use $skill-orchestrator to handle this engineering task."

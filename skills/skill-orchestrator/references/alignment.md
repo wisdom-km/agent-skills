@@ -1,11 +1,29 @@
-# 需求对齐示例
+# Aligning on what to build
 
-**第一轮** 用户想让社团“把排练管起来”。先问现在最常出的问题是什么，第一版由负责人使用还是成员也要操作。排练室冲突与成员出勤是两种不同产品。
+Alignment is finished when you can state all of these, however many turns that took:
 
-**第二轮** 对方说负责人登记，成员只看时间。继续问是否要替代旧表，变动是立即通知所有人，还是先由负责人核对。不要重复询问谁登记。
+1. Who uses it and what problem it solves.
+2. What the first version does, and what it leaves out.
+3. One observable example of success.
+4. The main thing that must not go wrong.
 
-**第三轮** 对方纠正“成员也能申请改期”。更新边界。复述成员能提申请、负责人审批、同一时段只允许一个有效预约。示例为两人同时申请，批准第一笔后另一笔提示冲突，不能覆盖现有记录。若这轮只确认规则，仍不创建任何文件。
+## Method
 
-**开工** 用户明确授权先做本地原型，暂不发通知。把范围限定在合成数据的预约和冲突验证。日后决定接入真实场地时才重评共享权限和并发。
+- Fill every item you can from context first.
+- Ask the question whose answer most changes what gets built. Prefer questions about the user's world over questions about technology.
+- Offer a default with each question so "sounds good" is a valid answer.
+- Check understanding with a concrete edge case when rules are involved ("two people book the same slot: what happens?").
+- When corrected, replace the old assumption.
+- Close with a short summary of scope, exclusions, and the success example, scaled to the size of the work.
 
-**反例** 已有项目要求解释一处报错时只读定位。普通润色请求即使提到订单、恢复、开工，也按文本任务处理。
+## Typical length
+
+Clear request: zero to two rounds. Vague or first-time builder: often three to six. These are observations, not quotas.
+
+## When talk stops converging
+
+After a few rounds without a decision, offer a throwaway clickable mock or sketch with fake data. People recognize what they want faster than they describe it.
+
+## Example
+
+"Help our club manage rehearsals." Ask what goes wrong today and who will use it. Room clashes and attendance tracking are different products. If the lead books and members only view, ask whether changes notify everyone at once. If members can also request changes, restate: members request, the lead approves, one booking per slot.

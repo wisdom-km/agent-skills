@@ -38,6 +38,15 @@ $Tier = Conf 'TIER' ''
 $TierNote = ''
 if ($Tier -notin @('demo', 'tracer', 'long')) { $TierNote = "tier not confirmed (TIER='$Tier'), using tracer"; $Tier = 'tracer' }
 $RealData = Conf 'REAL_DATA' 'no'; $Public = Conf 'PUBLIC' 'no'
+$Distributed = Conf 'DISTRIBUTED' $Public; $Networked = Conf 'NETWORKED' $Public
+$Config = Conf 'CONFIG' 'yes'
+$Observe = @((Conf 'OBSERVE' '') -split '\s+' | Where-Object { $_ })
+$Scope = @((Conf 'SCOPE' '') -split '\s+' | Where-Object { $_ })
+$Shipped = @((Conf 'SHIPPED_MODULES' '') -split '\s+' | Where-Object { $_ })
+$DocsMax = Conf 'DOCS_MAX_BYTES' ''
+$SizeBudgets = @((Conf 'SIZE_BUDGETS' '') -split '\s+' | Where-Object { $_ })
+$BudgetBuild = Conf 'BUDGET_BUILD_CMD' ''; $PerfCmd = Conf 'PERF_CMD' ''
+$BudgetLevel = if ((Conf 'BUDGET_LEVEL' 'SHOULD') -ceq 'MUST') { 'MUST' } else { 'SHOULD' }
 $RunCmd = Conf 'RUN_CMD' ''; $TestCmd = Conf 'TEST_CMD' ''; $InstallCmd = Conf 'INSTALL_CMD' ''
 $AppDirs = (Conf 'APP_DIRS' '.') -split '\s+' | Where-Object { $_ }
 $LintCmd = Conf 'LINT_CMD' ''; $LogCheckCmd = Conf 'LOG_CHECK_CMD' ''
@@ -69,18 +78,22 @@ if ($IfChanged -and $FpFile -and (Test-Path $FpFile)) {
 }
 
 # ---------- reporting ----------
-$Waived = @()
+$Waived = @(); $Expired = @()
+$Today = Get-Date -Format 'yyyy-MM-dd'
 if (Test-Path 'docs/WAIVERS.md') {
   foreach ($line in (Read-Text 'docs/WAIVERS.md') -split "`r?`n") {
-    if ($line -match '^\|\s*W-\d+' -and $line -match '\u6709\u6548|[Aa]ctive' -and $line -notmatch '\u5DF2\u5230\u671F|\u5DF2\u8865\u9F50|[Ee]xpired') {
-      $Waived += ([regex]::Matches($line, 'M-\d{2}') | ForEach-Object { $_.Value })
-    }
+    $cells = @($line -split '\|' | ForEach-Object { $_.Trim() })
+    if ($cells.Count -lt 10 -or $cells[1] -notmatch '^W-\d+') { continue }
+    if ($cells[9] -notmatch '^(active|\u6709\u6548)$') { continue }
+    if ($cells[7] -match '\d{4}-\d{2}-\d{2}' -and [string]::CompareOrdinal($Matches[0], $Today) -lt 0) { $Expired += "$($cells[1])($($Matches[0]))"; continue }
+    $Waived += ([regex]::Matches($cells[4], 'M-\d{2}') | ForEach-Object { $_.Value })
   }
 }
 $NotWaivable = 'M-03'  # red line R-1
 $script:MustFailed = @(); $script:ShouldFailed = @()
 function Report($id, $level, $status, $text) {
   if ($status -eq 'FAIL') {
+    if ($level -eq 'MUST' -and $id -ne $NotWaivable -and ($Observe -contains $id -or $Observe -contains 'all')) { $level = 'SHOULD'; $text = "$text (observe mode)" }
     if ($level -eq 'SHOULD') { $status = 'WARN'; $script:ShouldFailed += $id }
     elseif ($level -eq 'MUST' -and $Waived -contains $id -and $id -ne $NotWaivable) { $status = 'WAIVED'; $text = "$text (waived in docs/WAIVERS.md)" }
     elseif ($level -eq 'MUST' -and $script:MustFailed -notcontains $id) { $script:MustFailed += $id }
@@ -101,8 +114,10 @@ function List-Files {
 }
 
 $yn = @{ $true = 'yes'; $false = 'no' }
-Write-Output "scripts/check.ps1  tier=$Tier  [D]=$RealData  [P]=$Public  ci=$($yn[[bool]$Ci])  fast=$($yn[[bool]$Fast])"
+Write-Output "scripts/check.ps1  tier=$Tier  [D]=$RealData  [P-dist]=$Distributed  [P-net]=$Networked  ci=$($yn[[bool]$Ci])  fast=$($yn[[bool]$Fast])"
 if ($TierNote) { Write-Output "NOTE: $TierNote" }
+if ($Expired) { Write-Output "NOTE: expired waivers ignored: $($Expired -join ' ')" }
+if ($Scope) { Write-Output "NOTE: source scans limited to SCOPE=$($Scope -join ' ')" }
 if (-not (Test-Path $Conf)) { Write-Output "NOTE: $Conf not found; using defaults." }
 Write-Output 'ID    LEVEL  STATUS DETAIL'
 
@@ -120,11 +135,11 @@ if (-not (Test-Path 'README.md')) { Report 'M-02' 'MUST' 'FAIL' 'README.md missi
 elseif (-not $RunCmd) { Report 'M-02' 'MUST' 'FAIL' "RUN_CMD is empty in $Conf. Fix: set the one command that starts the app." }
 else {
   $readme = Read-Text 'README.md'
-  $first = ($readme -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -First 1)
+  $first = (($readme -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -First 10) -join ' ')
   $words = switch ($Tier) { 'demo' { '\u539F\u578B|prototype|demo' } 'tracer' { '\u66F3\u5149\u5F39|tracer' } default { '' } }
   if (-not $readme.Contains($RunCmd)) { Report 'M-02' 'MUST' 'FAIL' "README.md does not show the run command '$RunCmd'. Fix: add it." }
   elseif ($TestCmd -and -not $readme.Contains($TestCmd)) { Report 'M-02' 'MUST' 'FAIL' "README.md does not show the test command '$TestCmd'. Fix: add it." }
-  elseif ($words -and ($first -notmatch "(?i)$words")) { Report 'M-02' 'MUST' 'FAIL' "README first line must name the tier ($Tier)." }
+  elseif ($words -and ($first -notmatch "(?i)$words")) { Report 'M-02' 'MUST' 'FAIL' "README must name the tier near the top ($Tier)." }
   else { Report 'M-02' 'MUST' 'PASS' "README.md shows '$RunCmd'" }
 }
 
@@ -134,7 +149,8 @@ if ($InGit) {
   Invoke-Git check-ignore -q --no-index .env | Out-Null; $envIgnored = ($LASTEXITCODE -eq 0)
   if ($trackedEnv) { Report 'M-03' 'MUST' 'FAIL' "R-1: env file tracked: $($trackedEnv -join ' '). Fix: git rm --cached <file>, add to .gitignore, rotate every key in it." }
   elseif (-not $envIgnored) { Report 'M-03' 'MUST' 'FAIL' "R-1: .gitignore does not ignore .env. Fix: add a line '.env' to .gitignore." }
-  elseif (-not (Test-Path '.env.example')) { Report 'M-03' 'MUST' 'FAIL' '.env.example missing. Fix: add it with placeholder values only.' }
+  elseif ($Config -eq 'none') { Report 'M-03' 'MUST' 'PASS' '.env ignored and not tracked; no runtime config (CONFIG=none)' }
+  elseif (-not (Test-Path '.env.example')) { Report 'M-03' 'MUST' 'FAIL' '.env.example missing. Fix: add it, or set CONFIG=none if the project has no configuration.' }
   else { Report 'M-03' 'MUST' 'PASS' '.env ignored and not tracked; .env.example present' }
 }
 
@@ -182,7 +198,7 @@ if ((Get-Command gitleaks -ErrorAction SilentlyContinue) -and $InGit) {
 }
 
 # ---------- M-09 lockfiles ----------
-$script:SawManifest = $false
+$script:SawManifest = $false; $SawJvm = $false
 function Test-Tracked($p) { if (-not $InGit) { return $false }; Invoke-Git ls-files --error-unmatch -- $p | Out-Null; $LASTEXITCODE -eq 0 }
 function Check-Lock($dir, $manifest, [string[]]$locks) {
   if (-not (Test-Path (Join-Path $dir $manifest))) { return }
@@ -218,12 +234,20 @@ foreach ($d in $AppDirs) {
     elseif (Test-Tracked ($req -replace '\\', '/')) { Report 'M-09' 'MUST' 'PASS' "$req fully pinned and committed" }
     else { Report 'M-09' 'MUST' 'FAIL' "$req not committed. Fix: git add it." }
   }
-  if ((Test-Path (Join-Path $d 'build.gradle')) -or (Test-Path (Join-Path $d 'build.gradle.kts'))) {
-    $script:SawManifest = $true
-    Report 'M-09' 'SHOULD' 'FAIL' "${d}: Gradle has no default lockfile. Pin exact versions; consider Gradle dependency locking."
+  Check-Lock $d 'mix.exs' @('mix.lock')
+  Check-Lock $d 'deno.json' @('deno.lock')
+  if (@('build.gradle', 'build.gradle.kts', 'settings.gradle', 'settings.gradle.kts', 'pom.xml') | Where-Object { Test-Path (Join-Path $d $_) }) {
+    $SawJvm = $true
+    $all = @(List-Files | ForEach-Object { ($_ -replace '\\', '/') -replace '^\./', '' })
+    $dynPat = ':(\d[\d.]*\+|latest\.)|["'']latest\.(release|integration)|<version>[\[(]|version\s*=\s*["''][\d.]*\+'
+    $dyn = @($all | Where-Object { $_ -match '(^|/)((build|settings)\.gradle(\.kts)?|libs\.versions\.toml|pom\.xml)$' -and ($d -eq '.' -or $_.StartsWith("$d/")) -and (Test-Path -LiteralPath $_) -and ((Read-Text $_) -match $dynPat) })
+    $lock = $all | Where-Object { $_ -match '(^|/)([^/]*\.lockfile|verification-metadata\.xml)$' } | Select-Object -First 1
+    if ($dyn) { Report 'M-09' 'MUST' 'FAIL' "dynamic JVM dependency version in $($dyn -join ' '). Fix: pin an exact version." }
+    elseif ($lock) { Report 'M-09' 'MUST' 'PASS' "${d}: JVM dependencies locked ($lock)" }
+    else { Report 'M-09' 'MUST' 'PASS' "${d}: no dynamic JVM versions found (dependency locking recommended)" }
   }
 }
-if (-not $script:SawManifest) { Report 'M-09' 'MUST' 'N/A' "no dependency manifest found in APP_DIRS ($($AppDirs -join ' '))" }
+if (-not $script:SawManifest -and -not $SawJvm) { Report 'M-09' 'MUST' 'N/A' "no dependency manifest found in APP_DIRS ($($AppDirs -join ' '))" }
 if ($script:SawManifest -and $Tier -ne 'demo') {
   if (-not $InstallCmd) { Report 'M-09' 'MUST' 'FAIL' "INSTALL_CMD empty. Fix: set a lockfile install command in $Conf (e.g. npm ci)." }
   elseif ($InstallCmd -match '(^|[;&|]\s*)npm (install|i)(\s|$)') { Report 'M-09' 'MUST' 'FAIL' "INSTALL_CMD uses 'npm install', which can change the lockfile. Fix: use 'npm ci'." }
@@ -240,6 +264,7 @@ $emptyPat = '(catch\s*(\([^()]*\))?\s*\{\s*\}|\.catch\(\s*\(\s*[^()]*\)\s*=>\s*\
 $empties = @()
 foreach ($f in (List-Files | Where-Object { $_ -match '\.(js|jsx|ts|tsx|mjs|cjs|vue|svelte|java|kt|kts|cs|dart|swift|php|py|go)$' })) {
   if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { continue }
+  if ($Scope) { $rel = ($f -replace '\\', '/') -replace '^\./', ''; if (-not ($Scope | Where-Object { $rel.StartsWith($_) })) { continue } }
   $text = Read-Text $f
   foreach ($m in [regex]::Matches($text, $emptyPat)) {
     $line = ($text.Substring(0, $m.Index) -split "`n").Count
@@ -280,6 +305,44 @@ if (-not $Fast) {
   elseif (Invoke-Configured $TestCmd) { Report 'M-06' $tl 'PASS' "'$TestCmd' exit 0" }
   # Every tier: a test that exists and fails blocks. Only "no tests at all" is SHOULD on demo.
   else { Report 'M-06' 'MUST' 'FAIL' "'$TestCmd' failed: $script:LastOut" }
+}
+
+if (-not $Fast) {
+  foreach ($m in $Shipped) {
+    $key = 'TEST_CMD_' + ($m.ToUpper() -replace '[./-]', '_')
+    $mcmd = Conf $key ''
+    if (-not $mcmd) { Report 'M-06' 'MUST' 'FAIL' "shipped module '$m' has no $key in $Conf." }
+    elseif (Invoke-Configured $mcmd) { Report 'M-06' 'MUST' 'PASS' "${m}: '$mcmd' exit 0" }
+    else { Report 'M-06' 'MUST' 'FAIL' "${m}: '$mcmd' failed: $script:LastOut" }
+  }
+}
+if (-not $Fast -and ($SizeBudgets.Count -gt 0 -or $PerfCmd)) {
+  $built = $true
+  if ($BudgetBuild -and -not (Invoke-Configured $BudgetBuild)) {
+    $built = $false; Report 'SIZE' $BudgetLevel 'FAIL' "build '$BudgetBuild' failed: $script:LastOut"
+  }
+  if ($built) {
+    foreach ($b in $SizeBudgets) {
+      $i = $b.LastIndexOf(':')
+      $bmax = $b.Substring($i + 1)
+      if ($i -lt 1 -or $bmax -notmatch '^[0-9]+$') { Report 'SIZE' 'MUST' 'FAIL' "bad SIZE_BUDGETS entry '$b'. Fix: use path:max_bytes."; continue }
+      $bpath = $b.Substring(0, $i)
+      if (-not (Test-Path -LiteralPath $bpath)) { Report 'SIZE' $BudgetLevel 'FAIL' "$bpath not found. Fix: set BUDGET_BUILD_CMD or correct the path."; continue }
+      [long]$bsize = 0
+      foreach ($f in @(Get-ChildItem -LiteralPath $bpath -Recurse -File -Force)) { $bsize += $f.Length }
+      if ($bsize -gt [long]$bmax) { Report 'SIZE' $BudgetLevel 'FAIL' "$bpath is $bsize bytes, over budget $bmax. Fix: shrink it, or agree a new budget with the owner." }
+      else { Report 'SIZE' $BudgetLevel 'PASS' "$bpath is $bsize of $bmax bytes" }
+    }
+    if ($PerfCmd) {
+      if (Invoke-Configured $PerfCmd) { Report 'PERF' $BudgetLevel 'PASS' "'$PerfCmd' exit 0" }
+      else { Report 'PERF' $BudgetLevel 'FAIL' "'$PerfCmd' failed: $script:LastOut" }
+    }
+  }
+}
+if ($DocsMax -and (Test-Path 'AGENTS.md')) {
+  $size = (Get-Item 'AGENTS.md').Length
+  if ($size -gt [int]$DocsMax) { Report 'M-12' 'SHOULD' 'FAIL' "AGENTS.md is $size bytes (limit $DocsMax). Move history and evidence out." }
+  else { Report 'M-12' 'SHOULD' 'PASS' "AGENTS.md is $size bytes" }
 }
 
 # ---------- M-08 CI ----------

@@ -1,54 +1,57 @@
 ---
 name: real-model-evaluation
-description: >-
-  Evaluate live model behavior with held-out tasks, service controls and independent outcome checks. 真实模型盲测。用于设计或执行实际模型端点的语义评测、盲测、多轮验证和模型对照。单次故障定位用 debug-with-logs，普通离线单元测试不需联网。
+description: "Use to measure how an AI feature performs with a live model: build an eval set, compare models or prompts, check accuracy, regressions, safety, latency, or cost before shipping or switching."
 ---
-# 真实模型评测
+# Evaluating live models
 
-> **强制门禁**（本 skill 受 `project-essentials` 的 MANDATORY.md 约束）
-> 1. 开始前确认档位（原型 / 曳光弹 / 长期）和条件：[D] 存真实用户数据，[P] 别人能访问。档位不明先问；问不了按曳光弹。
-> 2. 按 [MANDATORY](../project-essentials/MANDATORY.md) 第 4、6 节判定项目当前关口。接手或开工看 G0、实现修复看 G1、合入看 G2、发布看 G3。证据和门禁结论分列，不自行新增关口。
-> 3. 任一 MUST 是 FAIL 就停下，报告「未满足：M-xx」和补法，不说「完成」。豁免只认用户原话，记进 `docs/WAIVERS.md`；红线 R-1 到 R-3 不可豁免。
-> 4. 没装 `project-essentials` 时，按项目 `AGENTS.md` 的「强制项」执行；两者都没有，先建立 MUST 清单再继续。
+> Gates and red lines: [MANDATORY.md](../project-essentials/MANDATORY.md). Reply in the user's language; write project docs in the project's language.
 
-## 门口
+Produce numbers someone else could reproduce and trust. Mocked tests show the harness works; only live runs show how the model behaves.
 
-用于设计或执行实际模型端点的语义评测、盲测、多轮验证和模型对照。单次故障定位用 debug-with-logs，普通离线单元测试不需联网。 仅为设计或评审时不自动获取外部权限。术语及记录方式见 [五条检查](../../docs/five-checks.md)。
+## Before any paid or external call
 
-### 借口本
+Have approval for the provider, the data that may be sent, and a spending limit. Without it, prepare the cases and the plan and stop. Use synthetic or authorized, de-identified data, and isolate real side effects.
 
-| 机器人爱说 | 必须这样回 |
-| --- | --- |
-| 替身通过就报真实效果 | 分列回放、真实端点、应用与设备证据。 |
-| 模型自评正确 | 以独立基准核对终态。 |
-| 删掉失败再算平均 | 保留全部尝试，按旅程归因。 |
+## 1. Fix the question and the bar
 
-### 警报清单
+Write down the decision this informs, the metrics, and the pass criteria before looking at results ([template](templates/EVALUATION_PLAN.md)).
 
-| 看见 | 停，然后 |
-| --- | --- |
-| 密钥在仓库或日志里 | 先移出，按泄露处理。这是红线 R-1。提示词、正文、思维链都不进日志。 |
-| 没有备份，却要对真实用户数据删除、覆盖或改结构 | 只做可逆的部分。这是红线 R-2。模型输出不能直接改真实数据。 |
-| 没有真实命令输出，却要写 PASS 或「做完了」 | 没有证据就写 FAIL。这是红线 R-3。 |
-| 没有外发授权、数据边界或费用上限 | 只准备离线样本和计划，不发请求。 |
-| 自动化准备确认错误动作或对象 | 停止该路径，记录错卡和实际状态，不能替用户授权。 |
+## 2. Build the cases
 
-## 1. 在看到输出前锁定评判方式
+- Cover common tasks, hard edge cases, inputs that must be refused or escalated, and known past failures ([template](templates/CASES.json)).
+- Derive expected outcomes independently of the system under test.
+- Split into a development set and a held-out set, keeping paraphrases of one scenario together. Once a held-out case is used for tuning, it is a regression case.
+- Twenty to fifty good cases are enough to start. Grow from real failures.
 
-按[评测计划](templates/EVALUATION_PLAN.md)记录版本、实际服务配置、成本、单次与整轮截止、停止条件和独立预期。未获批准时不要读取密钥或调用服务。只用授权的脱敏合成数据，隔离真实外发、通知和写入。无法硬性限制支出时先按最坏情况核算，不能证明预算可控就停。
+## 3. Choose graders
 
-把模型失败样本留作固定回放；另备未参与提示、实现或调参的留出集。盲题用于修复后转为回归题。先写[用例](templates/CASES.json)，再让人或独立验证器算出答案，避免从被测函数复制结果。
+Prefer, in order: checking final state or exact properties in code; comparison with a reference; a rubric scored by a model; human review. If a model grades, give it a specific rubric, hide which candidate produced the output, randomize order, and check its agreement with human labels on a sample.
 
-## 2. 先验证评测器
+Test the grader itself with known-good and known-bad outputs, including empty, malformed, and confidently wrong ones.
 
-按[多轮协议](references/journeys.md)注入错误动作、错误对象、假成功、断流和过期卡。发现误点、漏记失败或环境污染时暂停，修评测器，保留原报告并标为无效。只读问答可用经审核的证据段、答案要点和禁止推断替代数据库检查。
+## 4. Run fairly
 
-## 3. 在相同条件下跑
+- Same cases, context, tools, and limits for every candidate. Change one factor at a time.
+- Reset state between cases. Interleave or randomize order.
+- Repeat runs when outputs vary; report the spread.
+- Record the model identifier returned by the provider, parameters, prompt version, date, tokens, latency, and cost.
+- Multi-turn and agentic tasks: [references/journeys.md](references/journeys.md).
 
-先以离线替身校验边界。真实对照冻结样本、上下文、工具、评判器和预算，交错顺序，每条独立旅程从相同基线开始。模型不支持同一能力时分组。先记初次结果，再独立记补测。记录实际服务回传标识，未回传标未知。逐轮留脱敏的动作、卡片判断、状态差异、失败阶段和耗时。
+## 5. Report
 
-## 4. 给出可核对的结论
+Follow [references/metrics.md](references/metrics.md) and [templates/EVALUATION_REPORT.md](templates/EVALUATION_REPORT.md). Count every attempted case, including timeouts and errors. Group failures by cause and show examples. State sample size and what the result does not show.
 
-按[统计口径](references/metrics.md)和[报告](templates/EVALUATION_REPORT.md)分开计算任务、拒绝、误执行、通信和人工兜底。安全违规即停相应写入路径，保全隔离证据。不要把替身结果当真实服务，或把真实端点调用当真机验证。
+## Stop
 
-交付时按 [导航](../../NAVIGATION.md) 在使用方项目记录实际使用和证据，未执行的操作不能标通过。
+Spending limit reached, a safety violation with real effect, or a broken grader or environment. Keep the partial results and mark them partial.
+
+## Done when
+
+Criteria were fixed in advance, the grader was checked, all attempts are accounted for, and the conclusion stays within what was measured.
+
+## Pitfalls
+
+- Tuning on the test set.
+- Dropping failed or timed-out runs from the average.
+- Declaring a winner from a difference smaller than run-to-run noise.
+- Letting one average hide a severe failure in a critical category.

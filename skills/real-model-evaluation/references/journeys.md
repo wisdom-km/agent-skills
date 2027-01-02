@@ -1,9 +1,9 @@
-# 用两组样本测同一个能力
+# Multi-turn and agentic evaluation
 
-以合成排课为例。两个班同名，分校不同。先查东校区，再问“下周呢”，再说“西校那节提前一小时”，最后撤回。调换两个校区和先后顺序。比较时间、对象、变更条数及未涉及校区。追问可以继承已验证筛选范围，不能继承写权限。
-
-为每轮记录初始状态、预期动作与目标、允许交互、是否依赖上一轮、可接受结果和禁止变化。用不同来源产生独立答案。先测单轮，再测连续上下文。
-
-- 自动点击前要求预期已声明、实际动作和卡片动作相符、目标与版本正确、变更值一致、状态可操作、用例允许点击。任何一项未知就停，保留失败。即使卡片无误也要核对落地结果。
-- 前置失败时，后续依赖轮标为阻塞；不要悄悄补数据。另开独立基线复测下游。执行前后都检查没有越界写入。
-- 语料拆为训练提示可见的开发样本、已知回归和未见盲题。按意图族与改述簇划分，防近似句泄漏。角色分开保管期望；无法做到盲测就写明。
+- Define for each journey the start state, user turns, expected end state, forbidden changes, and turn or cost limit.
+- Grade the end state and side effects, not an exact action sequence, unless the sequence matters.
+- Vary irrelevant details such as order, names, and phrasing to see whether behavior follows the meaning.
+- Simulated users need fixed personas and goals; review a sample of their transcripts.
+- If the harness confirms actions on the user's behalf, it may confirm only when action, target, and values match the expectation. Log the mismatch otherwise.
+- When an early step fails, mark dependent steps blocked and test them separately from a prepared state.
+- Record per turn: action taken, resulting state change, latency, and the stage where it failed.
