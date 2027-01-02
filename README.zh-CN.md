@@ -1,5 +1,7 @@
 # agent-skills
 
+只要讲清你想解决的问题。启用[跨客户端开工流程](docs/portable-start.md)后，助手先分轮澄清目标，确认范围再开工。原有安装仍能手动查阅。
+
 [English](README.md) | **简体中文**
 
 给 AI 编程助手用的一套技能。你有一个想法，它先帮你选档、把架构写下来，再按写好的规则改代码。必做的一项没过，就不能说「做完了」。
@@ -14,7 +16,7 @@
 
 - [你现在在哪一步](#你现在在哪一步)
 - [它们通常怎么配合](#它们通常怎么配合)
-- [十二个技能](#十二个技能)
+- [十三个技能](#十三个技能)
 - [接入 Stitch MCP](#接入-stitch-mcp)
 - [三档、四道门、三条红线](#三档四道门三条红线)
 - [门口的五条习惯](#门口的五条习惯)
@@ -25,7 +27,7 @@
 
 ## 你现在在哪一步
 
-不必十二个都用。从你现在的情况开口就行。做完一步不会自动打开下一步，所以把下一步说出来。
+下面是任务示例。用自己的话说清目标即可。
 
 | 你的情况 | 打开 | 可以这样说 |
 | --- | --- | --- |
@@ -80,12 +82,13 @@ flowchart LR
 
 图和每条关系的出处在 [`NAVIGATION.md`](NAVIGATION.md)。本仓库只保存这张总图。某个项目用过哪些技能，记在那个项目自己根目录的 `SKILL_MAP.md` 和 `SKILL_MAP.html`。空白稿在 [`SKILL_MAP.md`](skills/agent-constraint-docs/templates/SKILL_MAP.md) 和 [`SKILL_MAP.html`](skills/agent-constraint-docs/templates/SKILL_MAP.html)。两个项目可以共用这一份技能目录，使用记录仍然分开。
 
-读过或装上，都不算用过。打开网页不会自动改这两份文件。新项目第一次要说的那段话，写在 [`NAVIGATION.md`](NAVIGATION.md) 的「新项目第一次」。
+读过或装上，都不算用过。打开网页不会自动改这两份文件。已接入[自动入口](docs/portable-start.md)时直接说目标。首次手动引导见 [`NAVIGATION.md`](NAVIGATION.md)。
 
-## 十二个技能
+## 十三个技能
 
 | 技能 | 它做什么 | 你得到什么 |
 | --- | --- | --- |
+| [`skill-orchestrator`](skills/skill-orchestrator/) | 分轮澄清需求，选择本阶段的能力 | 约定范围、版本和验证证据 |
 | [`architecture-from-idea`](skills/architecture-from-idea/) | 有想法或新项目，先分流再定架构。未确认走哪条路之前，不写功能代码 | 选好的档位、分层和依赖规则、每条关键决定一条 ADR。有界面时，把画面稿来源写进 ADR |
 | [`agent-constraint-docs`](skills/agent-constraint-docs/) | 架构已经或正在定下来，写助手会遵守的文档 | `AGENTS.md`、PRD、ARCHITECTURE、RULES，以及计划、ADR、PR、任务模板。`AGENTS.md` 是短目录，大约 100 行 |
 | [`vibe-coding-loop`](skills/vibe-coding-loop/) | 文档有了之后，一个编码任务走一轮 | 有边界的任务单、必要时的计划、改动、真实命令证据、审查和门禁表 |
@@ -174,17 +177,17 @@ Cursor、Codex、Claude Code、Grok Build、Antigravity、Gemini CLI 的配置�
 
 ## 门口的五条习惯
 
-这五条借自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 的用法，写进这十二个技能自己的正文。没有把他的 26 个技能搬进来。怎么用、怎么更新，见 [`docs/five-checks.md`](docs/five-checks.md)。
+这五条借自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 的用法，写进这十三个技能自己的正文。没有把他的 26 个技能搬进来。怎么用、怎么更新，见 [`docs/five-checks.md`](docs/five-checks.md)。
 
 | 习惯 | 在哪 | 做什么 |
 | --- | --- | --- |
 | 借口本 | 每本 `SKILL.md` 开头 | 左边是助手爱说的借口，右边是必须做的事 |
 | 警报清单 | 紧挨着借口本，固定五行 | 看见就停。前三行就是上面的三条红线 |
 | 口袋要轻 | `SKILL.md` 留步骤和交卷证据 | 长讲解放在旁边的文件，用到再打开 |
-| 抢答小测验 | [`evals/routing.json`](evals/routing.json) | 十二句人话，每句只能有一个技能对上。改了触发词之后，在仓库根运行 `pwsh scripts/check-routing.ps1` |
+| 抢答小测验 | [`evals/routing.json`](evals/routing.json) | 十三句人话，每句只能有一个技能对上。改了触发词之后，在仓库根运行 `pwsh scripts/check-routing.ps1` |
 | 三个检查员 | `vibe-coding-loop` 第 6 步 | 合入前各写一句：做对了吗、安全吗、房子图还在吗。这三句不是新的编号 |
 
-测验通过只说明这十二个触发词没有撞车。它不启动助手，也不证明真实对话里一定会选对。
+测验通过只说明这十三个触发词没有撞车。它不启动助手，也不证明真实对话里一定会选对。
 
 ## 安装
 
@@ -220,7 +223,7 @@ Cursor、Codex、Claude Code、Grok Build、Antigravity、Gemini CLI 的配置�
 
 使用方项目自己的文档，用 `agent-constraint-docs` 的模板生成。本仓库的 [`AGENTS.md`](AGENTS.md) 和 [`docs/approvals.md`](docs/approvals.md) 留在本仓库：前者是这份目录给助手的指针，后者是本库自己的批准记录。使用记录放在每个项目自己的根目录，不放到 `<parent>`，也不放到全局技能目录。
 
-安装前先检查导航、指南、路由脚本、题库和十二个技能目录的同名冲突。只用可信的普通目录，先在空目录验证。已有安装按 [更新步骤](docs/five-checks.md) 逐项核对。
+安装前先检查导航、指南、路由脚本、题库和十三个技能目录的同名冲突。只用可信的普通目录，先在空目录验证。已有安装按 [更新步骤](docs/five-checks.md) 逐项核对。
 
 两个初装示例已在 Windows 临时目录用 Git Bash 和 PowerShell 验证复制布局和冲突停止。未验证运行中助手加载、`$skill-installer` 或云端同步。
 
@@ -233,7 +236,7 @@ Cursor、Codex、Claude Code、Grok Build、Antigravity、Gemini CLI 的配置�
 PARENT=/absolute/path/to/project/.agents
 
 set -eu
-names="architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui llm-chat-harness ai-action-safety real-model-evaluation data-recovery-drill"
+names="skill-orchestrator architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui llm-chat-harness ai-action-safety real-model-evaluation data-recovery-drill"
 for dir in "$PARENT" "$PARENT/docs" "$PARENT/skills"; do
   if [ -L "$dir" ] || { [ -e "$dir" ] && [ ! -d "$dir" ]; }; then
     echo "STOP: $dir"
@@ -291,6 +294,7 @@ foreach ($file in "NAVIGATION.md","docs/five-checks.md","docs/check-routing.ps1"
   if (Test-Path -LiteralPath (Join-Path $PARENT $file)) { throw "STOP: $file already exists." }
 }
 $names = @(
+  "skill-orchestrator",
   "architecture-from-idea", "agent-constraint-docs", "vibe-coding-loop",
   "project-essentials", "architecture-guardrails", "debug-with-logs",
   "always-on-agents", "stitch-ui", "llm-chat-harness", "ai-action-safety", "real-model-evaluation", "data-recovery-drill"
@@ -365,8 +369,8 @@ NAVIGATION.md                     技能之间怎么配合
 docs/five-checks.md               门口五条习惯的用法
 docs/approvals.md                 本库自己的批准记录，留在本仓库
 evals/behavior.md                 跨领域行为复核题
-evals/routing.json                抢答小测验的十二句话
-scripts/check-routing.ps1         跑这十二句话的脚本
+evals/routing.json                抢答小测验的十三句话
+scripts/check-routing.ps1         跑这十三句话的脚本
 AGENTS.md                         本库给助手的指针，留在本仓库
 README.md
 README.zh-CN.md
