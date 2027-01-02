@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Format, links, routing
+        run: python scripts/validate.py
+      - name: Catalog and bundle are current
+        run: |
+          python scripts/catalog.py
+          python scripts/bundle.py
+      - name: Unit tests
+        run: python -m unittest discover -s evals -p 'test_*.py'
+      - name: Benchmark graders (self-test)
+        if: runner.os == 'Linux'
+        run: python evals/bench/run.py --self-test

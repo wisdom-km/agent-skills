@@ -39,6 +39,9 @@ def encode(value):
 
 def replace(path, data, previous):
     require(blob(path) == previous, f'Changed: {path}')
+    if data is None:  # removal of an obsolete managed file during an upgrade
+        path.unlink()
+        return
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
         temp = Path(f.name)
         try:

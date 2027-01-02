@@ -3,8 +3,8 @@
   "docs/five-checks.md": "76c531bd7f6f407946edaee2f0bec6e563fb597c76fd275afa78742768432519",
   "evals/routing.json": "2e20192fd26d97391836b3db99ab83e657a0f69e1e295d5a45a8a4fa6f1898cb",
   "scripts/check-routing.ps1": "c0d248f053018b1e0c42cf6c3a4803606c7d6622f0de43af60549dca4e646ff3",
-  "scripts/portable.py": "d73ed9df639893da65779c22ad68a56d303808158afab28b1a8c993e3e55138a",
-  "scripts/sync_files.py": "c1d3f86a8057a13d33b2bb293d77fa271eca07fa39cb22b13f7a253299f712b1",
+  "scripts/portable.py": "3dbdb7c79e3d18a12fd85a7e5da60c81ebffa907f847dad5f5127f004a996efa",
+  "scripts/sync_files.py": "01d108f806850d273966623de9e0f9af7b5dbe24467cd525e4e5df13800b7c4d",
   "skills/agent-constraint-docs/README.md": "80592ffb14fc2f9ed13c673cf9f9c054458a1a370a3eaf0e433dbd5e4c0a7548",
   "skills/agent-constraint-docs/SKILL.md": "6413f0cd157539efa0f891a9230447ba65298e47456630d9e2bca9edaf3ab785",
   "skills/agent-constraint-docs/templates/ACCEPTANCE.md": "0c64ca4a794fd88c811c37cea73602eb41f5195db3bd6134fd413fae0a73965d",
@@ -39,7 +39,7 @@
   "skills/architecture-from-idea/LONG.md": "f0f2c9ada58447f57b0a88e90602ed7bc3c481ffba6f92fb20039e6f8a0493f4",
   "skills/architecture-from-idea/PRINCIPLES.md": "0f91e6b7a3e00da94404624316a3f3b5d3222755e7afb850dde48178923a044e",
   "skills/architecture-from-idea/README.md": "6d0a5ff83ddd5be2ddd5cf52c08f2b0af0fde20f24da9af0302688a8142907b0",
-  "skills/architecture-from-idea/SKILL.md": "9883281c2191cd925e54408e954dabfe2c30cf35841693ab23a0d6bed59a84f8",
+  "skills/architecture-from-idea/SKILL.md": "c812b5cce41b581fda90d5e35d70cc0b160268659cbd894a34c97159e8f50eb6",
   "skills/architecture-guardrails/README.md": "ff65bd3c3a1a4dcf29178cc29d34160bfd13b58e612245c8c8e5b076c8b94702",
   "skills/architecture-guardrails/SKILL.md": "37cf52b62b68330f5e2132a763d315472fd8e4f739503ff055ae1a88af64ffd2",
   "skills/architecture-guardrails/recipes/dependency-boundaries.md": "6418baa765eea8ae2a7ded6460f515fd4904c7ec4fdf6cc39e3c54c9fe15b457",
@@ -98,11 +98,11 @@
   "skills/skill-orchestrator/agents/openai.yaml": "e04ffb809bc517db9a1f95c7f745599b72a1bb975e23909789f4520aa1ed23c8",
   "skills/skill-orchestrator/references/alignment.md": "186bc51f5990d77426d5a16e3270400251af9d44f2b003240c52f53143b238e0",
   "skills/skill-orchestrator/references/start.md": "84a7ead12027e5ac24f2daf9f60fe4abb2398c37f90979fceda5a81eaf3e33f0",
-  "skills/skill-orchestrator/references/sync.md": "b17987935fc777fc42ec5862fe06d84c8d6113fb76274e67c890e2334108ef2f",
+  "skills/skill-orchestrator/references/sync.md": "40658b57f85b827718429e1e28d0c3bf1afe823341fe24eaa42d5affb3a799c0",
   "skills/stitch-ui/README.md": "5c2e2261ba8e8cd092ac37256bed646810dbaac1d3ab4ba01341d1dced275f4d",
   "skills/stitch-ui/SKILL.md": "96fa1462d510fa4b366dac91195edc164ce4200c707ab49dba414e27428a2041",
   "skills/stitch-ui/mcp-setup.md": "c20f7e18153f6d567126decea5043422c34526230f68297b77a5b6944d837838",
   "skills/stitch-ui/mcp-setup.zh-CN.md": "e27fcf63e3fce0df8c048f505591cb5e7572adcb789570ef73c0d25deeb37d85",
   "skills/vibe-coding-loop/README.md": "ff27730e58e199c71ba8b91c4a7ec13b17de97ba7384bbc6381eb586ce85c2e0",
-  "skills/vibe-coding-loop/SKILL.md": "e8f523f99b1478acdd8c9b87d1029948b1cd8e67e6941b2ed3c1516bc5ae43fb"
+  "skills/vibe-coding-loop/SKILL.md": "e3c5feb17559f0f45ee9c44275b81c65324b6702ff79a7de6bdbda565f980085"
 }

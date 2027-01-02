@@ -51,8 +51,13 @@ class Portable(unittest.TestCase):
         before = snapshot(self.root)
         self.install()
         self.assertEqual(before,snapshot(self.root))
-        self.assertEqual(set(x.name for x in (self.root/'.agents/skills').iterdir()),
-                         {'project-essentials','ai-action-safety','skill-orchestrator'})
+        from portable import closure, parse
+        manifest=parse((HERE/'bundle.json').read_bytes())
+        catalog=parse((HERE/'skills/skill-orchestrator/SKILL_CATALOG.json').read_bytes())
+        base={'project-essentials','ai-action-safety','skill-orchestrator'}
+        installed=set(x.name for x in (self.root/'.agents/skills').iterdir())
+        self.assertTrue(base <= installed)
+        self.assertEqual(installed, closure(base, manifest, catalog))
         for file in ['AGENTS.md','CLAUDE.md','SKILL_MAP.md','SKILL_MAP.html']:
             self.assertNotIn(str(HERE), (self.root/file).read_text(encoding='utf8'))
 
@@ -187,7 +192,8 @@ class Portable(unittest.TestCase):
         self.install()
         f=self.root/'AGENTS.md'
         f.write_bytes(b'User edits\r\n'+f.read_bytes())
-        self.call('--plan','-',fail=True)
+        self.call('--verify')
+        self.assertEqual(self.plan()['changes'],[])
         self.install(extra=['--extend-rules'])
         self.assertTrue(f.read_bytes().startswith(b'User edits\r\n'))
 
@@ -220,3 +226,68 @@ class Portable(unittest.TestCase):
         with patch.object(sync_files,'replace',fail),self.assertRaises(KeyboardInterrupt):
             sync_files.apply(self.root,{'original':b'was'},{'original':b'next'},lambda:None)
         self.assertEqual(path.read_bytes(),b'was')
+
+    def test_edits_outside_block(self):
+        self.install()
+        f=self.root/'AGENTS.md'
+        f.write_bytes(f.read_bytes()+b'\n## Mandatory items\nTier: tracer\n')
+        self.call('--verify')
+        self.install(dict(stage="Later",selected={'debug-with-logs':'Unknown cause'},risks=[]))
+        self.assertTrue(f.read_bytes().endswith(b'Tier: tracer\n'))
+        f.unlink()
+        self.call('--verify',fail=True)
+
+    def test_partial_install_has_no_broken_links(self):
+        from portable import LINK
+        self.install(dict(stage="Build",selected={'vibe-coding-loop':'Feature'},risks=[]))
+        for md in (self.root/'.agents/skills').rglob('*.md'):
+            for target in LINK.findall(md.read_text(encoding='utf8')):
+                if '://' in target or not target.startswith('../'):
+                    continue
+                self.assertTrue((md.parent/target).resolve().exists(), f'{md}: {target}')
+
+    def forge_obsolete(self, key, data=b'old file'):
+        obj=json.loads(self.lock.read_bytes())
+        p=self.root/'.agents/skill-selection.json'
+        p.write_bytes(p.read_bytes().replace(obj['bundle'].encode(),b'0'*64))
+        obj['bundle']='0'*64
+        obj['files']['.agents/skill-selection.json']=hashlib.sha256(p.read_bytes()).hexdigest()
+        obj['files'][key]=hashlib.sha256(data).hexdigest()
+        self.lock.write_text(json.dumps(obj),encoding='utf8')
+        return obj
+
+    def test_upgrade_removes_obsolete_files(self):
+        self.install()
+        key='.agents/skills/ai-action-safety/references/retired.md'
+        (self.root/key).write_bytes(b'old file')
+        self.forge_obsolete(key)
+        self.call('--plan','-',fail=True)
+        self.assertIn(key,self.plan(extra=['--upgrade'])['changes'])
+        self.assertTrue((self.root/key).exists())
+        self.install(extra=['--upgrade'])
+        self.assertFalse((self.root/key).exists())
+        self.assertNotIn(key,json.loads(self.lock.read_bytes())['files'])
+
+    def test_upgrade_never_removes_foreign_or_edited_files(self):
+        self.install()
+        (self.root/'mine.txt').write_bytes(b'old file')
+        saved=(self.lock.read_bytes(),(self.root/'.agents/skill-selection.json').read_bytes())
+        for key in ['mine.txt','.agents/skills/ai-action-safety/../../../mine.txt']:
+            self.lock.write_bytes(saved[0]); (self.root/'.agents/skill-selection.json').write_bytes(saved[1])
+            self.forge_obsolete(key)
+            self.call('--plan','-','--upgrade',fail=True)
+            self.assertTrue((self.root/'mine.txt').exists())
+        self.lock.write_bytes(saved[0]); (self.root/'.agents/skill-selection.json').write_bytes(saved[1])
+        key='.agents/skills/ai-action-safety/references/retired.md'
+        (self.root/key).write_bytes(b'edited by user')
+        self.forge_obsolete(key)
+        self.call('--plan','-','--upgrade',fail=True)
+        self.assertTrue((self.root/key).exists())
+
+    def test_rollback_restores_removed_file(self):
+        a=self.root/'gone'; a.write_bytes(b'keep me')
+        def fail():
+            raise OSError('post-check')
+        with self.assertRaises(OSError):
+            sync_files.apply(self.root,{'gone':b'keep me'},{'gone':None},fail)
+        self.assertEqual(a.read_bytes(),b'keep me')

@@ -1,0 +1,16 @@
+{
+  "frozen": {
+    "stitch-ui": "ebb60cceccbc0e0859ed9919497ba278fd1c0e9724521b679191e407cb89d2a0"
+  },
+  "retired_refs": [
+    "code-changes",
+    "plain-chinese"
+  ],
+  "strict": [],
+  "max_description": 260,
+  "max_lines": 160,
+  "max_bytes": 10000,
+  "required_text": [],
+  "english_only": [],
+  "english_exempt": []
+}

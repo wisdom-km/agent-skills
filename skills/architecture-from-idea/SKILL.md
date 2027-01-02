@@ -61,7 +61,7 @@ description: >-
 
 需要向人解释术语或出处时，再读同目录 [PRINCIPLES.md](PRINCIPLES.md)。定日志字段时读 [LOGGING.md](LOGGING.md)。demo 细则见 [DEMO.md](DEMO.md)，长期细则见 [LONG.md](LONG.md)。
 
-编码实现、仓库改动交给 `code-changes`。中文表达用 `plain-chinese`。不要在本 skill 里写死模型名或推理档位。
+编码实现、仓库改动交给 `vibe-coding-loop`。不要在本 skill 里写死模型名或推理档位。
 
 ## 第 1 步：把想法问清楚（不写代码）
 
