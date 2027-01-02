@@ -14,7 +14,7 @@ Think of it as the co-pilot's checklist. The assistant still flies the plane. At
 
 - [Start where you are](#start-where-you-are)
 - [How they fit together](#how-they-fit-together)
-- [The nine skills](#the-nine-skills)
+- [The twelve skills](#the-twelve-skills)
 - [Connect Stitch MCP](#connect-stitch-mcp)
 - [Tiers, gates, and red lines](#tiers-gates-and-red-lines)
 - [Five habits at the door](#five-habits-at-the-door)
@@ -25,7 +25,7 @@ Think of it as the co-pilot's checklist. The assistant still flies the plane. At
 
 ## Start where you are
 
-You do not need all nine. Say which situation you are in. Finishing one step does not open the next, so say what the next step is.
+You do not need all twelve. Say which situation you are in. Finishing one step does not open the next, so say what the next step is.
 
 | You are here | Open | You can say |
 | --- | --- | --- |
@@ -38,6 +38,9 @@ You do not need all nine. Say which situation you are in. Finishing one step doe
 | A new project, a takeover, or a release | [`project-essentials`](skills/project-essentials/) | This is a new project. Before release, check which items are mandatory. Do the smallest version of each. |
 | An assistant that should work while you are away | [`always-on-agents`](skills/always-on-agents/) | Build an always-on agent that messages me every morning. First ask whether it really needs to be always-on, then design the five parts. No feature code yet. |
 | An in-app assistant the user talks to | [`llm-chat-harness`](skills/llm-chat-harness/) | Add an in-app assistant. Replies are slow or cut off. Design the local fast path before calling a model. |
+| Guard model-proposed mutations, target binding, confirmation and replay | [`ai-action-safety`](skills/ai-action-safety/) | Review a tool that edits the last submitted work order. |
+| Evaluate live model behavior with held-out tasks, service controls and independent outcome checks | [`real-model-evaluation`](skills/real-model-evaluation/) | Compare two providers on a held-out set of support requests. |
+| Rehearse interrupted restore, corruption and storage exhaustion on disposable copies | [`data-recovery-drill`](skills/data-recovery-drill/) | Test rollback on a disposable copy with an isolated storage limit. |
 | A screen designed in Google Stitch | [`stitch-ui`](skills/stitch-ui/) | On the web, copy `code.html` as-is. For a native app, translate `DESIGN.md` into theme tokens. No WebView. Save screenshots at 1440×900 and 390×844 for the web path. |
 
 ## How they fit together
@@ -51,6 +54,10 @@ flowchart LR
   A -.-> F["project-essentials"]
   A -.-> G["always-on-agents"]
   A -.-> I["llm-chat-harness"]
+  I -.-> J["ai-action-safety"]
+  I -.-> K["real-model-evaluation"]
+  C -.-> K
+  F -.-> L["data-recovery-drill"]
   B -.-> D["architecture-guardrails"]
   C -.-> D
   C -.-> E["debug-with-logs"]
@@ -73,7 +80,7 @@ The picture and the source of each arrow are in [`NAVIGATION.md`](NAVIGATION.md)
 
 Reading a skill, or installing it, is not the same as having used it. Opening the HTML page does not update those two files. The paragraph to paste the first time you start a project is in [`NAVIGATION.md`](NAVIGATION.md).
 
-## The nine skills
+## The twelve skills
 
 | Skill | What it does | What you get |
 | --- | --- | --- |
@@ -85,6 +92,9 @@ Reading a skill, or installing it, is not the same as having used it. Opening th
 | [`project-essentials`](skills/project-essentials/) | You start a project, pick one up, or prepare to share or release it | [`MANDATORY.md`](skills/project-essentials/MANDATORY.md), the checklist shared by every skill, and the software basics for the chosen tier |
 | [`always-on-agents`](skills/always-on-agents/) | You want an assistant that wakes on events or timers and works while you are away | A check of whether you really need that, then a design for five parts: inbox, timers, memory, permissions, and outbox. This step writes no feature code. The assistant sleeps most of the time and wakes for one run. The SQL and the checks are this repo's own, and have not been validated at scale |
 | [`llm-chat-harness`](skills/llm-chat-harness/) | You want an assistant inside the app, talking with the user face to face | A local fast path, facts computed in code, streaming that reads `finish_reason` first, a client layout engine, and chat state that keeps drafts. Background agents stay in `always-on-agents` |
+| [`ai-action-safety`](skills/ai-action-safety/) | Guard model-proposed mutations, target binding, confirmation and replay | Review a tool that edits the last submitted work order. |
+| [`real-model-evaluation`](skills/real-model-evaluation/) | Evaluate live model behavior with held-out tasks, service controls and independent outcome checks | Compare two providers on a held-out set of support requests. |
+| [`data-recovery-drill`](skills/data-recovery-drill/) | Rehearse interrupted restore, corruption and storage exhaustion on disposable copies | Test rollback on a disposable copy with an isolated storage limit. |
 | [`stitch-ui`](skills/stitch-ui/) | A screen was designed in Google Stitch, or the built screen has drifted from that design | On the web, HTML structure and Tailwind class names copied as-is from `code.html`, Tailwind compiled locally, and screenshots at two viewports. On a native app, `DESIGN.md` and `preview.png` become theme tokens and shared components, with no WebView and no runtime CDN. Client setup is [`mcp-setup.md`](skills/stitch-ui/mcp-setup.md) |
 
 Install the **whole folder**. The files beside `SKILL.md` are opened only when a step needs them. Copying `SKILL.md` alone drops the templates.
@@ -99,6 +109,9 @@ Install the **whole folder**. The files beside `SKILL.md` are opened only when a
 | `project-essentials` | `MANDATORY.md`; one short file per essential in `essentials/`; `.env.example`, `CHANGELOG.md`, `GATE_REPORT.md`, and `WAIVERS.md` in `templates/` |
 | `always-on-agents` | `PRINCIPLES.md`, `CHECKLIST.md`; `inbox.sql`, `timers.sql`, `outbox.sql`, `MEMORY.md`, `PERMISSIONS.md`, and `SEND_POLICY.md` in `templates/` |
 | `llm-chat-harness` | `SKILL.md`; `references/prompt-blueprint.md` (static system prompt and dynamic XML user skeleton) |
+| `ai-action-safety` | `SKILL.md` · [references](skills/ai-action-safety/references/) · [templates](skills/ai-action-safety/templates/) |
+| `real-model-evaluation` | `SKILL.md` · [references](skills/real-model-evaluation/references/) · [templates](skills/real-model-evaluation/templates/) |
+| `data-recovery-drill` | `SKILL.md` · [references](skills/data-recovery-drill/references/) · [templates](skills/data-recovery-drill/templates/) |
 | `stitch-ui` | `SKILL.md` (steps), `README.md` (short note), `mcp-setup.md` and `mcp-setup.zh-CN.md` (how to connect Stitch MCP) |
 
 ## Connect Stitch MCP
@@ -159,17 +172,17 @@ They apply at every tier. Nothing anyone says can waive them. The full text is i
 
 ## Five habits at the door
 
-These five habits are borrowed from how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is used, and written into these nine skills. That pack's 26 skills are not copied here. How to use and update them: [`docs/five-checks.md`](docs/five-checks.md).
+These five habits are borrowed from how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is used, and written into these twelve skills. That pack's 26 skills are not copied here. How to use and update them: [`docs/five-checks.md`](docs/five-checks.md).
 
 | Habit | Where | What it does |
 | --- | --- | --- |
 | Excuse table | Top of every `SKILL.md` | The left column is the excuse the assistant likes to give. The right column is the required action |
 | Stop lines | Next to the excuse table, always five rows | See it, stop. The first three rows are the red lines above |
 | Light pocket | `SKILL.md` keeps the steps and the evidence of done | Longer explanations live in the files beside it, opened when a step needs them |
-| Routing quiz | [`evals/routing.json`](evals/routing.json) | Nine sentences a person might say. Each sentence matches one skill. After you change a trigger, run `pwsh scripts/check-routing.ps1` from the repo root |
+| Routing quiz | [`evals/routing.json`](evals/routing.json) | Twelve sentences a person might say. Each sentence matches one skill. After you change a trigger, run `pwsh scripts/check-routing.ps1` from the repo root |
 | Three reviewers | `vibe-coding-loop`, step 6 | Before merge, one sentence each: did it work, is it safe, is the architecture still there. These sentences are not new item numbers |
 
-A passing quiz means the nine trigger phrases do not collide. It does not start an assistant, and it does not prove a live chat will pick the right skill.
+A passing quiz means the twelve trigger phrases do not collide. It does not start an assistant, and it does not prove a live chat will pick the right skill.
 
 ## Install
 
@@ -205,9 +218,9 @@ Copy these together:
 
 A project's own documents come from the templates in `agent-constraint-docs`. This repository's [`AGENTS.md`](AGENTS.md) and [`docs/approvals.md`](docs/approvals.md) stay here: the first is this catalog's pointer for assistants, the second is this catalog's own approval log. A project's usage record stays at that project's root. It does not go into `<parent>`, and it does not go into a global skills directory.
 
-The copy stops, and does not overwrite or merge, when `<parent>` already has `NAVIGATION.md`, already has `docs/five-checks.md`, has a `skills` path that is not a directory, or already has any of the nine skill folders named below. Other skill folders already in that `skills` directory are left as they are. When these skills are already installed, replace those nine folders with the update steps in [`docs/five-checks.md`](docs/five-checks.md).
+Check for conflicts with the navigation file, guide, routing script, quiz and twelve skill directories before copying. Use trusted ordinary directories. Start in an empty location and follow the [update procedure](docs/five-checks.md) for existing installations.
 
-The bash block below was checked as a file layout on Linux. It was not checked on Windows, inside a running assistant, via `$skill-installer`, or as Cloud Agent sync of `~/.cursor/skills/`.
+The two installation examples were checked in temporary directories on Windows using Git Bash and PowerShell. This covers the files copied and conflict handling. Loading in an active agent, `$skill-installer` and cloud sync remain unverified.
 
 Run it from this repository's root. `PARENT` is the parent directory, not the `skills` directory itself.
 
@@ -217,26 +230,32 @@ Run it from this repository's root. `PARENT` is the parent directory, not the `s
 ```bash
 PARENT=/absolute/path/to/project/.agents
 
-if [ -e "$PARENT/NAVIGATION.md" ]; then
-  printf '%s\n' "STOP: $PARENT/NAVIGATION.md already exists. Not overwriting."
-  exit 1
-fi
-if [ -e "$PARENT/skills" ] && [ ! -d "$PARENT/skills" ]; then
-  printf '%s\n' "STOP: $PARENT/skills exists and is not a directory. Not merging."
-  exit 1
-fi
-if [ -e "$PARENT/docs/five-checks.md" ]; then
-  printf '%s\n' "STOP: $PARENT/docs/five-checks.md already exists. Not overwriting."
-  exit 1
-fi
-for name in architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui llm-chat-harness; do
-  if [ -e "$PARENT/skills/$name" ]; then
-    printf '%s\n' "STOP: $PARENT/skills/$name already exists. Not merging."
+set -eu
+names="architecture-from-idea agent-constraint-docs vibe-coding-loop project-essentials architecture-guardrails debug-with-logs always-on-agents stitch-ui llm-chat-harness ai-action-safety real-model-evaluation data-recovery-drill"
+for dir in "$PARENT" "$PARENT/docs" "$PARENT/skills"; do
+  if [ -L "$dir" ] || { [ -e "$dir" ] && [ ! -d "$dir" ]; }; then
+    echo "STOP: $dir"
+    exit 1
+  fi
+done
+for src in NAVIGATION.md docs/five-checks.md scripts/check-routing.ps1 evals/routing.json; do
+  [ -f "$src" ] || exit 1
+done
+for file in NAVIGATION.md docs/five-checks.md docs/check-routing.ps1 docs/routing.json; do
+  if [ -e "$PARENT/$file" ] || [ -L "$PARENT/$file" ]; then
+    echo "STOP: $file already exists."
+    exit 1
+  fi
+done
+for name in $names; do
+  [ -f "skills/$name/SKILL.md" ] || exit 1
+  if [ -e "$PARENT/skills/$name" ] || [ -L "$PARENT/skills/$name" ]; then
+    echo "STOP: $name already exists."
     exit 1
   fi
 done
 mkdir -p "$PARENT/skills" "$PARENT/docs"
-cp -R skills/. "$PARENT/skills/"
+for name in $names; do cp -R "skills/$name" "$PARENT/skills/"; done
 cp NAVIGATION.md "$PARENT/NAVIGATION.md"
 cp docs/five-checks.md "$PARENT/docs/five-checks.md"
 cp scripts/check-routing.ps1 "$PARENT/docs/check-routing.ps1"
@@ -248,40 +267,42 @@ cp evals/routing.json "$PARENT/docs/routing.json"
 <details>
 <summary>First install (PowerShell; the same stop rules)</summary>
 
-This block does the same job as the bash above, so it can be pasted on Windows. It has not been checked in a real environment. If the skills are already installed, use the replace steps in [`docs/five-checks.md`](docs/five-checks.md).
+For existing installations use the [update procedure](docs/five-checks.md).
 
 Run it from this repository's root. Change `$PARENT` to your parent directory.
 
 ```powershell
 $PARENT = "$env:USERPROFILE\.agents"
 
-if (Test-Path -LiteralPath (Join-Path $PARENT "NAVIGATION.md")) {
-  Write-Output "STOP: $PARENT\NAVIGATION.md already exists. Not overwriting."
-  exit 1
-}
+$ErrorActionPreference = "Stop"
 $skillsDir = Join-Path $PARENT "skills"
-if ((Test-Path -LiteralPath $skillsDir) -and -not (Test-Path -LiteralPath $skillsDir -PathType Container)) {
-  Write-Output "STOP: $PARENT\skills exists and is not a directory. Not merging."
-  exit 1
+foreach ($dir in @($PARENT, $skillsDir, (Join-Path $PARENT "docs"))) {
+  $existing = Get-Item -LiteralPath $dir -Force -ErrorAction SilentlyContinue
+  if ($existing -and (!$existing.PSIsContainer -or ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint))) {
+    throw "STOP: $dir"
+  }
 }
-if (Test-Path -LiteralPath (Join-Path $PARENT "docs\five-checks.md")) {
-  Write-Output "STOP: $PARENT\docs\five-checks.md already exists. Not overwriting."
-  exit 1
+foreach ($src in "NAVIGATION.md","docs/five-checks.md","scripts/check-routing.ps1","evals/routing.json") {
+  if (!(Test-Path -LiteralPath $src -PathType Leaf)) { throw "Missing $src" }
+}
+foreach ($file in "NAVIGATION.md","docs/five-checks.md","docs/check-routing.ps1","docs/routing.json") {
+  if (Test-Path -LiteralPath (Join-Path $PARENT $file)) { throw "STOP: $file already exists." }
 }
 $names = @(
   "architecture-from-idea", "agent-constraint-docs", "vibe-coding-loop",
   "project-essentials", "architecture-guardrails", "debug-with-logs",
-  "always-on-agents", "stitch-ui", "llm-chat-harness"
+  "always-on-agents", "stitch-ui", "llm-chat-harness", "ai-action-safety", "real-model-evaluation", "data-recovery-drill"
 )
 foreach ($name in $names) {
+  if (!(Test-Path -LiteralPath "skills/$name/SKILL.md" -PathType Leaf)) { throw "Missing $name" }
   if (Test-Path -LiteralPath (Join-Path $skillsDir $name)) {
     Write-Output "STOP: $PARENT\skills\$name already exists. Not merging."
     exit 1
   }
 }
 New-Item -ItemType Directory -Force -Path $skillsDir, (Join-Path $PARENT "docs") | Out-Null
-Get-ChildItem -LiteralPath "skills" -Force | ForEach-Object {
-  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $skillsDir $_.Name) -Recurse
+foreach ($name in $names) {
+  Copy-Item -LiteralPath "skills/$name" -Destination (Join-Path $skillsDir $name) -Recurse
 }
 Copy-Item -LiteralPath "NAVIGATION.md" -Destination (Join-Path $PARENT "NAVIGATION.md")
 Copy-Item -LiteralPath "docs\five-checks.md" -Destination (Join-Path $PARENT "docs\five-checks.md")
@@ -341,8 +362,9 @@ skills/stitch-ui/mcp-setup.md     how to connect Stitch MCP; Chinese twin is mcp
 NAVIGATION.md                     how the skills relate
 docs/five-checks.md               how to use the five door habits
 docs/approvals.md                 this catalog's own approval log; it stays in this repo
-evals/routing.json                the nine routing-quiz sentences
-scripts/check-routing.ps1         runs those nine sentences
+evals/behavior.md                 cross-domain behavior checks
+evals/routing.json                the twelve routing-quiz sentences
+scripts/check-routing.ps1         runs those twelve sentences
 AGENTS.md                         this catalog's pointer for assistants; it stays in this repo
 README.md
 README.zh-CN.md

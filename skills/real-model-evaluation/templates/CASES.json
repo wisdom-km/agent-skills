@@ -1,0 +1,32 @@
+[
+  {
+    "id": "synthetic-catalog",
+    "baseline": "catalog-v1",
+    "turns": [
+      {
+        "id": "t1",
+        "input": "哪本书可借？",
+        "expected": {
+          "action": "search",
+          "resultIds": [
+            "b2"
+          ],
+          "writes": 0
+        },
+        "click": false
+      },
+      {
+        "id": "t2",
+        "dependsOn": "t1",
+        "input": "先别预约，只问能借几天",
+        "expected": {
+          "action": "read-policy",
+          "target": "b2",
+          "days": 7,
+          "writes": 0
+        },
+        "click": false
+      }
+    ]
+  }
+]

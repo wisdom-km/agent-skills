@@ -71,6 +71,10 @@ flowchart LR
   A -.-> F["project-essentials"]
   A -.-> G["always-on-agents"]
   A -.-> I["llm-chat-harness"]
+  I -.-> J["ai-action-safety"]
+  I -.-> K["real-model-evaluation"]
+  C -.-> K
+  F -.-> L["data-recovery-drill"]
   B -.-> D["architecture-guardrails"]
   C -.-> D
   C -.-> E["debug-with-logs"]
@@ -91,6 +95,10 @@ flowchart LR
 - 只有要在应用里做人面对面的对话助手，才用 `llm-chat-harness`。用户不在场的仍用 `always-on-agents`。
 - 画面稿来自 Google Stitch 时用 `stitch-ui`。网页按 `code.html` 原样搬；没有 Tailwind 的原生 App 按 `DESIGN.md` 翻译，运行时不用 WebView。没有稿就不用。
 
+### 三个按需入口怎么分
+
+要限制模型能改什么，先用 `ai-action-safety`。要证明真实服务在不同表达下是否答对，用 `real-model-evaluation`。要验证故障后能否恢复数据，用 `data-recovery-drill`。它们可以按任务先后组合。仅解释文档、改文案或普通查阅不自动触发写入、付费调用或中断演练。
+
 ## 每个 Skill
 
 | Skill | 角色 | 什么时候用 | 文件 |
@@ -103,6 +111,9 @@ flowchart LR
 | `debug-with-logs` | 有条件，可再用 | 出了 bug，先按日志定位。 | [SKILL.md](skills/debug-with-logs/SKILL.md) |
 | `always-on-agents` | 只有这类工作才用 | 收件箱、定时器、记忆、权限、发件箱。用户不在场。 | [SKILL.md](skills/always-on-agents/SKILL.md) |
 | `llm-chat-harness` | 只有这类工作才用 | 应用内嵌、人面对面的对话助手。和上一本分工：常驻后台对应用内嵌对话。 | [SKILL.md](skills/llm-chat-harness/SKILL.md) |
+| `ai-action-safety` | 有条件 | 模型提议改变持久状态或触发外部动作 | [SKILL.md](skills/ai-action-safety/SKILL.md) |
+| `real-model-evaluation` | 有条件 | 比较真实模型的理解、工具选择或端到端效果 | [SKILL.md](skills/real-model-evaluation/SKILL.md) |
+| `data-recovery-drill` | 有条件 | 验证备份能回读、失败后能恢复且范围不越界 | [SKILL.md](skills/data-recovery-drill/SKILL.md) |
 | `stitch-ui` | 有条件，可再用 | 画面稿来自 Google Stitch。网页按 `code.html` 原样搬；原生 App 按 `DESIGN.md` 翻译，不用 WebView。接入见 [mcp-setup.zh-CN.md](skills/stitch-ui/mcp-setup.zh-CN.md)。 | [SKILL.md](skills/stitch-ui/SKILL.md) |
 
 ## 关系
@@ -121,6 +132,10 @@ flowchart LR
 | `architecture-from-idea` | `llm-chat-harness` | 只有这类工作 | 要在软件里做人面对面的对话助手 | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
 | `llm-chat-harness` | `agent-constraint-docs` | 常见下一步 | 路由和上下文写进决定记录之后，写成给 AI 的文档 | [llm-chat-harness](skills/llm-chat-harness/SKILL.md) |
 | `vibe-coding-loop` | `llm-chat-harness` | 有条件 | 这一轮要做应用里的对话助手 | [vibe-coding-loop](skills/vibe-coding-loop/SKILL.md) |
+| `llm-chat-harness` | `ai-action-safety` | 有条件 | 模型提议改变持久状态或触发外部动作 | [ai-action-safety](skills/ai-action-safety/SKILL.md) |
+| `llm-chat-harness` | `real-model-evaluation` | 有条件 | 验证真实服务与客户端的配合 | [real-model-evaluation](skills/real-model-evaluation/SKILL.md) |
+| `vibe-coding-loop` | `real-model-evaluation` | 有条件 | 比较真实模型的理解、工具选择或端到端效果 | [real-model-evaluation](skills/real-model-evaluation/SKILL.md) |
+| `project-essentials` | `data-recovery-drill` | 有条件 | 验证备份能回读、失败后能恢复且范围不越界 | [data-recovery-drill](skills/data-recovery-drill/SKILL.md) |
 | `architecture-from-idea` | `stitch-ui` | 有条件 | 产品有界面，视觉合同是 Stitch 的 `code.html`。架构步只记来源 | [architecture-from-idea](skills/architecture-from-idea/SKILL.md) |
 | `vibe-coding-loop` | `stitch-ui` | 有条件 | 这一轮要把 Stitch 稿搬进界面。原生 App 走翻译分支 | [vibe-coding-loop](skills/vibe-coding-loop/SKILL.md) |
 
