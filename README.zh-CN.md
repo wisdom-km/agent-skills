@@ -6,6 +6,12 @@
 
 支持 Claude Code、Codex、Grok Build，以及其他支持 Agent Skills 的工具。
 
+## 工作原理
+
+![WKM Agent Skills 工作原理：你用日常语言提需求，agent 依次听懂需求、判断风险、选择做法、小步实现、实际验证并审查，最后如实汇报。三条红线贯穿每一步。](docs/assets/how-it-works.zh-CN.svg)
+
+三条[红线](skills/project-essentials/MANDATORY.md)在每一步都适用：不泄露密钥，没有备份不对真实数据做不可逆操作，不编造结果。图中是开发和修复类任务的典型流程；只提问、讨论或单独做代码审查时，agent 只查看、不修改。如果在你的环境里没有自动启用，见[自动启用](#自动启用)。
+
 ## 安装
 
 **Claude Code**

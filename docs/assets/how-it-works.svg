@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1888" viewBox="0 0 960 1888" role="img" aria-labelledby="t d" xml:lang="en" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title id="t">A better way of working for your AI coder</title>
+<desc id="d">You ask in plain words. The AI understands the request, judges the risk, picks an approach, builds in small steps, verifies and reviews the result, and reports honestly. Three red lines apply throughout: no leaked secrets, back up real data before risky changes, and no invented results.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F54EB"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="959" height="1887" rx="24" fill="#F6F7FB" stroke="#E1E5EE"/>
+<!-- Header -->
+<rect x="32.0" y="26.0" width="271.0" height="30.0" rx="15" fill="#EDF1FF"/>
+<text x="167.5" y="46.0" font-size="14" font-weight="600" fill="#2F54EB" text-anchor="middle">WKM Agent Skills · How it works</text>
+<text x="32.0" y="100.0" font-size="32" font-weight="700" fill="#172033">A better way of working for your AI coder</text>
+<text x="32.0" y="136.0" font-size="18" font-weight="400" fill="#4A5568">Install once, then just say what you want. Your AI thinks first, builds carefully,</text>
+<text x="32.0" y="163.0" font-size="18" font-weight="400" fill="#4A5568">checks its work, and tells you honestly how it went.</text>
+<!-- Start: the user asks in plain words -->
+<rect x="32" y="190" width="896" height="134" rx="18" fill="url(#g)"/>
+<text x="54.0" y="222.0" font-size="15" font-weight="600" fill="#C7D2FE">Just ask the way you normally talk</text>
+<rect x="54.0" y="236.0" width="379.8" height="40.0" rx="20" fill="#FFFFFF"/>
+<g transform="translate(69.0,246.0) scale(0.85)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></g>
+<text x="97.0" y="262.0" font-size="17" font-weight="500" fill="#172033">Build me an app to track shop stock</text>
+<rect x="445.8" y="236.0" width="342.6" height="40.0" rx="20" fill="#FFFFFF"/>
+<g transform="translate(460.8,246.0) scale(0.85)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></g>
+<text x="488.8" y="262.0" font-size="17" font-weight="500" fill="#172033">This button does nothing. Fix it.</text>
+<text x="54.0" y="306.0" font-size="16" font-weight="400" fill="#E0E7FF">No clever prompts, no skills to pick. It takes over automatically on any coding task.</text>
+<g transform="translate(32.0,345.0) scale(0.9)" fill="none" stroke="#B4441F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></g>
+<text x="59.0" y="362.0" font-size="17" font-weight="700" fill="#B4441F">Common frustrations</text>
+<g transform="translate(356.0,344.0) scale(0.95)" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<text x="386.0" y="362.0" font-size="17" font-weight="700" fill="#15803D">What your AI does now</text>
+<path d="M322 324.0V1291.0" stroke="#B9C6F7" stroke-width="3"/><path d="M316 371.0l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 513.8l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 701.2l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 894.0l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 1058.5l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 1211.5l6 7 6-7" fill="none" stroke="#2F54EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Step 1 -->
+<rect x="356" y="380.0" width="572" height="108.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="414.0" font-size="20" font-weight="700" fill="#172033">Understands, then proposes</text>
+<text x="908.0" y="413.0" font-size="13" font-weight="500" fill="#8A94A8" text-anchor="end">skill-orchestrator</text>
+<text x="376.0" y="442.0" font-size="16" font-weight="400" fill="#4A5568">Looks at your project, then offers a concrete plan. Asks only what</text>
+<text x="376.0" y="466.0" font-size="16" font-weight="400" fill="#4A5568">matters and can make the technical choices for you.</text>
+<rect x="32.0" y="384.0" width="250.0" height="100.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="416.0" font-size="16" font-weight="500" fill="#7C2D12">“I’m not technical,</text>
+<text x="49.0" y="440.0" font-size="16" font-weight="500" fill="#7C2D12">but the AI quizzes</text>
+<text x="49.0" y="464.0" font-size="16" font-weight="500" fill="#7C2D12">me with jargon.”</text>
+<path d="M287 434.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 434.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="434.0" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="440.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<!-- Step 2 -->
+<rect x="356" y="500.0" width="572" height="199.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="534.0" font-size="20" font-weight="700" fill="#172033">Matches effort to risk</text>
+<text x="908.0" y="533.0" font-size="13" font-weight="500" fill="#8A94A8" text-anchor="end">MANDATORY.md</text>
+<rect x="376.0" y="550.0" width="170.7" height="131.0" rx="10" fill="#EAF7EF" stroke="#BFE3CC" stroke-width="1.2"/>
+<text x="388.0" y="575.0" font-size="16" font-weight="700" fill="#15803D">Small</text>
+<text x="388.0" y="597.0" font-size="14" font-weight="400" fill="#4A5568">Wording, colors</text>
+<text x="388.0" y="621.0" font-size="15" font-weight="600" fill="#172033">Quick fix,</text>
+<text x="388.0" y="642.0" font-size="15" font-weight="600" fill="#172033">quick check</text>
+<rect x="556.7" y="550.0" width="170.7" height="131.0" rx="10" fill="#EDF1FF" stroke="#CBD6FF" stroke-width="1.2"/>
+<text x="568.7" y="575.0" font-size="16" font-weight="700" fill="#2F54EB">Normal</text>
+<text x="568.7" y="597.0" font-size="14" font-weight="400" fill="#4A5568">A feature or a fix</text>
+<text x="568.7" y="621.0" font-size="15" font-weight="600" fill="#172033">Full flow,</text>
+<text x="568.7" y="642.0" font-size="15" font-weight="600" fill="#172033">real testing</text>
+<rect x="737.3" y="550.0" width="170.7" height="131.0" rx="10" fill="#FDEEEE" stroke="#F3C9C9" stroke-width="1.2"/>
+<text x="749.3" y="575.0" font-size="16" font-weight="700" fill="#B91C1C">High risk</text>
+<text x="749.3" y="597.0" font-size="14" font-weight="400" fill="#4A5568">Data, logins, money</text>
+<text x="749.3" y="621.0" font-size="15" font-weight="600" fill="#172033">Full checks +</text>
+<text x="749.3" y="642.0" font-size="15" font-weight="600" fill="#172033">independent</text>
+<text x="749.3" y="663.0" font-size="15" font-weight="600" fill="#172033">review</text>
+<rect x="32.0" y="561.5" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="593.5" font-size="16" font-weight="500" fill="#7C2D12">“Tiny fixes drag on.</text>
+<text x="49.0" y="617.5" font-size="16" font-weight="500" fill="#7C2D12">Risky ones get rushed.”</text>
+<path d="M287 599.5H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 599.5H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="599.5" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="605.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<!-- Step 3 -->
+<rect x="356" y="711.0" width="572" height="196.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="745.0" font-size="20" font-weight="700" fill="#172033">Picks the right approach</text>
+<rect x="376.0" y="761.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="439.5" y="782.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">New project</text>
+<rect x="511.0" y="761.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="574.5" y="782.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">New feature</text>
+<rect x="646.0" y="761.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="709.5" y="782.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">Fix a bug</text>
+<rect x="781.0" y="761.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="844.5" y="782.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">Explore code</text>
+<rect x="376.0" y="801.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="439.5" y="822.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">Tidy up code</text>
+<rect x="511.0" y="801.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="574.5" y="822.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">Optimize</text>
+<rect x="646.0" y="801.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="709.5" y="822.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">Review code</text>
+<rect x="781.0" y="801.0" width="127.0" height="32.0" rx="9" fill="#EDF1FF"/>
+<text x="844.5" y="822.5" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="middle">Release</text>
+<text x="376.0" y="861.0" font-size="16" font-weight="400" fill="#4A5568">For a bug, it finds the cause first. For a new project, it sets up a</text>
+<text x="376.0" y="885.0" font-size="16" font-weight="400" fill="#4A5568">fitting structure and builds the smallest working version.</text>
+<rect x="32.0" y="771.0" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="803.0" font-size="16" font-weight="500" fill="#7C2D12">“Whatever I ask, the AI</text>
+<text x="49.0" y="827.0" font-size="16" font-weight="500" fill="#7C2D12">just starts typing code.”</text>
+<path d="M287 809.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 809.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="809.0" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="815.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<!-- Step 4 -->
+<rect x="356" y="919.0" width="572" height="132.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="953.0" font-size="20" font-weight="700" fill="#172033">Small steps, fewer traps</text>
+<text x="908.0" y="952.0" font-size="13" font-weight="500" fill="#8A94A8" text-anchor="end">vibe-coding-loop</text>
+<text x="376.0" y="981.0" font-size="16" font-weight="400" fill="#4A5568">Finishes one working piece at a time. Checks 80+ hard-won</text>
+<text x="376.0" y="1005.0" font-size="16" font-weight="400" fill="#4A5568">lessons before editing and calls in specialist skills for tricky work</text>
+<text x="376.0" y="1029.0" font-size="16" font-weight="400" fill="#4A5568">like AI features.</text>
+<rect x="32.0" y="935.0" width="250.0" height="100.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="967.0" font-size="16" font-weight="500" fill="#7C2D12">“It changes everything</text>
+<text x="49.0" y="991.0" font-size="16" font-weight="500" fill="#7C2D12">at once and repeats</text>
+<text x="49.0" y="1015.0" font-size="16" font-weight="500" fill="#7C2D12">old mistakes.”</text>
+<path d="M287 985.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 985.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="985.0" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="991.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<!-- Step 5 -->
+<rect x="356" y="1063.0" width="572" height="150.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.5"/>
+<text x="376.0" y="1097.0" font-size="20" font-weight="700" fill="#172033">Really runs it, then gets a review</text>
+<text x="376.0" y="1125.0" font-size="16" font-weight="400" fill="#4A5568">Runs tests and tries it like a real user. For important changes, a</text>
+<text x="376.0" y="1149.0" font-size="16" font-weight="400" fill="#4A5568">separate AI reviews for bugs, security holes, and design damage.</text>
+<rect x="376.0" y="1163.0" width="532.0" height="32.0" rx="10" fill="#FEF6E0" stroke="#F1DDA6" stroke-width="1.2"/>
+<g transform="translate(388.0,1170.0) scale(0.75)" fill="none" stroke="#A16207" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.6-5.9M20 4v5h-5"/></g>
+<text x="413.0" y="1184.5" font-size="15" font-weight="600" fill="#A16207">If it fails, fix and retry. If stuck, ask you.</text>
+<rect x="32.0" y="1100.0" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="1132.0" font-size="16" font-weight="500" fill="#7C2D12">“The AI said it was fixed.</text>
+<text x="49.0" y="1156.0" font-size="16" font-weight="500" fill="#7C2D12">It still doesn’t work.”</text>
+<path d="M287 1138.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 1138.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="1138.0" r="18" fill="#2F54EB" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="1144.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<!-- Step 6 -->
+<rect x="356" y="1225.0" width="572" height="132.0" rx="14" fill="#FFFFFF" stroke="#BFE3CC" stroke-width="1.5"/>
+<text x="376.0" y="1259.0" font-size="20" font-weight="700" fill="#172033">Reports back honestly</text>
+<rect x="376.0" y="1275.0" width="170.7" height="64.0" rx="10" fill="#EAF7EF" stroke="#BFE3CC" stroke-width="1.2"/>
+<text x="388.0" y="1300.0" font-size="16" font-weight="700" fill="#15803D">The result</text>
+<text x="388.0" y="1322.0" font-size="14" font-weight="400" fill="#4A5568">Answer comes first</text>
+<rect x="556.7" y="1275.0" width="170.7" height="64.0" rx="10" fill="#EAF7EF" stroke="#BFE3CC" stroke-width="1.2"/>
+<text x="568.7" y="1300.0" font-size="16" font-weight="700" fill="#15803D">How checked</text>
+<text x="568.7" y="1322.0" font-size="14" font-weight="400" fill="#4A5568">What was tested</text>
+<rect x="737.3" y="1275.0" width="170.7" height="64.0" rx="10" fill="#EAF7EF" stroke="#BFE3CC" stroke-width="1.2"/>
+<text x="749.3" y="1300.0" font-size="16" font-weight="700" fill="#15803D">Not checked</text>
+<text x="749.3" y="1322.0" font-size="14" font-weight="400" fill="#4A5568">Stated plainly</text>
+<rect x="32.0" y="1253.0" width="250.0" height="76.0" rx="12" fill="#FFF3EE" stroke="#F6D5C8" stroke-width="1.2"/>
+<text x="49.0" y="1285.0" font-size="16" font-weight="500" fill="#7C2D12">“I can’t tell what changed</text>
+<text x="49.0" y="1309.0" font-size="16" font-weight="500" fill="#7C2D12">or if it was tested.”</text>
+<path d="M287 1291.0H300" stroke="#E8A58C" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M342 1291.0H353" stroke="#9DB0F5" stroke-width="2"/>
+<circle cx="322" cy="1291.0" r="18" fill="#15803D" stroke="#F6F7FB" stroke-width="4"/>
+<text x="322.0" y="1297.0" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<!-- Red lines R-1 to R-3 -->
+<rect x="32" y="1383.0" width="896" height="202.0" rx="18" fill="#FDEEEE" stroke="#F3C9C9" stroke-width="1.5"/>
+<g transform="translate(54.0,1400.0) scale(1.1)" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+<text x="90.0" y="1420.0" font-size="20" font-weight="700" fill="#B91C1C">Three red lines, at every step</text>
+<text x="54.0" y="1448.0" font-size="15" font-weight="400" fill="#7F1D1D">Worried the AI might cause damage? These rules hold for every task, big or small.</text>
+<rect x="54.0" y="1465.0" width="276.0" height="70.0" rx="12" fill="#FFFFFF" stroke="#F3C9C9" stroke-width="1.2"/>
+<g transform="translate(70.0,1488.0) scale(1.0)" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></g>
+<text x="106.0" y="1495.0" font-size="16" font-weight="600" fill="#172033">Never leak</text>
+<text x="106.0" y="1517.0" font-size="16" font-weight="600" fill="#172033">passwords or keys</text>
+<rect x="342.0" y="1465.0" width="276.0" height="70.0" rx="12" fill="#FFFFFF" stroke="#F3C9C9" stroke-width="1.2"/>
+<g transform="translate(358.0,1488.0) scale(1.0)" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="394.0" y="1495.0" font-size="16" font-weight="600" fill="#172033">Back up real data</text>
+<text x="394.0" y="1517.0" font-size="16" font-weight="600" fill="#172033">before risky changes</text>
+<rect x="630.0" y="1465.0" width="276.0" height="70.0" rx="12" fill="#FFFFFF" stroke="#F3C9C9" stroke-width="1.2"/>
+<g transform="translate(646.0,1488.0) scale(1.0)" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM9 5.5H6v15h12v-15h-3"/><path d="M9 13.5l2 2 4-4"/></g>
+<text x="682.0" y="1506.0" font-size="16" font-weight="600" fill="#172033">Never fake a test result</text>
+<text x="54.0" y="1565.0" font-size="16" font-weight="500" fill="#7F1D1D">It also asks first before spending money, publishing, or doing anything irreversible.</text>
+<!-- More benefits -->
+<text x="32.0" y="1629.0" font-size="20" font-weight="700" fill="#172033">A few more headaches handled</text>
+<rect x="32.0" y="1647.0" width="290.7" height="178.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.2"/>
+<rect x="50.0" y="1665.0" width="36.0" height="36.0" rx="10" fill="#EDF1FF"/>
+<g transform="translate(56.0,1671.0) scale(1.0)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></g>
+<text x="96.0" y="1689.0" font-size="17" font-weight="700" fill="#172033">Talks your way</text>
+<text x="50.0" y="1731.0" font-size="15" font-weight="500" fill="#B4441F">“Too much jargon.”</text>
+<text x="50.0" y="1759.0" font-size="15" font-weight="400" fill="#4A5568">More guidance for beginners,</text>
+<text x="50.0" y="1781.0" font-size="15" font-weight="400" fill="#4A5568">brief for experts. Adapts on its</text>
+<text x="50.0" y="1803.0" font-size="15" font-weight="400" fill="#4A5568">own.</text>
+<rect x="334.7" y="1647.0" width="290.7" height="178.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.2"/>
+<rect x="352.7" y="1665.0" width="36.0" height="36.0" rx="10" fill="#EDF1FF"/>
+<g transform="translate(358.7,1671.0) scale(1.0)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l9-11h-6.5z"/></g>
+<text x="398.7" y="1689.0" font-size="17" font-weight="700" fill="#172033">Fast and light</text>
+<text x="352.7" y="1731.0" font-size="15" font-weight="500" fill="#B4441F">“Slower and bigger every week.”</text>
+<text x="352.7" y="1759.0" font-size="15" font-weight="400" fill="#4A5568">Watches speed and size as it</text>
+<text x="352.7" y="1781.0" font-size="15" font-weight="400" fill="#4A5568">codes. Tunes with real</text>
+<text x="352.7" y="1803.0" font-size="15" font-weight="400" fill="#4A5568">measurements.</text>
+<rect x="637.3" y="1647.0" width="290.7" height="178.0" rx="14" fill="#FFFFFF" stroke="#E1E5EE" stroke-width="1.2"/>
+<rect x="655.3" y="1665.0" width="36.0" height="36.0" rx="10" fill="#EDF1FF"/>
+<g transform="translate(661.3,1671.0) scale(1.0)" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M15 7.5h2v3M9 16.5H7v-3"/></g>
+<text x="701.3" y="1689.0" font-size="17" font-weight="700" fill="#172033">Works across tools</text>
+<text x="655.3" y="1731.0" font-size="15" font-weight="500" fill="#B4441F">“Stuck with one AI tool.”</text>
+<text x="655.3" y="1759.0" font-size="15" font-weight="400" fill="#4A5568">Works with Claude Code, Codex,</text>
+<text x="655.3" y="1781.0" font-size="15" font-weight="400" fill="#4A5568">Grok Build, and other popular</text>
+<text x="655.3" y="1803.0" font-size="15" font-weight="400" fill="#4A5568">coding agents.</text>
+<text x="480.0" y="1859.0" font-size="14" font-weight="400" fill="#6B7689" text-anchor="middle">Typical path for building and fixing. When you only ask or discuss, it looks but changes nothing.</text>
+</svg>

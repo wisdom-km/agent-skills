@@ -6,6 +6,12 @@ General-purpose engineering skills for coding agents. Install once, then just de
 
 Works with Claude Code, Codex, Grok Build, and other agents that support Agent Skills.
 
+## How it works
+
+![How WKM Agent Skills works: you ask in plain words; the agent understands the request, judges the risk, picks an approach, builds in small steps, verifies and reviews the result, and reports honestly. Three red lines apply at every step.](docs/assets/how-it-works.svg)
+
+The three [red lines](skills/project-essentials/MANDATORY.md) apply at every step: no leaked secrets, no irreversible change to real data without a backup, and no invented results. The diagram shows the typical path for building and fixing; for questions, discussion, or a review on its own, the agent stays read-only. If it does not start on its own in your setup, see [Automatic start](#automatic-start).
+
 ## Install
 
 **Claude Code**
