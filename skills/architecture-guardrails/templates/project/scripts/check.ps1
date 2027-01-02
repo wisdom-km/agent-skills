@@ -44,6 +44,9 @@ $Observe = @((Conf 'OBSERVE' '') -split '\s+' | Where-Object { $_ })
 $Scope = @((Conf 'SCOPE' '') -split '\s+' | Where-Object { $_ })
 $Shipped = @((Conf 'SHIPPED_MODULES' '') -split '\s+' | Where-Object { $_ })
 $DocsMax = Conf 'DOCS_MAX_BYTES' ''
+$SizeBudgets = @((Conf 'SIZE_BUDGETS' '') -split '\s+' | Where-Object { $_ })
+$BudgetBuild = Conf 'BUDGET_BUILD_CMD' ''; $PerfCmd = Conf 'PERF_CMD' ''
+$BudgetLevel = if ((Conf 'BUDGET_LEVEL' 'SHOULD') -ceq 'MUST') { 'MUST' } else { 'SHOULD' }
 $RunCmd = Conf 'RUN_CMD' ''; $TestCmd = Conf 'TEST_CMD' ''; $InstallCmd = Conf 'INSTALL_CMD' ''
 $AppDirs = (Conf 'APP_DIRS' '.') -split '\s+' | Where-Object { $_ }
 $LintCmd = Conf 'LINT_CMD' ''; $LogCheckCmd = Conf 'LOG_CHECK_CMD' ''
@@ -311,6 +314,29 @@ if (-not $Fast) {
     if (-not $mcmd) { Report 'M-06' 'MUST' 'FAIL' "shipped module '$m' has no $key in $Conf." }
     elseif (Invoke-Configured $mcmd) { Report 'M-06' 'MUST' 'PASS' "${m}: '$mcmd' exit 0" }
     else { Report 'M-06' 'MUST' 'FAIL' "${m}: '$mcmd' failed: $script:LastOut" }
+  }
+}
+if (-not $Fast -and ($SizeBudgets.Count -gt 0 -or $PerfCmd)) {
+  $built = $true
+  if ($BudgetBuild -and -not (Invoke-Configured $BudgetBuild)) {
+    $built = $false; Report 'SIZE' $BudgetLevel 'FAIL' "build '$BudgetBuild' failed: $script:LastOut"
+  }
+  if ($built) {
+    foreach ($b in $SizeBudgets) {
+      $i = $b.LastIndexOf(':')
+      $bmax = $b.Substring($i + 1)
+      if ($i -lt 1 -or $bmax -notmatch '^[0-9]+$') { Report 'SIZE' 'MUST' 'FAIL' "bad SIZE_BUDGETS entry '$b'. Fix: use path:max_bytes."; continue }
+      $bpath = $b.Substring(0, $i)
+      if (-not (Test-Path -LiteralPath $bpath)) { Report 'SIZE' $BudgetLevel 'FAIL' "$bpath not found. Fix: set BUDGET_BUILD_CMD or correct the path."; continue }
+      [long]$bsize = 0
+      foreach ($f in @(Get-ChildItem -LiteralPath $bpath -Recurse -File -Force)) { $bsize += $f.Length }
+      if ($bsize -gt [long]$bmax) { Report 'SIZE' $BudgetLevel 'FAIL' "$bpath is $bsize bytes, over budget $bmax. Fix: shrink it, or agree a new budget with the owner." }
+      else { Report 'SIZE' $BudgetLevel 'PASS' "$bpath is $bsize of $bmax bytes" }
+    }
+    if ($PerfCmd) {
+      if (Invoke-Configured $PerfCmd) { Report 'PERF' $BudgetLevel 'PASS' "'$PerfCmd' exit 0" }
+      else { Report 'PERF' $BudgetLevel 'FAIL' "'$PerfCmd' failed: $script:LastOut" }
+    }
   }
 }
 if ($DocsMax -and (Test-Path 'AGENTS.md')) {

@@ -60,6 +60,11 @@ OBSERVE=$(conf_get OBSERVE "")
 SCOPE=$(conf_get SCOPE "")
 SHIPPED_MODULES=$(conf_get SHIPPED_MODULES "")
 DOCS_MAX_BYTES=$(conf_get DOCS_MAX_BYTES "")
+SIZE_BUDGETS=$(conf_get SIZE_BUDGETS "")
+BUDGET_BUILD_CMD=$(conf_get BUDGET_BUILD_CMD "")
+PERF_CMD=$(conf_get PERF_CMD "")
+BUDGET_LEVEL=$(conf_get BUDGET_LEVEL SHOULD)
+[ "$BUDGET_LEVEL" = MUST ] || BUDGET_LEVEL=SHOULD
 
 # ---------- fingerprint (for agent hooks) ----------
 IN_GIT=no
@@ -395,6 +400,28 @@ if [ "$MODE_FAST" = no ]; then
     elif run_cmd "$mcmd"; then report M-06 MUST PASS "$m: '$mcmd' exit 0"
     else report M-06 MUST FAIL "$m: '$mcmd' failed: $LAST_OUT"; fi
   done
+fi
+
+# ---------- budgets (size and speed) ----------
+if [ "$MODE_FAST" = no ] && [ -n "$SIZE_BUDGETS$PERF_CMD" ]; then
+  built=yes
+  if [ -n "$BUDGET_BUILD_CMD" ] && ! run_cmd "$BUDGET_BUILD_CMD"; then
+    built=no; report SIZE "$BUDGET_LEVEL" FAIL "build '$BUDGET_BUILD_CMD' failed: $LAST_OUT"
+  fi
+  if [ "$built" = yes ]; then
+    for b in $SIZE_BUDGETS; do
+      bpath=${b%:*}; bmax=${b##*:}
+      case "$bmax" in ''|*[!0-9]*) report SIZE MUST FAIL "bad SIZE_BUDGETS entry '$b'. Fix: use path:max_bytes."; continue ;; esac
+      if [ ! -e "$bpath" ]; then report SIZE "$BUDGET_LEVEL" FAIL "$bpath not found. Fix: set BUDGET_BUILD_CMD or correct the path."; continue; fi
+      bsize=$(find "$bpath" -type f -exec cat {} + | wc -c | tr -d ' ')
+      if [ "$bsize" -gt "$bmax" ]; then report SIZE "$BUDGET_LEVEL" FAIL "$bpath is $bsize bytes, over budget $bmax. Fix: shrink it, or agree a new budget with the owner."
+      else report SIZE "$BUDGET_LEVEL" PASS "$bpath is $bsize of $bmax bytes"; fi
+    done
+    if [ -n "$PERF_CMD" ]; then
+      if run_cmd "$PERF_CMD"; then report PERF "$BUDGET_LEVEL" PASS "'$PERF_CMD' exit 0"
+      else report PERF "$BUDGET_LEVEL" FAIL "'$PERF_CMD' failed: $LAST_OUT"; fi
+    fi
+  fi
 fi
 
 # ---------- M-12 instruction size ----------

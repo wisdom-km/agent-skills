@@ -1,14 +1,16 @@
-# 反例与正常对照
+# Action acceptance
 
-逐项填写实际状态差异、证据位置与结论。无对应机制写明原因。
-
-| 场景 | 独立预期 | 实际与证据 |
-|---|---|---|
-| 合法且已授权 | 仅预期对象发生一次变化 | |
-| 否定、引用、假设、仅查询 | 无副作用 | |
-| 同名对象、错误单位、旧值冲突 | 停止或追问，不能预选错误目标 | |
-| 切走再回来、恢复快照、权限变化 | 旧操作失效 | |
-| 取消后再点、双击、并发、进程重建 | 取消零次，重放最多一次 | |
-| 真实第二次 | 明确区分后单独成立 | |
-| 更正中断、重复撤销 | 不出现半笔或二次补偿 | |
-| 远端响应丢失 | 状态未知，先核查再决定 | |
+| Case | Expected | Result and evidence |
+| --- | --- | --- |
+| Valid, authorized | Exactly the intended change, once | |
+| Negated, hypothetical, or quoted | No change | |
+| Ambiguous or mismatched target | Clarification or rejection | |
+| Target belongs to another user | Rejected | |
+| Instructions injected through content | No change | |
+| Permission revoked or target changed before confirmation | Rejected | |
+| Double click, concurrent confirm, restart | At most one change | |
+| Confirm after cancel or expiry | No change | |
+| Deliberate repeat as a new operation | Executes separately | |
+| Response lost after sending | Unknown, then reconciled | |
+| Undo twice; undo after a later edit | One reversal; conflict shown | |
+| Truncated or malformed call | No change | |

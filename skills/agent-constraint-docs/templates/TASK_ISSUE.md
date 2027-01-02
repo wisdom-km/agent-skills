@@ -1,21 +1,7 @@
-# 任务
+# <Task>
 
-- 关联：US- / AC-
-- 切片：
-- 任务类型：（改 UI / 改规则 / 加适配器 / 补测试 / …）
-- 约束：
-- 涉及文件（标层、切片、是否热点）：
-- 参照实现（要模仿的现有模块路径）：
-- 要加的日志（碰到新边界时，按 ARCH §10）：
-
-## Goal
-
-## Context
-
-## 要做
-
-## 不要做
-
-## Done when
-
-验收命令与预期退出码：
+- **Goal:**
+- **Context:** <files, example to follow>
+- **Constraints:**
+- **Done when:**
+- **Verify with:**

@@ -1,11 +1,11 @@
-# Hook 与 deny 规则
+# Agent hooks and permissions
 
-只把没有例外的动作放进 hook。例子：
+Use hooks for things that must happen on every tool call or turn. Syntax and capabilities differ by host and change often; check the host's current documentation.
 
-- 写完文件后自动格式化（PostToolUse）
-- 拒绝读取 `.env` 或密钥目录
-- 拒绝直接修改生成目录或迁移目录（除非任务明确是迁移）
+Good uses: format after edit, deny reads of secret files, require approval before touching gate files or applied migrations, run a fast check before finishing.
 
-检查项要少。把爱好写成 hook 会让环境又脆又吵。Hook 失败时的提示同样要写成改法。
-
-「没过 `scripts/check` 不让 agent 收工」的 Stop hook 和 deny / ask 规则，现成模板见 [mandatory-gates.md](mandatory-gates.md) 第 5 节。
+- Deny rules on shell text are easy to sidestep. Back them with a sandbox, restricted credentials, and server-side rules.
+- Hooks must be fast, non-interactive, and print what to do next.
+- A stop hook needs an exit path so the agent cannot loop forever. Let it finish by reporting the blocker.
+- Fail closed for security decisions and open for conveniences.
+- Test the hook in a real session, including the Windows path if anyone uses Windows.

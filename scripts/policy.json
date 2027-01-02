@@ -6,10 +6,7 @@
     "code-changes",
     "plain-chinese"
   ],
-  "strict": [
-    "skill-orchestrator",
-    "project-essentials"
-  ],
+  "strict": "all",
   "max_description": 260,
   "max_lines": 160,
   "max_bytes": 10000,
@@ -18,12 +15,15 @@
     "MANDATORY.md"
   ],
   "english_only": [
-    "skills/(skill-orchestrator|project-essentials)/.*\\.md$",
+    "skills/",
     "(NAVIGATION|AGENTS)\\.md$",
-    "docs/"
+    "docs/",
+    "scripts/",
+    "hooks/"
   ],
   "english_exempt": [
     "skills/stitch-ui/",
-    "docs/approvals.md"
+    "docs/approvals.md",
+    "skills/architecture-guardrails/templates/project/scripts/check"
   ]
 }

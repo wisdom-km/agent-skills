@@ -1,8 +1,12 @@
-# 演练记录
+# Recovery drill report
 
-产品版本、目标与隔离方式、运行环境、实际恢复策略、起止时间：
+- **Date, version, environment:**
+- **Measured data loss and recovery time:**
 
-| 用例 | 注入点证据 | 启动中 | 就绪后 | 主数据与附件 | 其他空间 | 结论 |
-|---|---|---|---|---|---|---|
+| Scenario | Method | Expected | Observed | Result | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
 
-补充恢复材料保留情况、重试与回读、环境清理证据、已知差异、未演练项和人工处理步骤。
+## Gaps and owners
+
+## Not tested

@@ -1,55 +1,53 @@
 ---
 name: data-recovery-drill
-description: >-
-  Rehearse interrupted restore, corruption and storage exhaustion on disposable copies. 中断恢复演练。用于演练恢复、迁移替换、损坏输入、断点恢复、空间耗尽和隔离核验。只咨询备份策略或普通文件复制时不执行故障注入。
+description: "Use to prove backups, restores, or migrations actually work: run a restore drill, inject corruption or interruption on disposable copies, and verify recovered data is complete and consistent."
 ---
-# 数据恢复演练
+# Data recovery drill
 
-> **强制门禁**（本 skill 受 `project-essentials` 的 MANDATORY.md 约束）
-> 1. 开始前确认档位（原型 / 曳光弹 / 长期）和条件：[D] 存真实用户数据，[P] 别人能访问。档位不明先问；问不了按曳光弹。
-> 2. 按 [MANDATORY](../project-essentials/MANDATORY.md) 第 4、6 节判定项目当前关口。接手或开工看 G0、实现修复看 G1、合入看 G2、发布看 G3。证据和门禁结论分列，不自行新增关口。
-> 3. 任一 MUST 是 FAIL 就停下，报告「未满足：M-xx」和补法，不说「完成」。豁免只认用户原话，记进 `docs/WAIVERS.md`；红线 R-1 到 R-3 不可豁免。
-> 4. 没装 `project-essentials` 时，按项目 `AGENTS.md` 的「强制项」执行；两者都没有，先建立 MUST 清单再继续。
+> Gates and red lines: [MANDATORY.md](../project-essentials/MANDATORY.md). Reply in the user's language; write project docs in the project's language.
 
-## 门口
+A backup is proven when restored data has been checked in a working application.
 
-用于演练恢复、迁移替换、损坏输入、断点恢复、空间耗尽和隔离核验。只咨询备份策略或普通文件复制时不执行故障注入。 仅为设计或评审时不自动获取外部权限。术语及记录方式见 [五条检查](../../docs/five-checks.md)。
+## Safety first
 
-### 借口本
+- Inject faults only in an isolated, disposable environment. Confirm the target's identity (path, host, database name, credentials) before each destructive step.
+- Disable outbound effects: sync, webhooks, email, payments, scheduled jobs.
+- If isolation cannot be shown, stop at a written plan and read-only checks.
+- A passed drill does not authorize a restore over production.
 
-| 机器人爱说 | 必须这样回 |
-| --- | --- |
-| 文件能解压就是恢复成功 | 比对业务内容、关联、附件和独立空间，重开后再写再读。 |
-| 进程重启等于断电 | 分开描述执行的故障和无法覆盖的风险。 |
-| 主记录一致就行 | 查关联附件、嵌套数据、缓存和邻居空间。 |
+## 1. Scope
 
-### 警报清单
+Decide what is being proven and against which objectives: acceptable data loss (RPO) and recovery time (RTO). Pick the scenarios that match the real risks. A small app may need only a round trip and one corrupted file. See [templates/RECOVERY_TEST_PLAN.md](templates/RECOVERY_TEST_PLAN.md).
 
-| 看见 | 停，然后 |
-| --- | --- |
-| 密钥在仓库或日志里 | 先移出，按泄露处理。这是红线 R-1。提示词、正文、思维链都不进日志。 |
-| 没有备份，却要对真实用户数据删除、覆盖或改结构 | 只做可逆的部分。这是红线 R-2。模型输出不能直接改真实数据。 |
-| 没有真实命令输出，却要写 PASS 或「做完了」 | 没有证据就写 FAIL。这是红线 R-3。 |
-| 目标身份不明或与生产共享写入路径 | 仅给演练方案，不执行中断或写满。 |
-| 回滚失败、空间污染或保护副本异常 | 隔离现场，保留日志和最后有效副本，停止下一步。 |
+## 2. Prepare distinguishable data
 
-## 1. 先证明可以安全失败
+Create state A, back it up, then change to state B: edit, add, and delete records and attachments. Keep an unrelated tenant or dataset C that must stay untouched. Write the expected outcome down independently of the backup code ([templates/DATA_ORACLE.md](templates/DATA_ORACLE.md)). Synthetic data in production shape is best; copies of production data need the same protection as production.
 
-读恢复契约、存储拓扑和已有操作规程。按[计划](templates/RECOVERY_TEST_PLAN.md)列明替换、合并或增量语义及提交点。只在获准、可销毁的隔离目标操作。核实进程、设备、挂载点、租户、外部同步和凭证。禁用真实副作用。无可信隔离则只做设计和无损检查。参见 [故障边界](references/faults.md)。
+## 3. Restore through the real path
 
-## 2. 建立可区分的原始数据
+Follow the documented procedure, with the documented credentials and keys. Note every undocumented step and manual workaround. Time it.
 
-建立旧样本 A，变更记录、增删关联和同名不同内容的附件生成 B。另设不可改变的空间 C。保存独立只读副本、文件摘要、逻辑快照和恢复工具版本。按[预期表](templates/DATA_ORACLE.md)预先算出每一步允许出现的状态。
+## 4. Compare
 
-## 3. 先走正常路径，再中断
+Check content and relationships, not only that files open ([references/compare.md](references/compare.md)). Then use the application: read, write, restart.
 
-1. 用产品真实入口导出、选取、恢复 A、重复 A、恢复 B。确认附件确实从副本读回，不能只看缓存。
-2. 在不同副本上分别验证错误格式、内容损坏、不支持的版本。校验失败时当前状态必须不变。
-3. 按提交点分别中断。核实中断真的落在目标窗口。重启后区分恢复中和允许业务读写两个时点。安全模拟空间耗尽与回滚再次失败。不能实施的情形写明限制。
-4. 每轮检查[一致性](references/compare.md)和空间 C。清除故障条件后，验证能新增、重新导出、再次回读。若结果异常停止覆盖和清理，保留现场。
+## 5. Inject faults
 
-## 4. 恢复演练环境
+Choose from [references/faults.md](references/faults.md). For each, the result must be one of the allowed outcomes, never a silent mix.
 
-只撤销本轮建立的限额、模拟故障及路由，核对资源状态。验证没有误删有效日志、快照或旁路文件。按[演练报告](templates/RECOVERY_REPORT.md)列出已测、未测和证据。演练通过不构成在真实数据上恢复的授权。
+If a supposedly impossible state appears, or C changed, stop and preserve the evidence.
 
-交付时按 [导航](../../NAVIGATION.md) 在使用方项目记录实际使用和证据，未执行的操作不能标通过。
+## 6. Clean up and report
+
+Remove drill resources and any copied sensitive data. Report what was tested, how, measured recovery point and time, gaps, and what was not tested ([templates/RECOVERY_REPORT.md](templates/RECOVERY_REPORT.md)). Turn the cheapest valuable check into an automated test.
+
+## Done when
+
+Each scenario in scope has an observed result with evidence, and untested scenarios are listed.
+
+## Pitfalls
+
+- Restoring onto the machine that still has the original files or caches.
+- Verifying row counts only.
+- Backups that share credentials or storage with production.
+- Describing a process kill as a power-loss test.

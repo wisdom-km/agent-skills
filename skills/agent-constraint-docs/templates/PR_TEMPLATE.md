@@ -1,55 +1,17 @@
-# PR
+## What and why
 
-## 改了什么、为什么
+## Evidence
 
-关联 US- / AC-。
+- Commit:
+- `<command>` exit <code>
+- Verified in the running product:
 
-## 现状理解或计划链接
+## Risk
 
-三行说清现有机制，或链接到 exec plan。
+<low|standard|high>. <Gate report for high risk, or the items this change touches.>
 
-## 切片与热点文件
+## Size and speed
 
-## 测试证据
+<Delta against budgets, or "no expected impact".>
 
-- 精确 head（完整 SHA）：
-- 环境（要声称某系统通过，就必须在该系统上跑）：
-- 命令：
-- 事实：通过 / 失败 / 被阻断 / 未核实（被阻断写原因。门禁状态仍按 MANDATORY，被阻断和未核实都不能是 PASS、WAIVED 或 N/A）
-- 结果 / 退出码：
-- 这条证据是真人操作，还是样例文字 / CLI 代答：
-- 证据目录：`docs/evidence/<本PR>/`
-- 若复用旧证据：基线 head 和理由
-
-## 日志
-
-- 新边界加了哪些日志（事件名）：无新边界 / `_`
-- ARCH §10 事件表已更新：是 / 不需要
-- 必要时贴一条带 request_id 的日志行（不含密钥和个人数据）：
-
-## 门禁 G2（合入前）
-
-档位：_ · [D] 是 / 否 · [P] 是 / 否。规则见 `project-essentials` 的 MANDATORY.md 第 6 节。
-
-| 编号 | 级别 | 状态 | 证据 |
-| --- | --- | --- | --- |
-| M-__ | MUST / SHOULD | PASS / FAIL / WAIVED / N/A | 命令和退出码、提交号、CI 链接；WAIVED 写 W-___ |
-
-结论：满足 / 未满足（M-__）。任一 MUST 是 FAIL，本 PR 不合入。
-
-## Agent 工作记录（若由 agent 实现）
-
-读了哪些规格；关键决定；踩过的坑。
-
-## 自审
-
-| 规则 ID | 遵守 / 违反 | 文件:行 |
-| --- | --- | --- |
-| （只列本次碰到的） | | |
-| 审查所对照的规则 | 默认分支上的已有规则 / 另附单独批准的规则变更 | |
-
-## 未验证项与风险
-
-## 架构交接说明（改 UI 时）
-
-必须原样引用 RULES 里规定的那句话。core 是否未改；seam 是否够用；core 测试结果。
+## Not verified

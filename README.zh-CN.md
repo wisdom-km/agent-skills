@@ -79,6 +79,9 @@ For any software task, load the `skill-orchestrator` skill first and follow it.
 | [`project-essentials`](skills/project-essentials/SKILL.md) | 核心 | 工程基础项、门禁、豁免和发布检查 |
 | [`architecture-guardrails`](skills/architecture-guardrails/SKILL.md) | 核心 | 把规则变成类型约束、lint、CI、hook 和预算 |
 | [`debug-with-logs`](skills/debug-with-logs/SKILL.md) | 核心 | 通用排障方法和日志规范 |
+| [`runtime-verification`](skills/runtime-verification/SKILL.md) | 核心 | 为项目生成并运行真实验证流程 |
+| [`independent-code-review`](skills/independent-code-review/SKILL.md) | 核心 | 独立代码审查 |
+| [`optimize-speed-and-size`](skills/optimize-speed-and-size/SKILL.md) | 核心 | 用实测数据优化速度、安装包和导出体积 |
 | [`llm-chat-harness`](skills/llm-chat-harness/SKILL.md) | 专项 | 开发由大模型驱动的功能 |
 | [`ai-action-safety`](skills/ai-action-safety/SKILL.md) | 专项 | 让模型安全地修改业务状态 |
 | [`real-model-evaluation`](skills/real-model-evaluation/SKILL.md) | 专项 | 评测真实模型的表现 |
@@ -86,7 +89,7 @@ For any software task, load the `skill-orchestrator` skill first and follow it.
 | [`data-recovery-drill`](skills/data-recovery-drill/SKILL.md) | 专项 | 演练数据损坏、中断和迁移后的恢复 |
 | [`stitch-ui`](skills/stitch-ui/SKILL.md) | 专项 | 按 Google Stitch 设计稿实现界面（按需） |
 
-另外还有接手旧代码、重构与迁移、接口与数据设计、界面质量、并行协作和发布等任务手册。详见 [NAVIGATION.md](NAVIGATION.md)。
+另外还有接手旧代码、重构与迁移、接口与数据设计、界面质量、并行协作和发布等任务手册，以及常见陷阱索引和各平台要点。详见 [NAVIGATION.md](NAVIGATION.md)。
 
 ## 它怎么做事
 

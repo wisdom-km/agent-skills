@@ -43,11 +43,11 @@ For low risk, stop reading here and do the work.
 | Fix something broken | `debug-with-logs` |
 | Understand or take over unfamiliar code | [takeover](playbooks/takeover.md) |
 | Restructure, upgrade, or migrate | [refactor and migrate](playbooks/refactor-migrate.md) |
-| Make it faster or smaller | measure a baseline, fix the largest cost, measure again |
+| Make it faster or smaller | `optimize-speed-and-size` |
 | Design an API, schema, or file format | [interfaces and data](playbooks/interfaces-data.md) |
 | Build or improve UI | [UI quality](playbooks/ui-quality.md); `stitch-ui` only with a Stitch design |
-| Review a change | `vibe-coding-loop` (independent review) |
-| Prove the app really works | `vibe-coding-loop` (verification) |
+| Review a change | `independent-code-review` |
+| Prove the app really works | `runtime-verification` |
 | Split work across agents or hand off | [parallel work and handoff](playbooks/parallel-handoff.md) |
 | Ship | [release](playbooks/release.md) |
 | Write project rules or docs | `agent-constraint-docs` |
@@ -62,6 +62,11 @@ Add a specialist only when its condition is true:
 | Quality of live model behavior must be measured | `real-model-evaluation` |
 | An agent runs unattended on events or schedules | `always-on-agents` |
 | Recovery after failure or migration must be proven | `data-recovery-drill` |
+
+Before editing on a standard or high risk change, open the matching entries:
+
+- Pitfalls triggered by this kind of change: [pitfalls index](pitfalls/README.md).
+- Platform notes: [web](platforms/web.md), [mobile and desktop](platforms/mobile-desktop.md), [backend](platforms/backend.md), [CLI and libraries](platforms/cli-library.md).
 
 Choose by what the work actually affects, not by keywords. Load the minimum for this step. The full list is in [SKILL_CATALOG.json](SKILL_CATALOG.json). If a skill is not installed, apply the same intent with what you have and mention the gap only if it matters.
 

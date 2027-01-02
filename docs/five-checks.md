@@ -8,7 +8,7 @@ Habits borrowed in spirit from [addyosmani/agent-skills](https://github.com/addy
 | Red flags | Red lines R-1 to R-3 in `skill-orchestrator` and [MANDATORY.md](../skills/project-essentials/MANDATORY.md); skill-specific stop conditions in each skill |
 | Travel light | `SKILL.md` holds decisions and the definition of done; detail sits in reference files |
 | Routing quiz | `evals/routing.json` in the repository, checked by `scripts/validate.py` |
-| Three reviewers | Correctness, safety, and "is the architecture intact?" before merging |
+| Three reviewers | Correctness, safety, and "is the architecture intact?" before merging, in `independent-code-review` |
 
 `stitch-ui` is frozen and still uses the original layout: an excuse table and five stop lines at the top. Read the left column as the temptation and do what the right column says. Its first three stop lines are R-1, R-2, and R-3.
 
