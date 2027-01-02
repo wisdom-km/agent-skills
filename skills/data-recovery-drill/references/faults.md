@@ -1,13 +1,15 @@
-# 怎样在不碰真实数据的前提下制造失败
+# Fault scenarios
 
-先核实目标独立可销毁，备份不在被测卷内，无共享身份、真实同步、外发或生产任务。对目标标识做显式匹配，匹配不到就停。保留空间用于恢复和证据，不要填满主机或共享分区。
+| Scenario | Expected |
+| --- | --- |
+| Truncated, bit-flipped, or wrong-format backup | Rejected before current data is touched |
+| Missing attachment or missing encryption key | Clear error; current data intact |
+| Backup from a newer schema | Rejected with an explanation |
+| Backup from each supported older schema | Restored and migrated |
+| Interrupted before the commit point | Old state, or a resumable restore |
+| Interrupted after the commit point | New state, exactly once |
+| Storage full during restore or rollback | No loss of the last good copy |
+| Writes arriving during backup | A consistent snapshot |
+| Same restore run twice | Same result, no duplicates |
 
-| 注入窗口 | 刺激 | 观察 |
-|---|---|---|
-| 验证前 | 截断副本、改变单个附件字节、缺引用 | 拒绝，目标保持原状 |
-| 暂存过程中 | 限定临时卷配额或模拟写入异常 | 旧库可用，暂存文件可安全清理 |
-| 部分替换后、提交前 | 用同步断点确认已替换的部分与仍有效的回滚材料，再停止进程或重启独立设备 | 按预定恢复策略回滚或前滚，不开放混合状态 |
-| 回滚时 | 仅在另一个可丢弃副本使一次恢复写失败 | 保留恢复材料，停止写入，解除故障后再验证 |
-| 提交后、回执前 | 中断后重开 | 新状态只出现一次 |
-
-固定等待若干秒不能证明命中窗口。记录实际断点、已落盘证据、启动标识或容量读数。故障替身、局部卷写满、进程终止、系统重启与物理断电各自报告，不互相替代。
+Hit interruption points deterministically with a hook, breakpoint, or injected error rather than a guessed sleep. Use a size-limited volume or quota for storage exhaustion, never the host disk. Name the method used: simulated error, process kill, VM stop, or physical power cut.

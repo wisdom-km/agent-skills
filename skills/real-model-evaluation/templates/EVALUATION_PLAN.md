@@ -1,8 +1,12 @@
-# 评测前冻结
+# Evaluation plan
 
-- 任务、正常与拒绝样本数、盲题保管方、独立答案来源：
-- 提交 / 工具契约 / 提示版本 / 初始数据摘要：
-- 获准端点、外发字段、计费上限、最大请求数、截止时间、停止条件：
-- 请求配置、变更的唯一因素、运行顺序与重置办法：
-- 真实副作用隔离方式 / 禁止变化 / 裁判反例：
-- 预先约定的通过条件与未覆盖风险：
+- **Decision this informs:**
+- **Candidates (model, prompt version, parameters):**
+- **What is held constant:**
+- **Cases:** source, counts per category, split
+- **Grader and how it was checked:**
+- **Metrics and pass criteria:**
+- **Runs per case:**
+- **Approved provider, data, and spend limit:**
+- **Isolation of side effects:**
+- **Stop conditions:**

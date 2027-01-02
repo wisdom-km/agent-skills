@@ -1,148 +1,66 @@
 ---
 name: llm-chat-harness
-description: >-
-  Use when embedding an interactive AI chat assistant inside a mobile, web, or
-  desktop app, where the user talks to it face to face. Covers routing,
-  context injection, streaming, reply layout, and chat state. Workflows before
-  agents: a local instant path for plain acknowledgements, facts computed in
-  code, finish_reason before an empty body is treated as failure, and a client
-  layout engine instead of fill-in templates. Also when replies are slow, cut
-  off, or badly formatted, or the user says 应用内嵌AI助手, 给软件加AI对话,
-  AI回答太慢, AI回答截断, AI回复排版, 思考烧空正文, llm chat harness,
-  in-app assistant, chat UX.
+description: "Use to build or fix an LLM-powered feature in an application: chat assistant, extraction, summarization, classification, retrieval (RAG), or tool calling. Covers prompts, context, streaming, failures, and cost."
 ---
-# 应用内嵌对话助手
+# LLM-powered features
 
-> **强制门禁**（本 skill 受 `project-essentials` 的 MANDATORY.md 约束）
-> 1. 开始前确认档位（原型 / 曳光弹 / 长期）和条件：[D] 存真实用户数据，[P] 别人能访问。档位不明先问；问不了按曳光弹。
-> 2. 本 skill 的关口：G0 开工门（第 2 步把路由、上下文和日志边界写进决定记录之后、写对话功能代码之前）。到关口输出门禁表，每项只写 PASS（附证据）/ FAIL / WAIVED / N/A。
-> 3. 任一 MUST 是 FAIL 就停下，报告「未满足：M-xx」和补法，不说「完成」。豁免只认用户原话，记进 `docs/WAIVERS.md`；红线 R-1 到 R-3 不可豁免。
-> 4. 没装 `project-essentials` 时，按项目 `AGENTS.md` 的「强制项」执行；两者都没有，先建立 MUST 清单再继续。
+> Gates and red lines: [MANDATORY.md](../project-essentials/MANDATORY.md). Reply in the user's language; write project docs in the project's language.
 
-## 门口
+Put a model where judgment over language is needed, and keep everything else in ordinary code.
 
-步骤和交卷证据留在本文件。提示词骨架在 [references/prompt-blueprint.md](references/prompt-blueprint.md)，用到再打开。怎么用这五条，见 [`docs/five-checks.md`](../../docs/five-checks.md)。右列是要做的事。
+## 1. Decide what the model does
 
-### 借口本
+- If rules or a query can do it, do that. A fixed workflow of model calls is easier to control than an open-ended agent; use the simplest shape that works.
+- Split the job: code computes facts, counts, permissions, and dates; the model interprets, selects, and phrases.
+- Define what happens when the model is wrong, slow, or unavailable. The core task should degrade gracefully.
+- Write ten or so realistic examples with expected outcomes before tuning the prompt.
 
-| 机器人爱说 | 必须这样回 |
-| --- | --- |
-| 把整库和规则直接塞进一条 user prompt 让模型自己算 | 确定性统计、分类、时间分组全由代码从单一事实源预计算；规则放静态 system 吃前缀缓存，动态数据用 XML 放 user。 |
-| 用户回「好」「谢谢」也发给推理模型顺手答一下 | 零意图纯确认与确定性命令走 本地快通道，能用流程就不叫代理。 |
-| 用几句填空模板逼模型按固定格式说话 | 客户端先做好通用排版渲染（Bold 700、标题、逐行列表、有序列表、提示条），提示词给通用自适应排版原则和多项 Few-Shot。 |
-| 正文返回空或半截 JSON 就直接报错或把思考永久关掉 | 流式先捕 `finish_reason` 再判空 delta；按第 3 步判断能否重试；半截结构化输出只展正文、绝不执行半截动作、脏历史不回传。 |
-| 原生 App 的文字天然能长按复制，不用专门管 | Compose 等原生文本组件默认不可选中。气泡文本层用系统原生选区（`SelectionContainer`）支持长按划词与系统复制栏，流式结束后生效并隔离列表符号与非文本控件；不要在每条气泡下堆砌常驻「复制」文字按钮污染画面。 |
-| 对话页和业务页共用一个全局 busy，慢了等它转完就行 | 流式请求独立占锁、绑定协程取消并配停止按钮，绝不卡死主业务入口；兼容端拒收思考字段时按第 3 步处理。若省略字段会违反思考设置，说明不兼容并停止。 |
+## 2. Route requests
 
-### 警报清单
+A local fast path is fine for a few unambiguous inputs (exact commands, standalone pleasantries). Match exactly, check pending conversation state first, and never let keyword matching swallow real questions. If each new phrasing needs another rule, move interpretation to the model with tools.
 
-看见就停，并做右边的事。前三条是红线，全文在 MANDATORY.md。
+## 3. Context and prompts
 
-| 看见 | 停，然后 |
-| --- | --- |
-| 密钥在仓库或日志里 | 先移出，按泄露处理。这是红线 R-1。提示词、正文、思维链都不进日志。 |
-| 没有备份，却要对真实用户数据删除、覆盖或改结构 | 只做可逆的部分。这是红线 R-2。模型输出不能直接改真实数据。 |
-| 没有真实命令输出，却要写 PASS 或「做完了」 | 没有证据就写 FAIL。这是红线 R-3。 |
-| 无待办的独立寒暄或已能直接回答的确定性统计还要发给推理模型 | 先做第 1 步和第 2 步。能本地做完的不发网络。 |
-| 半截输出被拿去执行，或思考被永久关掉 | 只展示已读出的正文。先检查预算、偏好和副作用。脏历史不回传。 |
+- Give the smallest context that contains what is needed. Compute aggregates in code with the same functions the UI uses.
+- Keep stable instructions and tool definitions first so provider prompt caching applies; put per-request data last.
+- Delimit data from instructions. Mark retrieved and user-supplied content as untrusted.
+- State the goal, the constraints, and what to do when information is missing. A few varied examples beat rigid templates.
+- Keep prompts in versioned files, not scattered strings. See [references/prompt-blueprint.md](references/prompt-blueprint.md).
+- For retrieval and tools see [references/retrieval-and-tools.md](references/retrieval-and-tools.md).
 
-要在移动、Web 或桌面软件里做人面对面的对话助手时使用本 skill。它和 `always-on-agents` 成对：那一本管被事件或定时器叫醒、用户不在场的常驻 agent；这一本管用户就在屏幕前、一句一句问的助手。
+## 4. Treat output as untrusted
 
-**使用地图。** 维护步骤只在 [`NAVIGATION.md`](../../NAVIGATION.md)，这里不重复。
+- Prefer schema-constrained output and still validate it. Check business facts in code.
+- Never pass output directly into queries, shell, file paths, or raw HTML.
+- If output can change state or reach other people, apply `ai-action-safety`.
+- Enforce access control in code. Anything placed in the context can leak to the user.
 
-下面三种不用本 skill：
+## 5. Engineer the call
 
-- 用户不在场、靠事件或定时器叫醒：打开 `always-on-agents`。
-- 只是选一家模型或接一个补全接口，没有对话界面：本 skill 不选模型，也不写厂商名。
-- 编程助手自己的技能路由：那是技能库的抢答测验，不是应用里的对话框。
+- Keep provider keys on a server you control. Put the provider behind a narrow interface; keep model names in configuration.
+- Set timeouts, token limits, per-user rate limits, and a spend cap.
+- Check the finish reason. Handle empty output, refusal, truncation, malformed structure, rate limiting, and mid-stream disconnects.
+- Retry only transient failures, with backoff and a cap, and only when no side effect may have occurred.
+- Never execute a partial tool call. Keep failed or partial turns out of later history.
+- Make requests cancellable and drop responses that arrive after cancellation or after the user moved on.
 
-配套 skill：
-- 还没定档位和整体架构：先用 `architecture-from-idea`。产品闭环 5 问里的单一事实源，就是第 2 步要调用的那份函数。
-- 设计写进决定记录之后，写成给 AI 的文档：`agent-constraint-docs`。
-- 每一段实现、验证和合入：`vibe-coding-loop`，一个步骤一个任务。
-- 密钥不进提示词、不进日志：`architecture-guardrails`。
-- 跑起来答非所问或超时：`debug-with-logs`，按请求 ID 查耗时和 `finish_reason`，不查正文。
+## 6. Chat interfaces
 
-不要在本 skill 里写死模型名、推理档位或某家云服务。
+See [references/chat-ux.md](references/chat-ux.md). Skip it for features without a conversation UI.
 
-## 第 1 步：路由分级
+## 7. Observe and evaluate
 
-按任务分流，先看是否有有效的待办状态，再看输入。把策略和例外写进决定记录。
+- Log request id, model identifier, prompt version, latency per stage, token usage, finish reason, and outcome. Do not log prompt or response bodies by default.
+- Test the harness deterministically with recorded and fault-injected responses.
+- Measure quality on the real model with `real-model-evaluation` before launch and after changing model or prompt.
 
-| 类别 | 怎么走 |
-| --- | --- |
-| 无待办的独立寒暄、确定性命令 | 确切命中才走本地，无网络请求 |
-| 已明确的查询 | 本地按权限计算，按需组织回答 |
-| 开放表达、补充或多轮追问 | 让模型提出意图与参数，按授权和状态提供可用工具，程序核对事实 |
-| 涉及持久写入或外部副作用 | 先按 [AI 业务操作安全](../ai-action-safety/SKILL.md) 限制目标、验证和授权 |
+## Done when
 
-快通道只处理有限、无歧义的输入，不能按开头或包含词截走真实问题。“好”在上一轮为追问时可能是补充；查看可信对话状态，不能凭标点或肯定词代替写入授权。只读筛选可以继承，已取消、跨空间或过期的写入提案不继承。
+The feature handles the example set, each failure mode above has a tested behavior, cost is bounded, and model output cannot exceed the user's permissions.
 
-参数提取与事实核验分开。允许代码检查单位、时间与数值精度，不要为每种措辞堆整句意图库。无法自动完成时保留原输入，给出澄清或手动路径。只有可信业务回执才能说明完成。
+## Pitfalls
 
-做完判据：分别测独立寒暄、追问、否定和同义改述。需要比较真实服务时走 [真实模型评测](../real-model-evaluation/SKILL.md)。
-
-## 第 2 步：单一事实源上下文注入
-
-确定性统计、分类、时间分组全部由代码从核心层那一份函数预计算。界面、筛选和这里的摘要调用同一份。模型不重算，也不另写一套口径。
-
-- 规则放静态 `system`，好让前缀缓存命中。静态段里不放会变的记录。
-- 动态数据放 `user`，用 XML 包住：预计算事实、当前屏幕、干净历史、用户这一句。
-- 不把整库塞进一条 user prompt。
-
-骨架在 [references/prompt-blueprint.md](references/prompt-blueprint.md)。换项目时只替换尖括号里的说明，不把某份业务数据写进本技能。
-
-做完判据：决定记录里写了那份核心函数的模块路径；`system` 里没有本轮才会变的记录。然后跑 **G0 开工门**。任一 MUST 是 FAIL，不写对话功能代码。
-
-## 第 3 步：流式容错与截断防御
-
-1. 先定 token 预算，写进决定记录。
-2. 流式先捕获 `finish_reason`，再判断正文 delta 是不是空。
-3. 思考耗尽预算时，只有无副作用、仍获授权、配置允许且在总预算内的请求才可重试一次。不得擅改用户要求保留的思考设置。若执行状态未知，先查真实回执，不重新提交。
-4. 结构化输出只回来半截：解包，只展示已经能读的正文。绝不执行半截里的写动作。
-5. 失败、半截、空正文不放回下一轮历史。
-6. 请求绑定可取消上下文并提供「停止生成」按钮，取消时保留已输出内容并收口状态；对话加载锁与主业务拆开，不因慢思考锁死其他页面操作。对接多厂商兼容端时，仅在配置允许且无副作用时，兼容端明确拒绝扩展参数才考虑省略非标准扩展字段（如 `thinking`），不要只在 `enabled` / `disabled` 之间切换。
-
-做完判据：空正文、思考烧空、半截 JSON、用户中途停止、兼容端拒收思考字段五种路径各有测试或演练记录，演练里没有写动作发生。
-
-## 第 4 步：通用可读性排版引擎
-
-客户端先能渲染这些，再写提示词：真粗体 Bold（700）、标题、逐行无序列表、有序列表、提示条、分隔线。中文强调不用 SemiBold（600）。
-
-提示词给通用的自适应原则，再给多项 Few-Shot，示范「短的用段落、并列用逐行列表、步骤用有序、提醒用提示条」。不用几句填空模板逼每一句都长一样。
-
-防刷屏：一次回复默认不把全部记录摊成卡片墙。要展开时由用户再要，或只给计数加少数几条。
-
-做完判据：上面六种排版在客户端各有一处渲染；Few-Shot 在 `prompt-blueprint.md` 或项目自己的提示词文件里，不在填空模板里。
-
-## 第 5 步：聊天交互与状态卫生
-
-- 草稿、未发送的输入跨页留存，不随这一页销毁丢掉。输入框支持适度多行（例如最多 4 行）而非强锁单行，同时保留发送键直发。
-- 对话文字静默可复制（尤其原生移动端，文本组件默认不可选中）：用户气泡、流式结束后的 AI 正文与展开的思考区用原生选区（`SelectionContainer`）支持长按划词和系统悬浮复制栏；列表前缀符号（`•` / `1.`）用 `DisableSelection` 隔离防跨行断行，抬头、折叠钮、商品卡片放选区外；流式生成期间不挂选区，避开高频刷新打断手柄。**不要在每条气泡下面常驻外露「复制」文字按钮污染对话留白**（确需整条复制时收进长按菜单）。
-- 移动端：发送时收起软键盘并清掉焦点；桌面 / Web 端发送后保留输入框焦点，方便连续输入。
-- 移动端：程序把列表滚到底，不能因此把键盘收掉；只有手指真的在拖，才随手势收键盘。
-- 日志每个请求一行：脱敏请求号、阶段耗时、输入字数、输出字数、`finish_reason`。不记正文，不记思维链，不记密钥和提示词。这条并进 ARCH 日志表。保留天数和单日体积上限仍按 `project-essentials` 的 `essentials/errors.md`。
-
-做完判据：离开对话页再回来，草稿还在；用户消息与 AI 回复长按均可直接划词并唤起系统复制栏，气泡外无常驻「复制」按钮噪音；程序滚底之后键盘还在（移动端；若这一步本来不该收）；日志样例里没有正文。
-
-## 第 6 步：交接
-
-1. 用 `agent-constraint-docs`：把路由表、核心函数路径、token 预算、日志字段写进 ARCHITECTURE；提示词文件的位置写进同一节。
-2. 用 `vibe-coding-loop` 实现。推荐顺序：快通道 → 预计算摘要 → 流式和截断 → 排版 → 草稿与键盘。
-3. 「半截输出不能执行写动作」「日志不出现正文」能写成测试的，交给 `architecture-guardrails`。
-
-出处：[应用内嵌 AI 助手的 Harness 原则](https://github.com/wisdom-km/vibe-coding-knowledge-base/blob/main/lessons/10-应用内嵌AI助手的Harness原则.md)。本技能是跨项目的步骤，不是那篇笔记的复述。
-
-## 交付前自检
-
-- [ ] 无待办的简单应答可本地处理。有待办时按可信状态继续，单独的肯定词不构成写入授权
-- [ ] 统计、分类、时间分组来自核心层同一份函数，不在提示词里重算
-- [ ] 静态 `system` 与动态 XML `user` 分开；`system` 里没有本轮数据；`<history>` 不重复塞入当前问句
-- [ ] 先看 `finish_reason`；思考耗尽遵守第 3 步限制；半截输出只展示、不执行；脏历史不回传；仅按配置处理兼容端参数错误
-- [ ] 对话加载锁与主业务独立，支持「停止生成」并可取消底层请求
-- [ ] 客户端能渲染粗体、标题、两种列表、提示条、分隔线；用户与 AI 气泡流式结束后均支持原生划词复制且无常驻外露「复制」按钮噪音
-- [ ] 草稿跨页还在；程序滚底不收键盘（移动端）
-- [ ] 日志仅含脱敏请求号、阶段耗时、字数、`finish_reason`
-- [ ] 输出了 G0 门禁表；有 MUST 是 FAIL 时没有开始写对话功能代码
-- [ ] 门口五行警报没有被踩；红线没有写成豁免
-- [ ] 若这一步实际用了本 skill：本项目 `SKILL_MAP.md` 有状态、证据和下一步理由。只打开文件不算用过
+- Pasting the whole database into the prompt and asking the model to count.
+- Letting the prompt restate business rules that already exist in code.
+- Trusting a model-reported "confirmed" or "success".
+- Switching models on the strength of one impressive answer.

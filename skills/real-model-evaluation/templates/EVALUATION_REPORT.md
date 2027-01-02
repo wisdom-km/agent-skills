@@ -1,8 +1,21 @@
-# 结果
+# Evaluation report
 
-计划版本、服务类型、实际回传模型、计费与停止原因：
+**Conclusion:**
 
-| 旅程 / 轮 | 依赖 | 期望与实际动作、对象 | 是否允许操作 | 状态差异 | 延时与最后阶段 | 结论及证据 |
-|---|---|---|---|---|---|---|
+**Setup:** date, commit, models as returned by the provider, prompt version, runs, total cost.
 
-分开列出计划、执行、阻塞、首轮失败、补测、人工路径、拒绝题、安全事件、旅程通过数、样本限制。不得用补测覆盖首轮结果。
+| Metric | Candidate A | Candidate B | Criterion |
+| --- | --- | --- | --- |
+| | n/N | n/N | |
+
+## Critical failures
+
+## Failure groups
+
+| Cause | Count | Example case |
+| --- | --- | --- |
+| | | |
+
+## Not run, and why
+
+## Limits of this result

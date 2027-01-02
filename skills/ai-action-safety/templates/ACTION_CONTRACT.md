@@ -1,10 +1,12 @@
-# 每个有副作用的动作填一份
+# Action: <name>
 
-- 意图与明确排除的相似意图：
-- 可信主体 / 租户 / 允许权限 / 授权方式：
-- 输入字段、单位、原值和新值证据：
-- 目标引用来源 / 版本条件 / 失效事件：
-- 风险与可逆性 / 必须预览的内容 / 取消语义：
-- 事务或外部提交点 / 幂等范围 / 结果未知时的状态查询：
-- 预期变化 / 禁止变化 / 成功回执 / 失败补偿：
-- 拒绝与手动处理路径：
+- **Purpose / not for:**
+- **Who may run it, on what:**
+- **Inputs, limits, validation:**
+- **Impact level and confirmation shown:**
+- **Expires or is invalidated when:**
+- **Execution point and idempotency scope:**
+- **On unknown outcome:**
+- **Expected change / must not change:**
+- **Undo or compensation:**
+- **Rate limit and audit record:**

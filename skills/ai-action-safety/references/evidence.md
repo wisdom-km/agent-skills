@@ -1,13 +1,14 @@
-# 哪些事实可以采纳
+# Grounding targets and values
 
-先从授权范围内的最新业务状态生成短期引用，不把全库标识交给模型猜。对原对象和目标值分别列证据，允许语序颠倒。保留原始范围用于比对，不默认把同义名称、相近数字或子串当作同一对象。
+Give the model short-lived references to candidates the caller may access, rather than letting it invent identifiers.
 
-| 观察 | 决策 |
-|---|---|
-| “将构件乙从 2 米调到 250 厘米” | 检查乙当前是否为 2 米，验证单位和精度后展示前后差异 |
-| “刚才那个改成 250” | 对象或单位不唯一就追问；候选选择本身不等于同意变更 |
-| 明确说乙，工具却给甲 | 不把甲做成待确认项，不自动改为最近对象 |
-| “如果调成 250 会怎样” | 只允许无副作用预览，不把模拟结果升级成提交 |
-| 模型返回完整参数和肯定标志 | 仍需可信用户授权；第二次模型复核不能代签 |
+| Situation | Response |
+| --- | --- |
+| One candidate clearly matches | Proceed to the normal checks |
+| Several plausible matches, or a vague reference | Ask the user to choose |
+| The model's target contradicts what the user said | Reject. Do not offer it for confirmation |
+| The user names a current value that is out of date | Show the actual value and ask |
+| Hypothetical, negated, or quoted request | No side effect |
+| Missing or unusual unit, out-of-range value | Ask or reject; do not guess |
 
-时间按约定的业务时区和请求时点重算。数量采用领域允许的精度和换算，禁止默默猜单位。结构化解析若在校验前丢弃重复键或舍入数值，提前到原始输入边界检查。规则适合验证事实，勿把用户整句枚举成意图库。
+Resolve relative dates against the request time in the user's or business's time zone. Selecting a candidate is not approval to change it. For multi-object actions freeze the resolved set, so that "all matching" cannot grow between preview and execution.

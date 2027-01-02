@@ -89,7 +89,7 @@ You never choose a skill. The agent also adapts to you: brief and direct when yo
 | [`data-recovery-drill`](skills/data-recovery-drill/SKILL.md) | Specialist | Prove data survives corruption, interruption, or migration. |
 | [`stitch-ui`](skills/stitch-ui/SKILL.md) | Specialist | Only with a Google Stitch design or on request. Setup: [mcp-setup.md](skills/stitch-ui/mcp-setup.md). |
 
-Playbooks cover taking over code, refactoring and migration, API and data design, UI quality, parallel work, and releases. See [NAVIGATION.md](NAVIGATION.md).
+Playbooks cover taking over code, refactoring and migration, API and data design, UI quality, parallel work, and releases, backed by a pitfalls index and platform notes. See [NAVIGATION.md](NAVIGATION.md).
 
 ## How it behaves
 
